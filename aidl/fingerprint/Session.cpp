@@ -6,12 +6,20 @@
 
 #include <thread>
 
+#include <android-base/file.h>
+
 #include "Legacy2Aidl.h"
 #include "Session.h"
 
 #include "CancellationSignal.h"
 
+#define FOD_HBM_PATH "/sys/devices/platform/soc/soc:qcom,dsi-display-primary/force_fod_ui"
+
 namespace aidl::android::hardware::biometrics::fingerprint {
+
+void setFodHbm(bool status) {
+    ::android::base::WriteStringToFile(status ? "1" : "0", FOD_HBM_PATH);
+}
 
 void onClientDeath(void* cookie) {
     ALOGI("FingerprintService has died");
@@ -41,6 +49,7 @@ ndk::ScopedAStatus Session::generateChallenge() {
 ndk::ScopedAStatus Session::revokeChallenge(int64_t challenge) {
     ALOGI("revokeChallenge: %ld", challenge);
     mDevice->post_enroll(mDevice);
+    setFodHbm(false);
     mDevice->goodixExtCmd(mDevice, 0, 0);
     mCb->onChallengeRevoked(challenge);
 
@@ -51,6 +60,7 @@ ndk::ScopedAStatus Session::enroll(const HardwareAuthToken& hat,
                                    std::shared_ptr<ICancellationSignal>* out) {
     hw_auth_token_t authToken;
     translate(hat, authToken);
+    setFodHbm(true);
     int error = mDevice->enroll(mDevice, &authToken, mUserId, 60);
     if (error) {
         ALOGE("enroll failed: %d", error);
@@ -64,6 +74,7 @@ ndk::ScopedAStatus Session::enroll(const HardwareAuthToken& hat,
 ndk::ScopedAStatus Session::authenticate(int64_t operationId,
                                          std::shared_ptr<ICancellationSignal>* out) {
     checkSensorLockout();
+    setFodHbm(true);
     int error = mDevice->authenticate(mDevice, operationId, mUserId);
     if (error) {
         ALOGE("authenticate failed: %d", error);
@@ -180,6 +191,7 @@ ndk::ScopedAStatus Session::setIgnoreDisplayTouches(bool /*shouldIgnore*/) {
 }
 
 ndk::ScopedAStatus Session::cancel() {
+    setFodHbm(false);
     mDevice->goodixExtCmd(mDevice, 0, 0);
     int ret = mDevice->cancel(mDevice);
 
@@ -315,6 +327,7 @@ void Session::notify(const fingerprint_msg_t* msg) {
             int32_t vendorCode = 0;
             Error result = VendorErrorFilter(msg->data.error, &vendorCode);
             ALOGD("onError(%hhd, %d)", result, vendorCode);
+            setFodHbm(false);
             mDevice->goodixExtCmd(mDevice, 0, 0);
             mCb->onError(result, vendorCode);
         } break;
@@ -350,6 +363,7 @@ void Session::notify(const fingerprint_msg_t* msg) {
                 HardwareAuthToken authToken;
                 translate(hat, authToken);
 
+                setFodHbm(false);
                 mDevice->goodixExtCmd(mDevice, 0, 0);
                 mCb->onAuthenticationSucceeded(msg->data.authenticated.finger.fid, authToken);
                 mLockoutTracker.reset(true);
