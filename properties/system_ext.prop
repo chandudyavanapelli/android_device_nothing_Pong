@@ -39,6 +39,9 @@ ro.telephony.default_network=26,26
 ro.telephony.sim_slots.count=2
 telephony.active_modems.max_count=2
 
+# Silence minksocket logs
+persist.log.tag.minksocket=S
+
 # Sltntc
 persist.sys.sltntc.enable=1
 
