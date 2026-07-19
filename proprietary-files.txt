@@ -1616,9 +1616,11 @@ system_ext/etc/sltntc/sltntc_SM8475.conf
 
 # SMC Invoke
 vendor/etc/ssg/ta_config.json
-vendor/lib64/libminkdescriptor.so
 vendor/lib64/libminksocket_vendor.so
 vendor/lib64/libqcbor.so
+
+# SMC Invoke - from PDX268 74.1.A.2.42
+vendor/lib64/libminkdescriptor.so|29051d50c80caa4e97184a6a9b4beecbfec2d5a2
 
 # SSR
 vendor/bin/ssr_diag
