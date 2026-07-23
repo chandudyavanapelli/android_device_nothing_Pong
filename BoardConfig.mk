@@ -105,9 +105,6 @@ TARGET_KERNEL_EXT_MODULES := \
     qcom/opensource/video-driver \
     qcom/opensource/wlan/qcacld-3.0/.qca6490
 
-# Media
-TARGET_SUPPORTS_OMX_SERVICE := false
-
 # Metadata
 BOARD_USES_METADATA_PARTITION := true
 
