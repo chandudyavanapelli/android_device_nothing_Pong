@@ -112,9 +112,6 @@ PRODUCT_COPY_FILES += \
 # Dalvik
 $(call inherit-product, frameworks/native/build/phone-xhdpi-6144-dalvik-heap.mk)
 
-# DebugFS
-PRODUCT_SET_DEBUGFS_RESTRICTIONS := true
-
 # Dirac
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/audio/interface.json:$(TARGET_COPY_OUT_VENDOR)/etc/dirac/interface.json
