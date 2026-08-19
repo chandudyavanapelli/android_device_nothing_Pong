@@ -19,7 +19,7 @@ from extract_utils.main import (
 
 namespace_imports = [
     'device/nothing/Pong',
-    'hardware/qcom-caf/sm8450',
+    'hardware/qcom-caf/sm8450-6.6',
     'hardware/qcom-caf/wlan',
     'vendor/qcom/opensource/commonsys/display',
     'vendor/qcom/opensource/commonsys-intf/display',
@@ -40,7 +40,7 @@ lib_fixups: lib_fixups_user_type = {
         'vendor.qti.hardware.qccsyshal@1.0',
         'vendor.qti.hardware.qccsyshal@1.1',
         'vendor.qti.hardware.qccvndhal@1.0',
-        'vendor.qti.hardware.wifidisplaysession@1.0',
+        'vendor.qti.hardware.wifidisplaysession_aidl-V1-ndk',
         'vendor.qti.imsrtpservice@3.0',
     ): lib_fixup_vendor_suffix,
 }
@@ -84,8 +84,6 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/camx.provider@2.5-legacy.so',
         'vendor/lib64/camx.provider@2.6-legacy.so',
         'vendor/lib64/camx.provider@2.7-legacy.so',
-        'vendor/lib64/libdpps.so',
-        'vendor/lib64/libsnapdragoncolor-manager.so',
     ): blob_fixup()
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
     'vendor/bin/hw/vendor.qti.hardware.lights.service': blob_fixup()
@@ -94,13 +92,14 @@ blob_fixups: blob_fixups_user_type = {
             rb'/sys/devices/platform/soc/994000\.i2c/i2c-0/0-003a(/leds/led_strips/\w+\x00)',
             b'/sys/class\\1' + b'\x00' * 39,
         ),
-    (
-        'vendor/bin/hw/vendor.qti.media.c2@1.0-service',
-        'vendor/bin/hw/vendor.qti.media.c2audio@1.0-service',
-    ): blob_fixup()
-        .binary_regex_replace(b'\x00\x21\x80\x52', b'\x00\x24\x80\x52'),
     'vendor/bin/qcc-trd': blob_fixup()
         .replace_needed('libgrpc++_unsecure.so', 'libgrpc++_unsecure_prebuilt.so'),
+    'vendor/etc/display/DPU8__.xml': blob_fixup()
+        .regex_replace('.*<Param62>.*\n', '') # max_fps, dropped
+        .regex_replace('Param63', 'Param70') # ddr4_default_total_bw
+        .regex_replace('Param64', 'Param71') # ddr4_camera_total_bw
+        .regex_replace('Param65', 'Param72') # ddr5_default_total_bw
+        .regex_replace('Param66', 'Param73'), # ddr5_camera_total_bw
     'vendor/etc/gps.conf': blob_fixup()
         .binary_regex_replace(b'DEBUG_LEVEL = 3', b'DEBUG_LEVEL = 2')
         .binary_regex_replace(b'com.example.android.locationattribution', b'com.google.android.carrierlocation'),
@@ -109,6 +108,8 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/etc/libnfc-nxp.conf': blob_fixup()
         .regex_replace('(NXPLOG_.*_LOGLEVEL)=0x04', r'\1=0x02')
         .regex_replace('NFC_DEBUG_ENABLED=1', 'NFC_DEBUG_ENABLED=0'),
+    'vendor/etc/media_cape/video_system_specs.json': blob_fixup()
+        .regex_replace('.*"libqc2vppfilter.so"\n', ''),
     'vendor/etc/media_codecs_cape.xml': blob_fixup()
         .regex_replace('.*media_codecs_(google_audio|google_c2|google_telephony|google_video|vendor_audio).*\n', ''),
     'vendor/etc/msm_irqbalance.conf': blob_fixup()
@@ -122,10 +123,17 @@ blob_fixups: blob_fixups_user_type = {
         .add_line_if_missing('uname: 1'),
     'vendor/lib64/libcamximageformatutils.so': blob_fixup()
         .replace_needed('vendor.qti.hardware.display.config-V2-ndk_platform.so', 'vendor.qti.hardware.display.config-V2-ndk.so'),
+    'vendor/lib64/libdisplayqos.so': blob_fixup()
+        .sig_replace(
+            '68 00 b0 52', # 0x80030000 (parrot)
+            'a8 00 b0 52', # 0x80050000 (cape)
+        )
+        .sig_replace(
+            '44 50 55 38 33 30 2e 78 6d 6c', # DPU830.xml
+            '44 50 55 38 5f 5f 2e 78 6d 6c', # DPU8__.xml
+        ),
     'vendor/lib64/libmorpho_video_stabilizer.so': blob_fixup()
         .add_needed('libutils.so'),
-    'vendor/lib64/libqcodec2_core.so': blob_fixup()
-        .add_needed('libcodec2_shim.so'),
     'vendor/lib64/vendor.libdpmframework.so': blob_fixup()
         .add_needed('libhidlbase_shim.so'),
 }  # fmt: skip

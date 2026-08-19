@@ -11,13 +11,11 @@ vendor/etc/acdbdata/nn_vad_models/fai__3.0.0_0.0__eai_1.36_enpu2.pmd
 vendor/etc/acdbdata/waipio_qrd/QRD_acdb_cal.acdb
 vendor/etc/acdbdata/waipio_qrd/QRD_workspaceFileXml.qwsp
 
-# ADSP
-vendor/bin/adsprpcd
-vendor/bin/loadalgo
-vendor/etc/init/vendor.qti.adsprpc-guestos-service.rc
-vendor/lib64/libadsp_default_listener.so
-vendor/lib64/libadsprpc.so
-vendor/lib64/libloadalgo_stub.so
+# ADSP - from PDX268 74.1.A.2.42
+vendor/bin/adsprpcd|1d209eb778ea00b5224bece714bcb6ee1070fd7c
+vendor/etc/init/vendor.qti.adsprpc-guestos-service.rc|3a330390ac3602715081328839b8c7081d50fc71
+vendor/lib64/libadsp_default_listener.so|514c1b0b9d7db944427d4a3e9845d62dfbcb477c
+vendor/lib64/libadsprpc.so|b0ad6492fc650d793b90c3ee505f8678c1b6bab2
 
 # ADSP modules
 vendor/lib/rfsa/adsp/bm2n00.bin
@@ -115,12 +113,12 @@ vendor/lib/rfsa/adsp/libvpt_action_recognition.so
 # ANT+
 vendor/lib64/hw/com.dsi.ant@1.0-impl.so
 
-# Audio
-vendor/lib64/libadm.so
-vendor/lib64/libaudio_log_utils.so
-vendor/lib64/libdsd2pcm.so
-vendor/lib64/libmcs.so
-vendor/lib64/libqtigefar.so
+# Audio - from PDX268 74.1.A.2.42
+vendor/lib64/libadm.so|01dd47a5781d510404626a4b7b7447916ef0f82f
+vendor/lib64/libaudio_log_utils.so|1d75484064a6d1afaa4bf5d435342d8a04c7d471
+vendor/lib64/libdsd2pcm.so|e30128f441a98b60f1a4c36d7d282ea1abd5784a
+vendor/lib64/libmcs.so|d0ee6b44f2621d0be7b5c63173348cdbc68d92dc
+vendor/lib64/libqtigefar.so|c36c9aa952d6909d90bbbcc6df3493b9068c55fa
 
 # Audio (Dirac)
 vendor/etc/dirac/dirac_resource.dar
@@ -180,21 +178,21 @@ vendor/etc/lvacfs_params/4mic/audiozoom_4.txt
 vendor/lib64/lib_lvacfs.so
 vendor/lib64/liblvacfs_wrapper.so
 
-# Audio (PAL)
-vendor/lib64/libpal_net_if.so
-
-# Audio effects
-vendor/lib64/soundfx/libasphere.so
-vendor/lib64/soundfx/libshoebox.so
+# Audio (PAL) - from PDX268 74.1.A.2.42
+vendor/lib64/libpal_net_if.so|68613cea56dc04aaf260b2c2f3489aec15fac214
 
 # Audio firmware
 vendor/firmware/stereo.cnt
 vendor/firmware/tfa98xx.cnt
 
-# Audio models
-vendor/etc/models/acd/event.eai
-vendor/etc/models/acd/music.eai
-vendor/etc/models/acd/speech.eai
+# Audio libraries - from PDX268 74.1.A.2.42
+vendor/lib64/liblistensoundmodelaidl.so|50503c39fc351f9ad66ba68c54de59a30642339c
+vendor/lib64/vendor.qti.hardware.ListenSoundModelAidl-V1-ndk.so|fd33609cc0b001db44e0b0f21e310497e95e4e98
+
+# Audio models - from PDX268 74.1.A.2.42
+vendor/etc/models/acd/event.eai|9bf278d152e0c722ab9bcb11c19568c5ae3212c5
+vendor/etc/models/acd/music.eai|4eeea06fd59b0a600216c62241a313efe92df7fc
+vendor/etc/models/acd/speech.eai|aff5a8f19d803478415eb65c52249950fd0a2fae
 
 # Bluetooth
 vendor/bin/hw/android.hardware.bluetooth@1.0-service-qti
@@ -556,15 +554,17 @@ vendor/firmware/CAMERA_ICP_170.elf
 vendor/firmware/CAMERA_ICP_480.elf
 
 # CDSP
-vendor/bin/cdsprpcd
-vendor/etc/init/vendor.qti.cdsprpc-service.rc
 vendor/lib64/libcdfw.so
 vendor/lib64/libcdfw_remote_api.so
-vendor/lib64/libcdsp_default_listener.so
-vendor/lib64/libcdsprpc.so
 vendor/lib64/libmdsprpc.so
-vendor/lib64/libsdsprpc.so
 vendor/lib64/libsysmon_cdsp_skel.so
+
+# CDSP - from PDX268 74.1.A.2.42
+vendor/bin/cdsprpcd|d4a649fdee9a2384da1599fc1eb33708aa174f59
+vendor/etc/init/vendor.qti.cdsprpc-service.rc|842f4411746605c370f6bae57df6f9c1a276d51a
+vendor/lib64/libcdsp_default_listener.so|ca7b1060c0bdfd05c20de81495074dc6e89ca270
+vendor/lib64/libcdsprpc.so|d5ae903f995aed8b87ba1f0e66ed823f81557f29
+vendor/lib64/libsdsprpc.so|f7b35ea78045cc2b864a60fdd0c368b41faec930
 
 # Charger
 vendor/etc/charger_fw_fstab.qti
@@ -716,67 +716,65 @@ vendor/etc/init/feature_enabler_client.rc
 vendor/lib64/libhdr10plus.so
 vendor/lib64/libhdr_backlight_adapter.so
 vendor/lib64/libhdr_stub.so
-vendor/lib64/libhdr_tm.so
 vendor/lib64/libhdrdynamic.so
 vendor/lib64/libhdrdynamicootf.so
 
+# Display (HDR) - from PDX268 74.1.A.2.42
+vendor/lib64/libhdr_tm.so|f646ac9a8902bde6607bdeb486d6eb4c681f8793
+
 # Display (SDM)
-vendor/etc/snapdragon_color_libs_config.xml
 vendor/lib64/libbacklight-calib.so
-vendor/lib64/libcolor-default.so
-vendor/lib64/libdigital-dimming.so
-vendor/lib64/libdisp-aba.so
-vendor/lib64/libdisplayqos.so
-vendor/lib64/libdisplayskuutils.so
-vendor/lib64/libdpps.so
 vendor/lib64/libgame_enhance.so
-vendor/lib64/libmemutils.so
 vendor/lib64/libmm-hdcpmgr.so
-vendor/lib64/libqdcm-algo.so
-vendor/lib64/libqdcm-json-mode-parser.so
-vendor/lib64/libqdcm-mode-parser.so
 vendor/lib64/libqrtrclient.so
-vendor/lib64/libqseed3.so
-vendor/lib64/librcmask.so
-vendor/lib64/libsdm-color.so
-vendor/lib64/libsdm-colormgr-algo.so
-vendor/lib64/libsdm-disp-vndapis.so
-vendor/lib64/libsdmextension.so
-vendor/lib64/libsnapdragoncolor-manager.so
-vendor/lib64/libsnapdragoncolor-qdcm.so
-vendor/lib64/libtestutils.so
-vendor/lib64/libtinyxml2_1.so
 vendor/lib64/vendor.display.color@1.0.so
 vendor/lib64/vendor.display.color@1.1.so
 vendor/lib64/vendor.display.color@1.2.so
 vendor/lib64/vendor.display.color@1.3.so
 vendor/lib64/vendor.display.color@1.4.so
 vendor/lib64/vendor.display.color@1.5.so
-vendor/lib64/vendor.display.color@1.6.so
-vendor/lib64/vendor.display.color@1.7.so
 vendor/lib64/vendor.display.postproc@1.0.so
 vendor/lib64/vendor.qti.hardware.qdutils_disp@1.0.so
 
+# Display (SDM) - from PDX268 74.1.A.2.42
+vendor/etc/snapdragon_color_libs_config.xml|508763df60bde900bc83eb84933d7ba89e9726bb
+vendor/lib64/libcolor-default.so|5711b658cfff79f7f46866bd2b85ef5b7dfca58e
+vendor/lib64/libdigital-dimming.so|b71804db676b9a35d07dd119caa2efb3715ae825
+vendor/lib64/libdisp-aba.so|43d989e8bc62d78180fcf37ee64b3d78fa11eb84
+vendor/lib64/libdisplayqos.so|efd8df7eb08e496a474e9cc10e7fe68a3176880d|cd79ff9dc123fb0188b11adab1ea17ad7f6e40a3
+vendor/lib64/libdisplayskuutils.so|c1fa7912f6b45ad24a7cd15a65d96b2f2c9bbe27
+vendor/lib64/libdpps.so|8caa481b56345361c5164e607f59bb2e961b667b
+vendor/lib64/libintervmipc.so|d19fa046b1415149c6d030af348716a8a7312b3c
+vendor/lib64/libmemutils.so|c99fd187b8abae26051174db1038cd5f88cc4c8b
+vendor/lib64/libqdcm-algo.so|62f2dfecd825f38a9cc8be6e0af04d31251fb5de
+vendor/lib64/libqdcm-json-mode-parser.so|64427f72400ac8c14430543fd350bc41bb41b385
+vendor/lib64/libqdcm-mode-parser.so|531f1e420c063693fec17e705e71faa9a9b9a281
+vendor/lib64/libqseed3.so|6e798559c22fd551a038b0597581fff14ba3bbd3
+vendor/lib64/librcmask.so|6d0aaf93486968e5628881d3f70bd86fd7d72566
+vendor/lib64/libsdm-color.so|45d9bde2d291ac2b0de19b66bf3fb58e33e5f3b3
+vendor/lib64/libsdm-colormgr-algo.so|152390eb5b1b0445278ab85ee167133d97334223
+vendor/lib64/libsdm-disp-vndapis.so|c9bb27f856ec09eb43a694d6fe6639a0844b691b
+vendor/lib64/libsdmextension.so|9013247fdf3905cc8c0d0c424391a9851fe8b08b
+vendor/lib64/libsnapdragoncolor-manager.so|2893cbf19668d65ad8f946b345fec5f5f3635842
+vendor/lib64/libsnapdragoncolor-qdcm.so|d43faa4aafe8b18afc37ee397473f92404959f84
+vendor/lib64/libtestutils.so|926f960499300aa340162f4fc89478d7322c1242
+vendor/lib64/libtinyxml2_1.so|e054691a996e61a8e1355a66eee1d941f9a96a95
+vendor/lib64/libvmfilexfer.so|ebb49c51fe7184a0d74a1fb020094dfaafc006dd
+
 # Display configs
-vendor/etc/display/DPU660.xml
-vendor/etc/display/DPU670.xml
-vendor/etc/display/DPU720.xml
-vendor/etc/display/DPU7__.xml
-vendor/etc/display/DPU820.xml
-vendor/etc/display/DPU830.xml
-vendor/etc/display/DPU860.xml
 vendor/etc/display/DPU8__.xml
-vendor/etc/display/DPU9__.xml
 vendor/etc/display/advanced_sf_offsets.xml
 vendor/etc/display/qdcm_calib_data_nt37705_amoled_fhd+_120hz_cmd_mode_dsi_visionox_panel.json
 vendor/etc/display/thermallevel_to_fps.xml
 
-# Display services
-vendor/bin/hw/vendor.display.color@1.0-service
-vendor/bin/ppd
-vendor/bin/qdcmss
-vendor/etc/init/qdcmss.rc
-vendor/etc/init/vendor.display.color@1.0-service.rc
+# Display postprocessing - from PDX268 74.1.A.2.42
+vendor/bin/hw/vendor.qti.hardware.display.color-service|489a61cd172ba61f9df33da073483f62e556b4bc
+vendor/etc/init/vendor.qti.hardware.display.color-service.rc|3184edb3f185e2a9e42bf610200ebac1f4e87d8f
+
+# Display services - from PDX268 74.1.A.2.42
+vendor/bin/ppd|a7e731c5ffeeab89ea637ad0676aa4e78a146b78
+vendor/bin/qdcmss|f2fdf88062d728dba6a8dd1555f5dc00d9fa5dac
+vendor/etc/init/qdcmss.rc|53d78d686678c4f923a9ec4ace7d4d3575b13788
 
 # DPM
 system_ext/bin/dpmd
@@ -811,11 +809,14 @@ vendor/lib64/vendor.libdpmtcm.so
 vendor/lib64/vendor.qti.hardware.dpmservice@1.0.so;MODULE_SUFFIX=_vendor
 vendor/lib64/vendor.qti.hardware.dpmservice@1.1.so
 
-# DSP
-vendor/bin/dspservice
-vendor/etc/init/vendor.qti.hardware.dsp@1.0-service.rc
-vendor/etc/seccomp_policy/vendor.qti.hardware.dsp.policy
-vendor/lib64/vendor.qti.hardware.dsp@1.0.so
+# DSP - from PDX268 74.1.A.2.42
+vendor/bin/dspservice|400c1e82a56552d60ec5cbc2f5f0950fcee516cf
+vendor/etc/seccomp_policy/vendor.qti.hardware.dsp.policy|cacb134fab84cb55f607fcff11b80481e2a8114d
+
+# DSP service - from PDX268 74.1.A.2.42
+vendor/etc/init/vendor.qti.hardware.dsp-service.rc|8cf97beaec8309796cf3003aed6e52baa42cc8ba
+vendor/etc/vintf/manifest/vendor.qti.hardware.dsp-service.xml|c02c767856a1e8ef25441f3e0243487ac3829367
+vendor/lib64/vendor.qti.hardware.dsp-V1-ndk.so|cdf78fd543aa541925a3a4232221bbe1ae0bcb74
 
 # EID
 vendor/bin/hw/vendor.qti.hardware.eid@1.0-service
@@ -886,9 +887,9 @@ vendor/firmware/evass.mdt
 # FastCRC
 vendor/lib64/libfastcrc.so
 
-# FastCV
-vendor/lib64/libfastcvdsp_stub.so
-vendor/lib64/libfastcvopt.so
+# FastCV - from PDX268 74.1.A.2.42
+vendor/lib64/libfastcvdsp_stub.so|18d5afc0b2b3f69ba122221b4a64b10b5f06fb0f
+vendor/lib64/libfastcvopt.so|6dee3ab1ed787a83200983354b860b512c799a88
 
 # Fingerprint
 vendor/lib64/hw/fingerprint.default.so
@@ -994,28 +995,30 @@ vendor/lib64/vendor.qti.gnss-V3-ndk_platform.so
 vendor/lib64/vendor.qti.gnss-V5-ndk_platform.so
 vendor/lib64/vendor.qti.gnss-service.so
 
-# Graphics (Adreno)
-vendor/lib64/egl/eglSubDriverAndroid.so
-vendor/lib64/egl/libEGL_adreno.so;SYMLINK=vendor/lib64/libEGL_adreno.so
-vendor/lib64/egl/libGLESv1_CM_adreno.so
-vendor/lib64/egl/libGLESv2_adreno.so;SYMLINK=vendor/lib64/libGLESv2_adreno.so
-vendor/lib64/egl/libVkLayer_ADRENO_qprofiler.so
-vendor/lib64/egl/libq3dtools_adreno.so;SYMLINK=vendor/lib64/libq3dtools_adreno.so
-vendor/lib64/egl/libq3dtools_esx.so
-vendor/lib64/libCB.so
-vendor/lib64/libOpenCL.so
-vendor/lib64/libadreno_app_profiles.so
-vendor/lib64/libadreno_utils.so
-vendor/lib64/libgpudataproducer.so
-vendor/lib64/libgsl.so
-vendor/lib64/libkcl.so
-vendor/lib64/libkernelmanager.so
-vendor/lib64/libllvm-glnext.so
-vendor/lib64/libllvm-qcom.so
-vendor/lib64/libllvm-qgl.so
+# Graphics (Adreno) - from PDX268 74.1.A.2.42
+vendor/lib64/egl/eglSubDriverAndroid.so|3259cef7915c9ca5cb3ae8ee394aef342da52ebd
+vendor/lib64/egl/libEGL_adreno.so;SYMLINK=vendor/lib64/libEGL_adreno.so|4b455fe4aac4744015efb7bdd5b7b57665d44060
+vendor/lib64/egl/libGLESv1_CM_adreno.so|b90dccd16cba0ea30386e7320d5a3614a4da01e7
+vendor/lib64/egl/libGLESv2_adreno.so;SYMLINK=vendor/lib64/libGLESv2_adreno.so|b2228ba8e38fff3c1672169d73e68a001bc9ed4c
+vendor/lib64/egl/libVkLayer_ADRENO_qprofiler.so|f71a55f967d2058b02eaf816a5e1f977f1b0ade8
+vendor/lib64/egl/libq3dtools_adreno.so;SYMLINK=vendor/lib64/libq3dtools_adreno.so|30dff441ef818843588260a973793198b656859c
+vendor/lib64/egl/libq3dtools_esx.so|cd4f1614ca84f69d18b47b0e6700d144817649c3
+vendor/lib64/libCB.so|9e517d1c738139781b75c3e815737a054f54d508
+vendor/lib64/libOpenCL.so|8dfb387e215706c692884bbcd5e1b14cc83e4b5f
+vendor/lib64/libOpenCL_adreno.so|05d6e9bc0b4b52f20af05752e4bb7a6b64410563
+vendor/lib64/libadreno_app_profiles.so|d1935170aa8d3b734df994ae5f933722f239f8d0
+vendor/lib64/libadreno_compiler_cl.so|b3e4011d60a78c4078a16a2e064c59064ebb4d94
+vendor/lib64/libadreno_utils.so|9347f1174b1963ccfe21d8c679c52e7b462eca7f
+vendor/lib64/libgpudataproducer.so|003f5ad15ec3e1ad015d181b2f12736878c65507
+vendor/lib64/libgsl.so|a6fc5f72156560c0f0638ad7b06404eff671f306
+vendor/lib64/libkcl.so|9528877155984e14128e9daf58a0515307a3eba0
+vendor/lib64/libkernelmanager.so|a9825b038720adef27d6072a89e5c8424dcec499
+vendor/lib64/libllvm-glnext.so|45d6b85606f56d59d3320748409f98fd1d324a08
+vendor/lib64/libllvm-qcom.so|69b8dbdca25440a1ad371befc9458535a5c85d52
+vendor/lib64/libllvm-qgl.so|5ed354f006321f5199f24fbd2e821a9a3a2e45b4
 
-# Graphics (Vulkan)
-vendor/lib64/hw/vulkan.adreno.so
+# Graphics (Vulkan) - from PDX268 74.1.A.2.42
+vendor/lib64/hw/vulkan.adreno.so|977aa3028dbbb67f2c15ccb5574e6ed11559df9c
 
 # Graphics firmware
 vendor/firmware/a610_zap.b00
@@ -1047,9 +1050,6 @@ vendor/firmware/a730_zap.elf
 vendor/firmware/a730_zap.mbn
 vendor/firmware/a730_zap.mdt
 vendor/firmware/gmu_gen70000.bin
-vendor/gpu/kbc/sequence_manifest.bin
-vendor/gpu/kbc/unified_kbcs_64.bin
-vendor/gpu/kbc/unified_ksqs.bin
 
 # Hotword enrollment
 product/priv-app/HotwordEnrollmentOKGoogleHEXAGON/HotwordEnrollmentOKGoogleHEXAGON.apk
@@ -1183,50 +1183,53 @@ vendor/lib64/vendor.qti.hardware.limits@1.0.so
 vendor/lib64/vendor.qti.hardware.limits@1.1.so
 
 # Media
-system_ext/lib64/libmmosal.so
-system_ext/lib64/libmmparser_lite.so
-vendor/bin/init.qti.media.sh
-vendor/etc/init/init.qti.media.rc
-vendor/lib64/libAlacSwDec.so
-vendor/lib64/libApeSwDec.so
-vendor/lib64/libEvrcSwCodec.so
-vendor/lib64/libFlacSwDec.so
-vendor/lib64/libQcelp13SwCodec.so
-vendor/lib64/libmmosal_vendor.so
 vendor/lib64/libqconfigclient.so
-vendor/lib64/libvideotxr.so
 vendor/lib64/libvideoutils.so
 
+# Media - from PDX268 74.1.A.2.42
+system_ext/lib64/libmmosal.so|652aa00e3df35ec56fdd78b02c826bd2ba18f606
+system_ext/lib64/libmmparser_lite.so|ed2d79c30335a767173f450b1d9d87f93a90e54a
+vendor/bin/init.qti.media.sh|8e767210158979827c324beefda184f76615eb9b
+vendor/etc/init/init.qti.media.rc|ef1332dce782443ffbd36b28c8349611535c6d5a
+vendor/lib64/libAlacSwDec.so|9bc988fc1e2b1458fa30181c7ae853cc06e11a5d
+vendor/lib64/libApeSwDec.so|1ee273a41809faf7b5c83d7cc36dcba4838cfab6
+vendor/lib64/libEvrcSwCodec.so|31a35362f7e8e1c77e15b6c1244d6176926f32f2
+vendor/lib64/libFlacSwDec.so|e0d068e47bb0d85bfab1c1230203125e89afb582
+vendor/lib64/libQcelp13SwCodec.so|fd770d9ca42d839d96702ca9c999e68137ac7d0b
+vendor/lib64/libmmosal_vendor.so|cbff62c00bb5883a21b789a5bdb83d502ced3693
+vendor/lib64/libvideotxr.so|16421596d94e3b0c012039515abf68ed0ea7713b
+
 # Media (Codec2)
-vendor/bin/hw/vendor.qti.media.c2@1.0-service
-vendor/bin/hw/vendor.qti.media.c2audio@1.0-service
-vendor/etc/init/vendor.qti.media.c2@1.0-service.rc
-vendor/etc/init/vendor.qti.media.c2audio@1.0-service.rc
-vendor/etc/seccomp_policy/codec2.vendor.base-arm64.policy
-vendor/etc/seccomp_policy/codec2.vendor.ext-arm64.policy
-vendor/etc/vintf/manifest/c2_manifest_vendor.xml
-vendor/etc/vintf/manifest/c2_manifest_vendor_audio.xml
-vendor/lib64/libqc2audio_base.so
-vendor/lib64/libqc2audio_basecodec.so
-vendor/lib64/libqc2audio_core.so
-vendor/lib64/libqc2audio_hooks.so
-vendor/lib64/libqc2audio_hwaudiocodec.so
-vendor/lib64/libqc2audio_platform.so
-vendor/lib64/libqc2audio_swaudiocodec.so
-vendor/lib64/libqc2audio_utils.so
 vendor/lib64/libqc2colorconvertfilter.so
 vendor/lib64/libqc2filter.so
-vendor/lib64/libqc2vppfilter.so
-vendor/lib64/libqcodec2_base.so
-vendor/lib64/libqcodec2_basecodec.so
-vendor/lib64/libqcodec2_core.so
-vendor/lib64/libqcodec2_filterbase.so
-vendor/lib64/libqcodec2_hooks.so
-vendor/lib64/libqcodec2_mockfilter.so
-vendor/lib64/libqcodec2_mockqc2filter.so
-vendor/lib64/libqcodec2_platform.so
-vendor/lib64/libqcodec2_utils.so
-vendor/lib64/libqcodec2_v4l2codec.so
+
+# Media (Codec2) - from PDX268 74.1.A.2.42
+vendor/bin/hw/vendor.qti.media.c2@1.0-service|9cf67c2848ab982513e37bf2921f2427a34a8b43
+vendor/bin/hw/vendor.qti.media.c2audio@1.0-service|246304734c5d93f3310e16a3a278145fc3d70d4d
+vendor/etc/init/vendor.qti.media.c2@1.0-service.rc|542d2ae2a92ee21dbb63716ff49392e8e6e433f4
+vendor/etc/init/vendor.qti.media.c2audio@1.0-service.rc|51841b9c67dd26b7fe82e24109f1e0a663a3e04a
+vendor/etc/seccomp_policy/codec2.vendor.base-arm64.policy|1bd2621778d771207bdb1ad5ae902966fe3de683|cd358cc873fa3ab472c3f1e8806ecb3f170863c2
+vendor/etc/seccomp_policy/codec2.vendor.ext-arm64.policy|a134d3d5d74294ca8164056b42389b1c7dbb2b65
+vendor/etc/vintf/manifest/c2_manifest_vendor.xml|fb1e3a4b9ef810dfa7a35c0b4c1bcc5090c25b95
+vendor/etc/vintf/manifest/c2_manifest_vendor_audio.xml|abffb90162a6c67b02f98b079d8a29a8e5ad51e4
+vendor/lib64/libqc2audio_base.so|4ce18463374e4a37142a2078015aef4eaa5eeaa1
+vendor/lib64/libqc2audio_basecodec.so|c6aba2fa164168cbc093f8f478282c5d9d84efa2
+vendor/lib64/libqc2audio_core.so|49e9aa7fcb9bd55a833b8a6233894c272c2215bc
+vendor/lib64/libqc2audio_hooks.so|0cebae75f5fbf125a1d5ea19b45c4a89fdbafaae
+vendor/lib64/libqc2audio_hwaudiocodec.so|ae641e7508b74d975516691fed3dd9c85025ca0a
+vendor/lib64/libqc2audio_platform.so|58d8155ebbb60672477f9312d5394c6d8cb3bccd
+vendor/lib64/libqc2audio_swaudiocodec.so|651efe23aed9a50ec3523f89f6a9de8de5246d15
+vendor/lib64/libqc2audio_utils.so|0116f6298e84bb9ee5712cec8ca3fbce7b386085
+vendor/lib64/libqcodec2_base.so|2138f4db41e760126d56d79d27b7f106cb5b8c7c
+vendor/lib64/libqcodec2_basecodec.so|66e9af4f57e4eb822336616fc173b7d48543af9f
+vendor/lib64/libqcodec2_core.so|3978dba501d69e52e8aed9a7843e52163626f0ed
+vendor/lib64/libqcodec2_filterbase.so|fe1842795517cfe10339ac051e7342021f1cb59b
+vendor/lib64/libqcodec2_hooks.so|ee1025df517d01051fdab66d9b49631636435e76
+vendor/lib64/libqcodec2_mockfilter.so|b6537f35579cd4c860a4d417f504e9f70b762b97
+vendor/lib64/libqcodec2_mockqc2filter.so|c14e23f221042a0ac61d86d574b92650ad50ec5b
+vendor/lib64/libqcodec2_platform.so|7ad4fb73b6388b7ac2246ca3eb24363e45f4a4ec
+vendor/lib64/libqcodec2_utils.so|17115b47196d58924fb2a928c13caa157101c3e8
+vendor/lib64/libqcodec2_v4l2codec.so|17c06607dd66f6ef27e6d7bc35ad7e158870a381
 
 # Media configs
 vendor/etc/media_cape/video_system_specs.json
@@ -1368,12 +1371,14 @@ vendor/lib64/vendor.qti.hardware.qseecom@1.0.so
 system_ext/etc/init/qspa_system.rc
 system_ext/etc/qspa/qspa_default.rc
 
-# QSPM
-vendor/bin/vendor.qti.qspmhal@1.0-service
-vendor/etc/init/vendor.qti.qspmhal@1.0-service.rc
-vendor/etc/seccomp_policy/qspm.policy
-vendor/lib64/vendor.qti.qspmhal@1.0-impl.so
-vendor/lib64/vendor.qti.qspmhal@1.0.so
+# QSPM - from PDX268 74.1.A.2.42
+vendor/bin/vendor.qti.qspmhal-service|6997db60bccd14cadef6d1bb68d22f280dc7d427
+vendor/etc/init/vendor.qti.qspmhal-service.rc|b9fd698739169d1485f437c437d2b83548670f5a
+vendor/etc/seccomp_policy/qspm.policy|87f5c78589f9efabee61683942a5b63ffeb5f22e
+vendor/etc/vintf/manifest/vendor.qti.qspmhal-service.xml|c35d488de20351b3e5be97811d5c4609c7834c16
+vendor/lib64/libqspm-mem-utils-vendor.so|182370137f6665971052e6d8aea7b36daf9fcc66
+vendor/lib64/vendor.qti.qspmhal-V1-ndk.so|318a94e6908d233d2b680b6e97cb0826078d8a0e
+vendor/lib64/vendor.qti.qspmhal-impl.so|0e6ad39e3d2521d6dcbbf1c4d7c7b069f219e4ea
 
 # QTI service tracker
 vendor/bin/hw/vendor.qti.hardware.servicetracker@1.2-service
@@ -1532,11 +1537,9 @@ vendor/lib64/libscveObjectTracker_stub.so
 vendor/bin/hw/vendor.qti.hardware.sensorscalibrate@1.0-service
 vendor/bin/init.qcom.sensors.sh
 vendor/bin/sensors.qti
-vendor/bin/sscrpcd
 vendor/etc/init/init.vendor.sensors.rc
 vendor/etc/init/vendor.qti.hardware.sensorscalibrate@1.0-service.rc
 vendor/etc/init/vendor.sensors.qti.rc
-vendor/etc/init/vendor.sensors.sscrpcd.rc
 vendor/etc/permissions/vendor-qti-hardware-sensorscalibrate.xml
 vendor/lib64/hw/vendor.qti.hardware.sensorscalibrate@1.0-impl.so
 vendor/lib64/libsensor_calibration.so
@@ -1550,9 +1553,13 @@ vendor/lib64/libsnsapi-full.so
 vendor/lib64/libsnsapi.so
 vendor/lib64/libsnsdiaglog.so
 vendor/lib64/libssc.so
-vendor/lib64/libssc_default_listener.so
 vendor/lib64/sensors.ssc.so
 vendor/lib64/vendor.qti.hardware.sensorscalibrate@1.0.so
+
+# Sensors - from PDX268 74.1.A.2.42
+vendor/bin/sscrpcd|b11e792503ec30b0cc64cd752b78ce211d1f323d
+vendor/etc/init/vendor.sensors.sscrpcd.rc|df52901f1ad0fbc97d6070e28896a6be40154814
+vendor/lib64/libssc_default_listener.so|7f6e23e755e34441606172c9cac1358996fecdea
 
 # Sensors configs
 vendor/etc/sar/sarconfig.json
@@ -1718,12 +1725,14 @@ vendor/lib64/libvpphvx.so
 vendor/lib64/libvppimmotion.so
 vendor/lib64/libvpplibrary.so
 vendor/lib64/libvpptestutils.so
-vendor/lib64/qti.video.utils.videobufferlayout.so
 vendor/lib64/vendor.qti.hardware.qconfig@1.0.so
 vendor/lib64/vendor.qti.hardware.vpp@1.1.so
 vendor/lib64/vendor.qti.hardware.vpp@1.2.so
 vendor/lib64/vendor.qti.hardware.vpp@1.3.so
 vendor/lib64/vendor.qti.hardware.vpp@2.0.so
+
+# VPP - from PDX268 74.1.A.2.42
+vendor/lib64/qti.video.utils.videobufferlayout.so|add6dd313fa18fe0ab40ae055e06cd11d88f4545
 
 # VPU firmware
 vendor/firmware/venus.mbn
@@ -1799,39 +1808,35 @@ system_ext/lib64/vendor.qti.hardware.wifidisplaysession_aidl-V2-ndk.so|b2f864d6a
 system_ext/priv-app/WfdService/WfdService.apk|7d7e4ce1ec07338f1d2abf39035a8f44714a4a40
 
 # WiFi Display (vendor)
-vendor/bin/wfdhdcphalservice
-vendor/bin/wfdvndservice
-vendor/bin/wifidisplayhalservice
-vendor/etc/init/android.hardware.drm@1.1-service.wfdhdcp.rc
-vendor/etc/init/com.qualcomm.qti.wifidisplayhal@1.0-service.rc
-vendor/etc/init/wfdvndservice.rc
-vendor/etc/seccomp_policy/wfdhdcphalservice.policy
-vendor/etc/seccomp_policy/wfdvndservice.policy
-vendor/etc/seccomp_policy/wifidisplayhalservice.policy
-vendor/etc/wfdconfig.xml
-vendor/lib64/hw/vendor.qti.hardware.wifidisplaysession@1.0-impl.so
-vendor/lib64/libFileMux_proprietary.so
-vendor/lib64/libmmrtpdecoder_vendor.so
-vendor/lib64/libmmrtpencoder_vendor.so
-vendor/lib64/libwfdcodecv4l2_proprietary.so
-vendor/lib64/libwfdcommonutils_proprietary.so
-vendor/lib64/libwfdconfigutils_proprietary.so
-vendor/lib64/libwfddisplayconfig_vendor.so
-vendor/lib64/libwfdhdcpcp.so
-vendor/lib64/libwfdhdcpservice_proprietary.so
-vendor/lib64/libwfdmminterface_proprietary.so
-vendor/lib64/libwfdmmservice_proprietary.so
-vendor/lib64/libwfdmmsrc_proprietary.so
-vendor/lib64/libwfdmodulehdcpsession.so
-vendor/lib64/libwfdrtsp_vendor.so
-vendor/lib64/libwfdsessionmodule.so
-vendor/lib64/libwfdsourcesession_proprietary.so
-vendor/lib64/libwfdsourcesm_proprietary.so
-vendor/lib64/libwfduibcinterface_vendor.so
-vendor/lib64/libwfduibcsink_vendor.so
-vendor/lib64/libwfduibcsinkinterface_vendor.so
-vendor/lib64/libwfduibcsrc_vendor.so
-vendor/lib64/libwfduibcsrcinterface_vendor.so
-vendor/lib64/libwfdutils_proprietary.so
-vendor/lib64/vendor.qti.hardware.wifidisplaysession@1.0.so;MODULE_SUFFIX=_vendor
-vendor/lib64/vendor.qti.hardware.wifidisplaysessionl@1.0-halimpl.so
+vendor/lib64/libwfdaac_vendor.so
+
+# WiFi Display (vendor) - from PDX268 74.1.A.2.42
+vendor/bin/wifidisplayhalservice|cf66fd4986c28bc807156cc7c3e1a9a2cced2210
+vendor/etc/init/com.qualcomm.qti.wifidisplayhal@1.0-service.rc|576ce4393b7746b77a230745aa9e9ee3bd31b17d
+vendor/etc/seccomp_policy/wifidisplayhalservice.policy|8dab178486acf4dc5453ad0eddd43af06002fec4
+vendor/etc/wfdconfig.xml|33433b4ff59dbf72a2e16af9edfcd56c6542b933
+vendor/lib64/libFileMux_proprietary.so|339859446eff494453a67b64246ce785e5b9ef49
+vendor/lib64/libmmrtpdecoder_vendor.so|e8689e1380a9100af6b4ec2bdd523c517ec8338c
+vendor/lib64/libmmrtpencoder_vendor.so|9c91c84112486c09bbc150e5992c33f55fdc278f
+vendor/lib64/libwfdcodecv4l2_proprietary.so|c2463876984ac013f7cd6da5fd48145e5523a6bb
+vendor/lib64/libwfdcommonutils_proprietary.so|2b855aee2a8a93642f438bff735793ea71674352
+vendor/lib64/libwfdconfigutils_proprietary.so|b7111c4a9b9733510d29ce825345c16e89929aa9
+vendor/lib64/libwfddisplayconfig_vendor.so|370f6192d2a0e32d712f24ec04b91498a751c0a0
+vendor/lib64/libwfdhdcpcp.so|825f04e0b96cd33b214f871ef6ff31729cb6cb22
+vendor/lib64/libwfdmminterface_proprietary.so|8bbbd4ee51cf7c36ccba5c974ea8905fcc9ea4e9
+vendor/lib64/libwfdmmservice_proprietary.so|bc1c744de778a176a9500e013e1db6108d339742
+vendor/lib64/libwfdmmsrc_proprietary.so|39548ba7327849b77e9a9ac5572f12d6e8a5807d
+vendor/lib64/libwfdmodulehdcpsession.so|290904247e18c0bd44b5b820b2373ea5807a751e
+vendor/lib64/libwfdrtsp_vendor.so|1311da5c6beb0cbcdafe059170c191ae88cdcbac
+vendor/lib64/libwfdsessionmodule.so|9950653370c850e5a4cf9963f4add804dd947f06
+vendor/lib64/libwfdsourcesession_proprietary.so|858e240d7fbb7fd0d586091dfa32b52500e009d6
+vendor/lib64/libwfdsourcesm_proprietary.so|1f3fc64a4e0f182c91ddb8bd1604bfc5d142793b
+vendor/lib64/libwfduibcinterface_vendor.so|005f5856f519763bc4bc378c87a64ab9e9476bf3
+vendor/lib64/libwfduibcsink_vendor.so|5fa135a9a1b280cc52e9cf63197dc6b6d65c3f8c
+vendor/lib64/libwfduibcsinkinterface_vendor.so|0c5e166fcab8ceb8466fa7582650213dd5070958
+vendor/lib64/libwfduibcsrc_vendor.so|1770cf781c24c42a2a56becca489c705fe80cc1e
+vendor/lib64/libwfduibcsrcinterface_vendor.so|1688174ab421e8bfebadbccbcc4be4de801bd7a9
+vendor/lib64/libwfdutils_proprietary.so|23d36694f93d3cbf8c713b984aa128b25ba0aefc
+vendor/lib64/vendor.qti.hardware.wifidisplaysession_aidl-V1-ndk.so;MODULE_SUFFIX=_vendor|5947566944d3ba89dfcaafc276b2a07967456b9a
+vendor/lib64/vendor.qti.hardware.wifidisplaysessionl@1.0-halimpl.so|6509aff6b7046ba1210e0b49d1ef144abac78873
+

@@ -2,12 +2,9 @@
 ro.audio.flinger_standbytime_ms=300
 vendor.audio.adm.buffering.ms=2
 vendor.audio.feature.a2dp_offload.enable=true
-vendor.audio.feature.afe_proxy.enable=true
 vendor.audio.feature.battery_listener.enable=true
 vendor.audio.feature.dmabuf.cma.memory.enable=true
 vendor.audio.feature.hfp.enable=true
-vendor.audio.feature.kpi_optimize.enable=true
-vendor.audio.ull_record_period_multiplier=2
 vendor.audio.volume.headset.gain.depcal=true
 vendor.audio_hal.period_size=192
 vendor.qc2audio.per_frame.flac.dec.enabled=true
@@ -131,6 +128,7 @@ ro.hardware.keystore_desede=true
 # Media
 debug.c2.use_dmabufheaps=1
 debug.stagefright.c2inputsurface=-1
+media.c2.hal.selection=aidl
 
 # Perf
 ro.vendor.extension_library=libqti-perfd-client.so

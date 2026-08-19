@@ -1,3 +1,6 @@
+# Audio
+ro.audio.ihaladaptervendorextension_enabled=true
+
 # Bluetooth
 bluetooth.leaudio.dual_bidirection_swb.supported=true
 bluetooth.profile.pbap.sim.enabled=true
