@@ -9,12 +9,6 @@
          available on some devices. -->
     <bool name="config_enableHapticTextHandle">true</bool>
 
-    <!-- Fast brightness animation ramp rate in brightness units per second-->
-    <integer name="config_brightness_ramp_rate_fast">200</integer>
-
-    <!-- Slow brightness animation ramp rate in brightness units per second-->
-    <integer name="config_brightness_ramp_rate_slow">50</integer>
-
     <string-array name="config_nightDisplayColorTemperatureCoefficientsNative">
        <item>0.0000000000</item>
        <item>0.0000000000</item>
@@ -138,14 +132,6 @@
          that can be set by the user. -->
     <item name="config_screenBrightnessDozeFloat" format="float" type="dimen">0.05</item>
 
-    <!-- Stability requirements in milliseconds for accepting a new brightness level.  This is used
-         for debouncing the light sensor.  Different constants are used to debounce the light sensor
-         when adapting to brighter or darker environments.  This parameter controls how quickly
-         brightness changes occur in response to an observed change in light level that exceeds the
-         hysteresis threshold. -->
-    <integer name="config_autoBrightnessBrighteningLightDebounce">500</integer>
-    <integer name="config_autoBrightnessDarkeningLightDebounce">500</integer>
-
     <!-- Array of light sensor lux values to define our levels for auto backlight brightness support.
          The N entries of this array define N + 1 control points as follows:
          (1-based arrays)
@@ -182,6 +168,9 @@
         <item>2800</item>
         <item>3500</item>
         <item>4500</item>
+        <item>7000</item>
+        <item>18000</item>
+        <item>40000</item>
     </integer-array>
 
     <!-- Timeout (in milliseconds) after which we remove the effects any user interactions might've
@@ -191,29 +180,35 @@
          but the display is fully on. -->
     <integer name="config_autoBrightnessShortTermModelTimeout">120000</integer>
 
-    <!-- Array of output values for LCD backlight corresponding to the lux values
-         in the config_autoBrightnessLevels array.  This array should have size one greater
-         than the size of the config_autoBrightnessLevels array.
-         The brightness values must be between 0 and 255 and be non-decreasing.
-         This must be overridden in platform specific overlays -->
-    <integer-array name="config_autoBrightnessLcdBacklightValues">
-        <item>17</item>
-        <item>34</item>
-        <item>43</item>
-        <item>73</item>
-        <item>104</item>
-        <item>113</item>
-        <item>117</item>
-        <item>130</item>
-        <item>141</item>
-        <item>147</item>
-        <item>161</item>
-        <item>173</item>
-        <item>188</item>
-        <item>211</item>
-        <item>219</item>
-        <item>255</item>
-    </integer-array>
+    <!-- Array of desired screen brightness in nits corresponding to the lux values
+         in the config_autoBrightnessLevels array. As with config_screenBrightnessMinimumNits and
+         config_screenBrightnessMaximumNits, the display brightness is defined as the measured
+         brightness of an all-white image.
+
+         This array should have size one greater than the size of the config_autoBrightnessLevels
+         array. The brightness values must be non-negative and non-decreasing. This must be
+         overridden in platform specific overlays -->
+    <array name="config_autoBrightnessDisplayValuesNits">
+        <item>2.0</item>
+        <item>8.72</item>
+        <item>13.32</item>
+        <item>38.03</item>
+        <item>72.15</item>
+        <item>85.40</item>
+        <item>91.10</item>
+        <item>114.40</item>
+        <item>138.34</item>
+        <item>151.64</item>
+        <item>181.38</item>
+        <item>210.98</item>
+        <item>251.03</item>
+        <item>321.37</item>
+        <item>351.83</item>
+        <item>490.0</item>
+        <item>725.02</item>
+        <item>868.98</item>
+        <item>980.0</item>
+    </array>
 
     <!-- Array of ambient lux threshold values. This is used for determining hysteresis constraint
          values by calculating the index to use for lookup and then setting the constraint value
