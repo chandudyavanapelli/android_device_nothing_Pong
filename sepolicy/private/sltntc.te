@@ -9,3 +9,4 @@ add_service(sltntc, sltntc_service)
 binder_call(sltntc, servicemanager)
 
 rw_dir_file(sltntc, proc_simulated_temp)
+r_dir_file(sltntc, sysfs_thermal)
