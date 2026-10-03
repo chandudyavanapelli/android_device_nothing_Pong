@@ -1409,7 +1409,6 @@ vendor/bin/hw/qcrilNrd
 vendor/bin/ks
 vendor/bin/mdm_helper
 vendor/bin/mdm_helper_proxy
-vendor/bin/pd-mapper
 vendor/bin/qms
 vendor/bin/qrtr-cfg
 vendor/bin/qrtr-lookup

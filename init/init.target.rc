@@ -166,12 +166,6 @@ service gki.modprobe /vendor/bin/modprobe -b -s -p --all=/system_dlkm/lib/module
     seclabel u:r:vendor_modprobe:s0
     oneshot
 
-#pd-mapper
-service vendor.pd_mapper /vendor/bin/pd-mapper
-    class core
-    user system
-    group system
-
 #NT,start charge sevice
 service vendor.charge-default-poweroff /vendor/bin/hw/vendor.noth.hardware.charge-service
     class core
