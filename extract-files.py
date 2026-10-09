@@ -92,6 +92,14 @@ blob_fixups: blob_fixups_user_type = {
             rb'/sys/devices/platform/soc/994000\.i2c/i2c-0/0-003a(/leds/led_strips/\w+\x00)',
             b'/sys/class\\1' + b'\x00' * 39,
         ),
+    (
+        'vendor/bin/hw/vendor.qti.media.c2@1.0-service',
+        'vendor/bin/hw/vendor.qti.media.c2audio@1.0-service',
+    ): blob_fixup()
+        .sig_replace(
+            '00 2a 80 52',
+            '00 2c 80 52',
+        ),
     'vendor/bin/qcc-trd': blob_fixup()
         .replace_needed('libgrpc++_unsecure.so', 'libgrpc++_unsecure_prebuilt.so'),
     'vendor/etc/display/DPU8__.xml': blob_fixup()
