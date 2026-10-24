@@ -1018,7 +1018,7 @@ vendor/lib64/libllvm-qcom.so|69b8dbdca25440a1ad371befc9458535a5c85d52
 vendor/lib64/libllvm-qgl.so|5ed354f006321f5199f24fbd2e821a9a3a2e45b4
 
 # Graphics (Vulkan) - from PDX268 74.1.A.2.42
-vendor/lib64/hw/vulkan.adreno.so|977aa3028dbbb67f2c15ccb5574e6ed11559df9c
+vendor/lib64/hw/vulkan.adreno.so|977aa3028dbbb67f2c15ccb5574e6ed11559df9c|c4b27e8bf97aa8b7fe8ba76ef1e426532420ef46
 
 # Graphics firmware
 vendor/firmware/a610_zap.b00
