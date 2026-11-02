@@ -57,8 +57,6 @@ blob_fixups: blob_fixups_user_type = {
     (
         'vendor/bin/hw/android.hardware.gnss-aidl-service-qti',
         'vendor/lib64/hw/android.hardware.gnss-aidl-impl-qti.so',
-        'vendor/lib64/libgarden.so',
-        'vendor/lib64/libgarden_haltests_e2e.so',
     ): blob_fixup()
         .replace_needed('android.hardware.gnss-V1-ndk_platform.so', 'android.hardware.gnss-V1-ndk.so'),
     (
