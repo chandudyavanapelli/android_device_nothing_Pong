@@ -113,6 +113,13 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/etc/gps.conf': blob_fixup()
         .binary_regex_replace(b'DEBUG_LEVEL = 3', b'DEBUG_LEVEL = 2')
         .binary_regex_replace(b'com.example.android.locationattribution', b'com.google.android.carrierlocation'),
+    'vendor/etc/init/hw/init.qti.kernel.rc': blob_fixup()
+        .regex_replace('.*boot_adsp/boot 1\n', '')
+        .regex_replace(
+            '(    wait_for_prop vendor.all.modules.ready 1\n)',
+            '\\1    mount_all /vendor/etc/charger_fw_fstab.qti --early\n'
+            '    exec_background u:r:vendor_qti_init_shell_bg:s0 -- /vendor/bin/init.qti.write.sh /sys/kernel/boot_adsp/boot 1\n',
+        ),
     'vendor/etc/libnfc-nci.conf': blob_fixup()
         .regex_replace('NFC_DEBUG_ENABLED=1', 'NFC_DEBUG_ENABLED=0'),
     'vendor/etc/libnfc-nxp.conf': blob_fixup()
