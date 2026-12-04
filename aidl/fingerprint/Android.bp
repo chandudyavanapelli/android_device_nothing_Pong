@@ -29,11 +29,11 @@ lineage_hardware_biometrics_config_default {
 }
 
 cc_binary {
-    name: "android.hardware.biometrics.fingerprint-service.lineage",
+    name: "android.hardware.biometrics.fingerprint-service.nt.pong",
     defaults: ["lineage_hardware_biometrics_config_default"],
     relative_install_path: "hw",
-    init_rc: ["android.hardware.biometrics.fingerprint-service.lineage.rc"],
-    vintf_fragments: ["android.hardware.biometrics.fingerprint-service.lineage.xml"],
+    init_rc: ["android.hardware.biometrics.fingerprint-service.nt.pong.rc"],
+    vintf_fragments: ["android.hardware.biometrics.fingerprint-service.nt.pong.xml"],
     srcs: [
         "CancellationSignal.cpp",
         "Fingerprint.cpp",
