@@ -82,6 +82,24 @@
         <string name="call_screening_app">com.trustonic.telecoms.standard.dlc/com.trustonic.telecoms.entrypoint.carrier.CallScreeningService</string>
         <string name="call_redirection_service_component_name_string">com.trustonic.telecoms.standard.dlc/com.trustonic.telecoms.entrypoint.carrier.CallRedirectionService</string>
         <boolean name="show_ims_registration_status_bool" value="true" />
+        <int-array name="5g_nr_ssrsrp_thresholds_int_array" num="4">
+            <item value="-119" />
+            <item value="-113" />
+            <item value="-105" />
+            <item value="-97" />
+        </int-array>
+        <int-array name="lte_rsrp_thresholds_int_array" num="4">
+            <item value="-126" />
+            <item value="-118" />
+            <item value="-110" />
+            <item value="-97" />
+        </int-array>
+        <int-array name="wcdma_rscp_thresholds_int_array" num="4">
+            <item value="-112" />
+            <item value="-107" />
+            <item value="-97" />
+            <item value="-91" />
+        </int-array>
     </carrier_config>
     <carrier_config mcc="001" mnc="01">
         <boolean name="carrier_volte_available_bool" value="true" />
