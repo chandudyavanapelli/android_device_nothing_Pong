@@ -682,7 +682,6 @@ vendor/lib64/libntcamskia.so;DISABLE_CHECKELF
 vendor/lib64/libntcamthread.so
 vendor/lib64/libntcamultrahdr.so
 vendor/lib64/libntcamyuv.so
-vendor/lib64/libntf.so
 vendor/lib64/libntofflinepostproc.so
 vendor/lib64/libomp.so
 vendor/lib64/libopencv.so
@@ -1442,6 +1441,11 @@ vendor/lib64/libpn560_fw.so
 vendor/bin/hw/vendor.noth.hardware.charge-service
 vendor/etc/init/vendor.noth.hardware.charge-service.rc
 vendor/etc/vintf/manifest/vendor.noth.hardware.charge-service.xml
+
+# Nothing features
+vendor/bin/ntf-service
+vendor/etc/init/init.ntf.rc
+vendor/lib64/libntf.so
 
 # Peripheral manager
 vendor/bin/pm-proxy

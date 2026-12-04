@@ -1,0 +1,9 @@
+type ntf, domain;
+type ntf_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(ntf)
+
+type ntf_file, file_type;
+file_type_auto_trans(ntf, device, ntf_file)
+allow ntf ntf_file:file map;
+
+allow hal_camera_default ntf_file:file { r_file_perms map };

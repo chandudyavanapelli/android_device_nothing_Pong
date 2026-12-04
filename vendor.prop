@@ -201,6 +201,13 @@ debug.stagefright.c2inputsurface=-1
 # Netflix
 ro.netflix.bsp_rev=Q8450-34634-1
 
+# Nothing features
+ro.vendor.nothing.feature.base=0xe24800001004458438124a040106b4247b97ffL
+ro.vendor.nothing.feature.diff.device.Pong=0x24100003044002001aa4144ac04803d1842000L
+ro.vendor.nothing.feature.diff.product.Pong=0x0
+ro.vendor.nothing.feature.diff.product.PongEEA=0x8000000000000000000000L
+ro.vendor.nothing.feature.diff.product.PongIND=0x10000000000000000000000L
+
 # Perf
 ro.vendor.extension_library=libqti-perfd-client.so
 ro.vendor.perf-hal.ver=2.3
