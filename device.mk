@@ -190,7 +190,7 @@ PRODUCT_PACKAGES += \
     init.class_main.sh \
     init.kernel.post_boot.sh \
     init.nt.hw.rc \
-    init.nt.hw.rc.recovery \
+    init.nt.hw.recovery.rc \
     init.nt.rc \
     init.qcom.early_boot.sh \
     init.qcom.rc \
