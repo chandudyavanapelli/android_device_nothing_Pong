@@ -3,6 +3,10 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+on early-boot
+    # Glyphs
+    chown system system /mnt/vendor/persist/color
+
 on boot
     # Fingerprint
     chown system system /dev/goodix_fp
@@ -14,12 +18,6 @@ on boot
     write /sys/devices/platform/goodix_ts.0/gesture/fod_en 1
     chown system system /sys/devices/platform/goodix_ts.0/gesture/single_en
     write /sys/devices/platform/goodix_ts.0/gesture/single_en 1
-
-    # Glyphs
-    chown system system /sys/devices/platform/soc/994000.i2c/i2c-0/0-003a/leds/led_strips/all_white_brightness
-    chown system system /sys/devices/platform/soc/994000.i2c/i2c-0/0-003a/leds/led_strips/frame_brightness
-    chown system system /sys/devices/platform/soc/994000.i2c/i2c-0/0-003a/leds/led_strips/operating_mode
-    chown system system /sys/devices/platform/soc/994000.i2c/i2c-0/0-003a/leds/led_strips/single_brightness
 
 on post-fs-data
     # Camera

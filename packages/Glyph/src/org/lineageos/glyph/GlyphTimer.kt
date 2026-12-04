@@ -1,0 +1,178 @@
+/*
+ * SPDX-FileCopyrightText: The LineageOS Project
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package org.lineageos.glyph
+
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.content.BroadcastReceiver
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.media.AudioAttributes
+import android.media.Ringtone
+import android.media.RingtoneManager
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
+import android.service.quicksettings.TileService
+
+class GlyphTimer private constructor(private val context: Context) {
+    private val manager = GlyphManager.getInstance(context)
+    private val config = GlyphConfig(context)
+    private val settings = GlyphSettings(context)
+    private val notificationManager = context.getSystemService(NotificationManager::class.java)!!
+    private val handler = Handler(Looper.getMainLooper())
+
+    private var duration = 0L
+    private var endTime = 0L
+    private var ringtone: Ringtone? = null
+
+    var state = State.IDLE
+        private set
+
+    enum class State {
+        IDLE,
+        RUNNING,
+        RINGING,
+    }
+
+    private val tick =
+        object : Runnable {
+            override fun run() {
+                val remaining = endTime - SystemClock.elapsedRealtime()
+                if (remaining <= 0) {
+                    ring()
+                    return
+                }
+                manager.setEffect(
+                    config.lightTimer,
+                    (remaining * PROGRESS_SCALE / duration).toInt(),
+                )
+                handler.postDelayed(this, TICK_MS)
+            }
+        }
+
+    private val timeout = Runnable { stop() }
+
+    fun start(durationMs: Long) {
+        stop()
+        duration = durationMs
+        endTime = SystemClock.elapsedRealtime() + durationMs
+        state = State.RUNNING
+        notificationManager.createNotificationChannel(
+            NotificationChannel(
+                CHANNEL_ID,
+                context.getString(R.string.glyph_timer_title),
+                NotificationManager.IMPORTANCE_LOW,
+            )
+        )
+        notify(
+            context.getString(R.string.glyph_timer_running),
+            System.currentTimeMillis() + durationMs,
+            R.string.glyph_timer_cancel,
+        )
+        tick.run()
+        updateTile()
+    }
+
+    fun stop() {
+        handler.removeCallbacks(tick)
+        handler.removeCallbacks(timeout)
+        ringtone?.stop()
+        ringtone = null
+        manager.clear(config.lightTimer)
+        notificationManager.cancel(NOTIFICATION_ID)
+        if (state != State.IDLE) {
+            state = State.IDLE
+            updateTile()
+        }
+    }
+
+    private fun ring() {
+        state = State.RINGING
+        manager.setEffect(config.lightTimer, END_EFFECT, builtIn = true)
+        if (!settings.isTimerAlarmMuted) {
+            ringtone =
+                RingtoneManager.getRingtone(
+                        context,
+                        RingtoneManager.getActualDefaultRingtoneUri(
+                            context,
+                            RingtoneManager.TYPE_ALARM,
+                        ),
+                    )
+                    ?.apply {
+                        audioAttributes =
+                            AudioAttributes.Builder()
+                                .setUsage(AudioAttributes.USAGE_ALARM)
+                                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                                .build()
+                        isLooping = true
+                        play()
+                    }
+        }
+        notify(context.getString(R.string.glyph_timer_finished), null, R.string.glyph_timer_dismiss)
+        handler.postDelayed(timeout, RING_TIMEOUT_MS)
+        updateTile()
+    }
+
+    private fun notify(text: String, countdownTo: Long?, actionLabel: Int) {
+        val stopIntent =
+            PendingIntent.getBroadcast(
+                context,
+                0,
+                Intent(context, StopReceiver::class.java),
+                PendingIntent.FLAG_IMMUTABLE,
+            )
+        val builder =
+            Notification.Builder(context, CHANNEL_ID)
+                .setSmallIcon(R.drawable.ic_glyph_timer)
+                .setContentTitle(context.getString(R.string.glyph_timer_title))
+                .setContentText(text)
+                .setOngoing(true)
+                .setCategory(Notification.CATEGORY_ALARM)
+                .addAction(
+                    Notification.Action.Builder(null, context.getString(actionLabel), stopIntent)
+                        .build()
+                )
+        if (countdownTo != null) {
+            builder.setWhen(countdownTo).setUsesChronometer(true).setChronometerCountDown(true)
+        }
+        notificationManager.notify(NOTIFICATION_ID, builder.build())
+    }
+
+    private fun updateTile() {
+        TileService.requestListeningState(
+            context,
+            ComponentName(context, GlyphTimerTileService::class.java),
+        )
+    }
+
+    class StopReceiver : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            getInstance(context).stop()
+        }
+    }
+
+    companion object {
+        private const val CHANNEL_ID = "glyph_timer"
+        private const val NOTIFICATION_ID = 1
+
+        private const val PROGRESS_SCALE = 10000.0
+        private const val END_EFFECT = 1
+        private const val TICK_MS = 1000L
+        private const val RING_TIMEOUT_MS = 60 * 1000L
+
+        @Volatile private var instance: GlyphTimer? = null
+
+        fun getInstance(context: Context): GlyphTimer =
+            instance
+                ?: synchronized(this) {
+                    instance ?: GlyphTimer(context.applicationContext).also { instance = it }
+                }
+    }
+}
