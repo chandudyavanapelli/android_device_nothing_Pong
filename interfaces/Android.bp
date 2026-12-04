@@ -9,7 +9,7 @@ aidl_interface {
 
     backend: {
         cpp: {
-            enabled: true,
+            enabled: false,
         },
         ndk: {
             gen_log: true,
