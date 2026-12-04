@@ -43,15 +43,110 @@
     </screenBrightnessMap>
     <highBrightnessMode enabled="true">
         <transitionPoint>0.858364</transitionPoint>
-        <minimumLux>6000.0</minimumLux>
+        <minimumLux>7500.0</minimumLux>
         <timing>
-            <!-- Time limitation for HBM-->
-            <timeWindowSecs>0</timeWindowSecs>
-            <timeMaxSecs>0</timeMaxSecs>
-            <timeMinSecs>0</timeMinSecs>
+            <timeWindowSecs>1800</timeWindowSecs>
+            <timeMaxSecs>300</timeMaxSecs>
+            <timeMinSecs>60</timeMinSecs>
         </timing>
-        <!-- Thermal limitation for HBM -->
-        <thermalStatusLimit>critical</thermalStatusLimit>
         <minimumHdrPercentOfScreen>0.4</minimumHdrPercentOfScreen>
+        <sdrHdrRatioMap>
+            <point>
+                <sdrNits>2.0</sdrNits>
+                <hdrRatio>4.0</hdrRatio>
+            </point>
+            <point>
+                <sdrNits>100.0</sdrNits>
+                <hdrRatio>4.5</hdrRatio>
+            </point>
+            <point>
+                <sdrNits>200.0</sdrNits>
+                <hdrRatio>3.0</hdrRatio>
+            </point>
+            <point>
+                <sdrNits>300.0</sdrNits>
+                <hdrRatio>2.5</hdrRatio>
+            </point>
+            <point>
+                <sdrNits>400.0</sdrNits>
+                <hdrRatio>2.0</hdrRatio>
+            </point>
+            <point>
+                <sdrNits>490.0</sdrNits>
+                <hdrRatio>2.0</hdrRatio>
+            </point>
+        </sdrHdrRatioMap>
     </highBrightnessMode>
+    <autoBrightness enabled="true">
+        <brighteningLightDebounceMillis>1000</brighteningLightDebounceMillis>
+        <darkeningLightDebounceMillis>4000</darkeningLightDebounceMillis>
+        <luxToBrightnessMapping>
+            <map>
+                <point>
+                    <first>0</first>
+                    <second>0.113308914</second>
+                </point>
+                <point>
+                    <first>1</first>
+                    <second>0.113308914</second>
+                </point>
+                <point>
+                    <first>4</first>
+                    <second>0.14554335</second>
+                </point>
+                <point>
+                    <first>10</first>
+                    <second>0.24737485</second>
+                </point>
+                <point>
+                    <first>25</first>
+                    <second>0.34896216</second>
+                </point>
+                <point>
+                    <first>60</first>
+                    <second>0.3802198</second>
+                </point>
+                <point>
+                    <first>150</first>
+                    <second>0.3936508</second>
+                </point>
+                <point>
+                    <first>390</first>
+                    <second>0.43711844</second>
+                </point>
+                <point>
+                    <first>620</first>
+                    <second>0.47448108</second>
+                </point>
+                <point>
+                    <first>750</first>
+                    <second>0.4952381</second>
+                </point>
+                <point>
+                    <first>1000</first>
+                    <second>0.54163617</second>
+                </point>
+                <point>
+                    <first>1300</first>
+                    <second>0.5838828</second>
+                </point>
+                <point>
+                    <first>1700</first>
+                    <second>0.63199025</second>
+                </point>
+                <point>
+                    <first>2800</first>
+                    <second>0.7096459</second>
+                </point>
+                <point>
+                    <first>3500</first>
+                    <second>0.73650795</second>
+                </point>
+                <point>
+                    <first>4500</first>
+                    <second>0.85836387</second>
+                </point>
+            </map>
+        </luxToBrightnessMapping>
+    </autoBrightness>
 </displayConfiguration>
