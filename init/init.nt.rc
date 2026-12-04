@@ -10,6 +10,9 @@ on early-boot
     chown system system /mnt/vendor/persist/color
 
 on boot
+    # Display
+    chown system system /sys/panel_feature/skip_frame_mode
+
     # Fingerprint
     chown system system /dev/goodix_fp
 
