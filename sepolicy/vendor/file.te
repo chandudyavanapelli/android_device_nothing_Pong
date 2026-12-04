@@ -8,5 +8,8 @@ type vendor_persist_goodix_file, file_type;
 type vendor_persist_glyph_file, file_type;
 type vendor_sysfs_glyph, fs_type, sysfs_type;
 
+# Nothing features
+type ntf_file, file_type;
+
 # Wireless
 type vendor_sysfs_wireless, fs_type, sysfs_type;
