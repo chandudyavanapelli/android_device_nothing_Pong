@@ -374,7 +374,8 @@ PRODUCT_PACKAGES += \
 
 # Touch
 PRODUCT_PACKAGES += \
-    NtTouch
+    NtTouch \
+    vendor.lineage.touch-service.nt.pong
 
 # Update engine
 PRODUCT_PACKAGES += \
