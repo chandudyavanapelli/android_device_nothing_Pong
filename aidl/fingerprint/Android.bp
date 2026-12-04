@@ -67,10 +67,3 @@ cc_binary {
     ],
     vendor: true,
 }
-
-sysprop_library {
-    name: "android.hardware.biometrics.fingerprint.lineage.Props",
-    srcs: ["fingerprint.sysprop"],
-    property_owner: "Vendor",
-    vendor: true,
-}
