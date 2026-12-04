@@ -1,2 +1,5 @@
+# Glyph
+type glyph_app, domain, coredomain;
+
 # Sltntc
 type sltntc, domain, mlstrustedobject, coredomain;

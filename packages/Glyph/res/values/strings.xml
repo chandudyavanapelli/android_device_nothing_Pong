@@ -1,60 +1,121 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    SPDX-FileCopyrightText: The LineageOS Project
-    SPDX-License-Identifier: Apache-2.0
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Title of the Glyph Interface settings and of their entry in Settings [CHAR LIMIT=30] -->
+    <string name="glyph_settings_title">Glyph Interface</string>
+    <!-- Summary of the Glyph Interface entry in Settings [CHAR LIMIT=NONE] -->
+    <string name="glyph_settings_summary">Lights, brightness and features</string>
 
-    <!-- DO NOT TRANSLATE Empty summary for dynamic preferences -->
-    <string name="summary_empty" translatable="false"></string>
+    <!-- Title of the Glyph brightness slider [CHAR LIMIT=30] -->
+    <string name="glyph_brightness_title">Brightness</string>
+    <!-- Title of the switch that adjusts the Glyph brightness to the ambient light
+         [CHAR LIMIT=30] -->
+    <string name="glyph_auto_brightness_title">Adaptive brightness</string>
 
-    <!-- App Name -->
-    <string name="glyph_settings_app_name">Glyph interface</string>
+    <!-- Title of the category listing the Glyph features [CHAR LIMIT=30] -->
+    <string name="glyph_category_features">Features</string>
+    <!-- Title of the Flip to Glyph feature [CHAR LIMIT=30] -->
+    <string name="glyph_flip_title">Flip to Glyph</string>
+    <!-- Summary of the Flip to Glyph feature [CHAR LIMIT=40] -->
+    <string name="glyph_flip_summary">Silence on demand</string>
+    <!-- Description at the top of the Flip to Glyph page [CHAR LIMIT=NONE] -->
+    <string name="glyph_flip_intro">Place your phone face down to silence ringtones and notifications. The Glyph Interface still lights up.</string>
+    <!-- Title of the setting that picks the sound mode while the phone is face down
+         [CHAR LIMIT=30] -->
+    <string name="glyph_flip_ringer_mode_title">Sound mode</string>
+    <!-- Sound mode option of Flip to Glyph that silences the phone [CHAR LIMIT=30] -->
+    <string name="glyph_flip_ringer_mode_silent">Silent</string>
+    <!-- Sound mode option of Flip to Glyph that keeps vibration on [CHAR LIMIT=30] -->
+    <string name="glyph_flip_ringer_mode_vibrate">Vibrate</string>
+    <!-- Title of the Glyph Timer feature, its Quick Settings tile and its notification
+         [CHAR LIMIT=30] -->
+    <string name="glyph_timer_title">Glyph Timer</string>
+    <!-- Summary of the Glyph Timer feature [CHAR LIMIT=40] -->
+    <string name="glyph_timer_summary">Visual countdown</string>
+    <!-- Description at the top of the Glyph Timer page [CHAR LIMIT=NONE] -->
+    <string name="glyph_timer_intro">Start the Glyph Timer from Quick Settings to see the time left on the Glyph Interface.</string>
+    <!-- Title of the setting that picks the Glyph Timer duration [CHAR LIMIT=30] -->
+    <string name="glyph_timer_duration_title">Duration</string>
+    <!-- Glyph Timer duration option, in minutes [CHAR LIMIT=20] -->
+    <string name="glyph_timer_duration_minutes"><xliff:g id="minutes">%d</xliff:g> min</string>
+    <!-- Title of the switch that silences the Glyph Timer alarm [CHAR LIMIT=30] -->
+    <string name="glyph_timer_mute_alarm_title">Mute alarm</string>
+    <!-- Summary of the switch that silences the Glyph Timer alarm [CHAR LIMIT=NONE] -->
+    <string name="glyph_timer_mute_alarm_summary">Only light up when time is up</string>
+    <!-- Text of the notification while the Glyph Timer counts down [CHAR LIMIT=40] -->
+    <string name="glyph_timer_running">Counting down</string>
+    <!-- Text of the notification once the Glyph Timer has finished [CHAR LIMIT=40] -->
+    <string name="glyph_timer_finished">Time is up</string>
+    <!-- Notification button that stops the running Glyph Timer [CHAR LIMIT=20] -->
+    <string name="glyph_timer_cancel">Cancel</string>
+    <!-- Notification button that dismisses the finished Glyph Timer [CHAR LIMIT=20] -->
+    <string name="glyph_timer_dismiss">Dismiss</string>
+    <!-- Title of the essential notifications feature [CHAR LIMIT=30] -->
+    <string name="glyph_essential_title">Essential notifications</string>
+    <!-- Summary of the essential notifications feature [CHAR LIMIT=40] -->
+    <string name="glyph_essential_summary">Filter what\u2019s important</string>
+    <!-- Description at the top of the essential notifications page [CHAR LIMIT=NONE] -->
+    <string name="glyph_essential_intro">Notifications from these apps keep a light on until they are dismissed.</string>
 
-    <!-- Ambient Display -->
-    <string name="glyph_settings_enable">Glyph lights</string>
-    <string name="glyph_settings_title">Glyph interface</string>
-    <string name="glyph_settings_summary">Options for Glyph lights</string>
+    <!-- Title of the category listing the Glyph visual feedback features [CHAR LIMIT=30] -->
+    <string name="glyph_category_feedback">Visual feedback</string>
+    <!-- Title of the volume indicator feature [CHAR LIMIT=30] -->
+    <string name="glyph_volume_indicator_title">Volume indicator</string>
+    <!-- Summary of the volume indicator feature [CHAR LIMIT=40] -->
+    <string name="glyph_volume_indicator_summary">Audio level at a glance</string>
+    <!-- Description at the top of the volume indicator page [CHAR LIMIT=NONE] -->
+    <string name="glyph_volume_indicator_intro">Show the volume level on the Glyph Interface while you change it.</string>
+    <!-- Title of the assistant feature [CHAR LIMIT=30] -->
+    <string name="glyph_assistant_title">Assistant</string>
+    <!-- Summary of the assistant feature [CHAR LIMIT=40] -->
+    <string name="glyph_assistant_summary">Visual response</string>
+    <!-- Description at the top of the assistant page [CHAR LIMIT=NONE] -->
+    <string name="glyph_assistant_intro">Light up the Glyph Interface while the assistant listens and responds.</string>
+    <!-- Title of the charging meter feature [CHAR LIMIT=30] -->
+    <string name="glyph_charging_meter_title">Charging meter</string>
+    <!-- Summary of the charging meter feature [CHAR LIMIT=40] -->
+    <string name="glyph_charging_meter_summary">Wiggle for progress</string>
+    <!-- Description at the top of the charging meter page [CHAR LIMIT=NONE] -->
+    <string name="glyph_charging_meter_intro">Show the battery level on the Glyph Interface when you plug in or wiggle your phone while charging.</string>
+    <!-- Title of the Glyph Progress feature [CHAR LIMIT=30] -->
+    <string name="glyph_progress_title">Glyph Progress</string>
+    <!-- Summary of the Glyph Progress feature [CHAR LIMIT=40] -->
+    <string name="glyph_progress_summary">Third-party integrations</string>
+    <!-- Description at the top of the Glyph Progress page [CHAR LIMIT=NONE] -->
+    <string name="glyph_progress_intro">Show the progress of notifications from these apps, like downloads or deliveries.</string>
+    <!-- Title of the music visualisation feature [CHAR LIMIT=30] -->
+    <string name="glyph_music_title">Music visualisation</string>
+    <!-- Summary of the music visualisation feature [CHAR LIMIT=40] -->
+    <string name="glyph_music_summary">Give life to the party</string>
+    <!-- Description at the top of the music visualisation page [CHAR LIMIT=NONE] -->
+    <string name="glyph_music_intro">Light up the Glyph Interface to the rhythm of music and videos.</string>
+    <!-- Title of the category listing the apps a feature applies to [CHAR LIMIT=30] -->
+    <string name="glyph_category_apps">Apps</string>
 
-    <string name="glyph_settings_flip_toggle_title">Flip to Glyph</string>
-    <string name="glyph_settings_flip_toggle_summary">Mute and show Glyphs if phone is faced down</string>
+    <!-- Title of the category listing the schedules that turn off the Glyph Interface
+         [CHAR LIMIT=30] -->
+    <string name="glyph_category_schedule">Turn off automatically</string>
+    <!-- Title of the bedtime schedule [CHAR LIMIT=30] -->
+    <string name="glyph_bedtime_title">Bedtime schedule</string>
+    <!-- Description at the top of the bedtime schedule page [CHAR LIMIT=NONE] -->
+    <string name="glyph_bedtime_intro">Turn off the Glyph Interface during the hours you set, so it doesn\u2019t light up while you sleep.</string>
+    <!-- Label of the time the bedtime schedule starts [CHAR LIMIT=20] -->
+    <string name="glyph_bedtime_start_title">Start</string>
+    <!-- Label of the time the bedtime schedule ends [CHAR LIMIT=20] -->
+    <string name="glyph_bedtime_end_title">End</string>
+    <!-- Length of the bedtime schedule, in hours and minutes [CHAR LIMIT=20] -->
+    <string name="glyph_bedtime_duration"><xliff:g id="hours">%1$d</xliff:g> hr, <xliff:g id="minutes">%2$d</xliff:g> min</string>
+    <!-- Summary of the bedtime schedule: its start and end time, and its days [CHAR LIMIT=NONE] -->
+    <string name="glyph_bedtime_summary"><xliff:g id="start">%1$s</xliff:g> to <xliff:g id="end">%2$s</xliff:g>, <xliff:g id="days">%3$s</xliff:g></string>
+    <!-- Days of the bedtime schedule when it runs every day [CHAR LIMIT=30] -->
+    <string name="glyph_bedtime_every_day">Every day</string>
 
-    <string name="glyph_settings_brightness">Brightness</string>
+    <!-- Warning at the bottom of the Glyph Interface settings [CHAR LIMIT=NONE] -->
+    <string name="glyph_footer">The Glyph Interface may not be safe for those with epilepsy and other conditions with sensitivity to light.</string>
 
-    <string name="glyph_settings_charging_title">Charging</string>
-    <string name="glyph_settings_charging_level_title">Battery level</string>
-    <string name="glyph_settings_charging_level_summary">Show battery level when plugging in</string>
-    <string name="glyph_settings_charging_powershare_title">Reverse wireless charging</string>
-    <string name="glyph_settings_charging_powershare_summary">Show an animation when reverse wireless charging is detected</string>
-
-    <string name="glyph_settings_call_title">Calls</string>
-    <string name="glyph_settings_call_toggle_title">Call animation</string>
-    <string name="glyph_settings_call_toggle_summary">Flash LEDs on incoming calls</string>
-    <string name="glyph_settings_call_sub_toggle_title">Enable call animation</string>
-    <string name="glyph_settings_call_sub_animations_title">Pattern</string>
-
-    <string name="glyph_settings_notifs_title">Notifications</string>
-    <string name="glyph_settings_notifs_toggle_title">Notification animation</string>
-    <string name="glyph_settings_notifs_toggle_summary">Flash LEDs on new notifications</string>
-    <string name="glyph_settings_notifs_sub_title">Apps to allow</string>
-    <string name="glyph_settings_notifs_sub_toggle_title">Enable notification animation</string>
-    <string name="glyph_settings_notifs_sub_animations_title">Pattern</string>
-    <string name="glyph_settings_notifs_sub_essential_title">Essential Notifications</string>
-    <string name="glyph_settings_notifs_sub_essential_summary">Essential Glyph will be displayed until Essential notifications are read or dismissed</string>
-
-    <string name="glyph_settings_volume_title">Volume</string>
-    <string name="glyph_settings_volume_level_toggle_title">Volume indicator</string>
-    <string name="glyph_settings_volume_level_toggle_summary">Show volume level when adjusting</string>
-
-    <string name="glyph_settings_misc_title">Miscellaneous</string>
-    <string name="glyph_settings_music_visualizer_toggle_title">Music Visualizer</string>
-    <string name="glyph_settings_music_visualizer_toggle_summary">DISCO LIGHTS!\nthis will disable all other glyph functions while enabled</string>
-
-    <!-- QS tile -->
-    <string name="glyph_accessibility_quick_settings">Glyph</string>
-    <string name="glyph_accessibility_quick_settings_torch">Glyph torch</string>
-
-    <string name="glyph_accessibility_quick_settings_off">Off</string>
-    <string name="glyph_accessibility_quick_settings_on">On</string>
-
+    <!-- Label of the Quick Settings tile that turns on the Glyph torch [CHAR LIMIT=20] -->
+    <string name="glyph_torch_title">Glyph torch</string>
 </resources>

@@ -1,4 +1,32 @@
 aidl_interface {
+    name: "vendor.hardware.light",
+    system_ext_specific: true,
+    local_include_dir: "aidl",
+    srcs: ["aidl/vendor/hardware/light/*.aidl"],
+    stability: "vintf",
+    owner: "nothing",
+
+    backend: {
+        cpp: {
+            enabled: false,
+        },
+        ndk: {
+            enabled: false,
+        },
+        java: {
+            sdk_version: "module_current",
+        },
+    },
+    versions_with_info: [
+        {
+            version: "1",
+            imports: [],
+        },
+    ],
+    frozen: true,
+}
+
+aidl_interface {
     name: "vendor.noth.hardware.charge",
     system_ext_specific: true,
     vendor_available: true,

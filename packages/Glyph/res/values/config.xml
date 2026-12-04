@@ -1,16 +1,114 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    SPDX-FileCopyrightText: The LineageOS Project
-    SPDX-License-Identifier: Apache-2.0
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
 -->
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<resources>
+    <!-- Zones of the native frames sent to the lights HAL. 0 disables Glyph. -->
+    <integer name="config_glyphZoneCount">0</integer>
 
-    <!-- Device -->
-    <string name="glyph_settings_device" translatable="false"></string>
+    <!-- Light IDs of the ILightsExtension HAL for each feature. -->
+    <integer name="config_glyphLightBattery">100</integer>
+    <integer name="config_glyphLightMusic">101</integer>
+    <integer name="config_glyphLightNotification">102</integer>
+    <integer name="config_glyphLightRingtone">103</integer>
+    <integer name="config_glyphLightAssistant">104</integer>
+    <integer name="config_glyphLightFlip">108</integer>
+    <integer name="config_glyphLightBrightness">109</integer>
+    <integer name="config_glyphLightSdk">110</integer>
+    <integer name="config_glyphLightTimer">111</integer>
+    <integer name="config_glyphLightVolume">112</integer>
+    <integer name="config_glyphLightEssential">113</integer>
+    <integer name="config_glyphLightTorch">114</integer>
+    <integer name="config_glyphLightThirdParty">115</integer>
+    <integer name="config_glyphLightNfc">116</integer>
+    <integer name="config_glyphLightReverseCharging">101</integer>
+    <integer name="config_glyphLightRecording">105</integer>
 
-    <!-- Brighntess -->
-    <integer name="glyph_settings_brightness_max" translatable="false"></integer>
-    <integer-array name="glyph_settings_brightness_levels" translatable="false">
+    <!-- Lights from highest to lowest priority. Only the highest active light is shown. -->
+    <integer-array name="config_glyphLightPriority">
+        <item>@integer/config_glyphLightTorch</item>
+        <item>@integer/config_glyphLightBrightness</item>
+        <item>@integer/config_glyphLightRingtone</item>
+        <item>@integer/config_glyphLightTimer</item>
+        <item>@integer/config_glyphLightNfc</item>
+        <item>@integer/config_glyphLightNotification</item>
+        <item>@integer/config_glyphLightFlip</item>
+        <item>@integer/config_glyphLightVolume</item>
+        <item>@integer/config_glyphLightBattery</item>
+        <item>@integer/config_glyphLightSdk</item>
+        <item>@integer/config_glyphLightMusic</item>
+        <item>@integer/config_glyphLightAssistant</item>
+        <item>@integer/config_glyphLightThirdParty</item>
+        <item>@integer/config_glyphLightEssential</item>
     </integer-array>
 
+    <!-- Brightness range of the lights HAL, and the level used until the user sets one. -->
+    <integer name="config_glyphBrightnessMin">0</integer>
+    <integer name="config_glyphBrightnessMax">4095</integer>
+    <integer name="config_glyphBrightnessDefault">4095</integer>
+
+    <!-- Adaptive brightness: the string type of the light sensor, and the levels applied
+         from each lux threshold on. Both arrays must have the same length. -->
+    <string name="config_glyphLightSensorType" translatable="false"></string>
+    <integer-array name="config_glyphAutoBrightnessLux" />
+    <integer-array name="config_glyphAutoBrightnessLevels" />
+
+    <!-- Flip to Glyph: the string type of the wake-up sensor reporting the phone lying face
+         down, its face down value, and how long the flip effect shows. -->
+    <string name="config_glyphFlipSensorType" translatable="false"></string>
+    <integer name="config_glyphFlipSensorFaceDownValue">0</integer>
+    <integer name="config_glyphFlipEffectDurationMs">500</integer>
+
+    <!-- Charging meter: the steps of the built-in battery effect, the string type of the
+         wake-up sensor that shows it again while charging, and how long it shows. 0 steps
+         disables it. -->
+    <integer name="config_glyphChargingSteps">0</integer>
+    <string name="config_glyphChargingSensorType" translatable="false"></string>
+    <integer name="config_glyphChargingDurationMs">2600</integer>
+
+    <!-- Zones of the volume indicator frame. 0 disables it. -->
+    <integer name="config_glyphVolumeZoneCount">0</integer>
+
+    <!-- NFC: how long the light shows, and the built-in effects for tags and payments.
+         A duration of 0 disables it. -->
+    <integer name="config_glyphNfcDurationMs">0</integer>
+    <integer name="config_glyphNfcTagEffect">0</integer>
+    <integer name="config_glyphNfcPayEffect">0</integer>
+
+    <!-- Node reading 1 while reverse charging. Empty disables the reverse charging light. -->
+    <string name="config_glyphReverseChargingStatusPath" translatable="false"></string>
+
+    <!-- Brightness of the recording indicator while the camera records video. 0 disables it. -->
+    <integer name="config_glyphRecordingBrightness">0</integer>
+
+    <!-- Frame kept lit for essential notifications, in a zone count the lights HAL accepts.
+         Empty disables them. -->
+    <integer-array name="config_glyphEssentialFrame" />
+
+    <!-- Progress bar zones from empty to full, and the zones lit beside it. Zones are comma
+         separated zones or ranges, e.g. "18-3". Empty disables progress. -->
+    <string name="config_glyphProgressZones" translatable="false"></string>
+    <string name="config_glyphProgressIndicatorZones" translatable="false"></string>
+
+    <!-- Assistant level bar from its base, and the zones lit beside it. Empty lights all zones. -->
+    <string name="config_glyphAssistantZones" translatable="false"></string>
+    <string name="config_glyphAssistantIndicatorZones" translatable="false"></string>
+
+    <!-- Frames built for other devices, as "model:zone count:sources", where sources holds one
+         entry per native zone, separated by ";". An entry is a zone of the other device, a range
+         "a-b" taking its first lit zone, or empty to keep the zone off. -->
+    <string-array name="config_glyphFrameMaps" translatable="false" />
+
+    <!-- Zone counts of the composition frames the lights HAL accepts. -->
+    <integer-array name="config_glyphCompositionZoneCounts" />
+
+    <!-- Delay of the composition lights from the start of their sound, in ms. -->
+    <integer name="config_glyphCompositionOffsetMs">0</integer>
+
+    <!-- Music and assistant lights, with one item per segment: "first band,band count,hold ms,
+         attack,decay,release,zones", and the brightness range they use. Empty disables them. -->
+    <string-array name="config_glyphAudioSegments" translatable="false" />
+    <integer name="config_glyphAudioBrightnessMin">0</integer>
+    <integer name="config_glyphAudioBrightnessMax">4095</integer>
 </resources>

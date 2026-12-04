@@ -1,2 +1,2 @@
 # Glyph
-user=system seinfo=platform isPrivApp=true name=org.lineageos.glyph domain=glyph_app type=system_app_data_file levelFrom=all
+user=_app isPrivApp=true seinfo=platform name=org.lineageos.glyph domain=glyph_app type=app_data_file levelFrom=user

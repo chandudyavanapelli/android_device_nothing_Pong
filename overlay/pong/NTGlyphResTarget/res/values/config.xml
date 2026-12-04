@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Zones: 0-1 camera, 2 diagonal, 3-18 C1 arc from right to left, 19-23 ring
+         segments C2-C6, 24 USB dot, 25-32 USB line from bottom to top. -->
+    <integer name="config_glyphZoneCount">33</integer>
+
+    <!-- Stock brightness range and default. -->
+    <integer name="config_glyphBrightnessMin">241</integer>
+    <integer name="config_glyphBrightnessMax">1306</integer>
+    <integer name="config_glyphBrightnessDefault">688</integer>
+
+    <!-- Stock adaptive brightness curve of the back light sensor. -->
+    <string name="config_glyphLightSensorType" translatable="false">android.sensor.amblient_back_light_scene</string>
+    <integer-array name="config_glyphAutoBrightnessLux">
+        <item>0</item>
+        <item>101</item>
+        <item>1001</item>
+        <item>2501</item>
+    </integer-array>
+    <integer-array name="config_glyphAutoBrightnessLevels">
+        <item>803</item>
+        <item>1230</item>
+        <item>1650</item>
+        <item>2570</item>
+    </integer-array>
+
+    <!-- Reports 2 while the phone lies face down. -->
+    <string name="config_glyphFlipSensorType" translatable="false">android.sensor.screen_upward</string>
+    <integer name="config_glyphFlipSensorFaceDownValue">2</integer>
+
+    <!-- Levels of the built-in battery effect, shown again on horizontal motion. -->
+    <integer name="config_glyphChargingSteps">9</integer>
+    <string name="config_glyphChargingSensorType" translatable="false">android.sensor.horizon_motion_detect</string>
+
+    <!-- One zone per C1 segment. -->
+    <integer name="config_glyphVolumeZoneCount">16</integer>
+
+    <!-- Built-in effect 1 for payments, and 0 for tags. -->
+    <integer name="config_glyphNfcDurationMs">250</integer>
+    <integer name="config_glyphNfcPayEffect">1</integer>
+
+    <string name="config_glyphReverseChargingStatusPath" translatable="false">/sys/class/qcom-battery/wls_reverse_status</string>
+
+    <!-- Red recording LED. -->
+    <integer name="config_glyphRecordingBrightness">2570</integer>
+
+    <!-- Diagonal, in the 5 zone format. -->
+    <integer-array name="config_glyphEssentialFrame">
+        <item>0</item>
+        <item>1365</item>
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+    </integer-array>
+
+    <!-- C1 arc from right to left, with C2 lit. -->
+    <string name="config_glyphProgressZones" translatable="false">18-3</string>
+    <string name="config_glyphProgressIndicatorZones" translatable="false">19</string>
+
+    <!-- USB line from the bottom, beside the lit USB dot. -->
+    <string name="config_glyphAssistantZones" translatable="false">25-32</string>
+    <string name="config_glyphAssistantIndicatorZones" translatable="false">24</string>
+
+    <!-- Frames built for Phone (1), Phone (2a), Phone (2a) Plus and Phone (3a). Phone (2)
+         frames match these zones and need no map. -->
+    <string-array name="config_glyphFrameMaps" translatable="false">
+        <item>A063:15:0;0;1;4;4;4;4;4;4;4;4;4;4;4;4;4;4;4;4;5;5;2;3;3;6;7;8;9;10;11;12;13;14</item>
+        <item>A142:26:25;25;24;0;2;4;6;8;9;10;12;14;15;16;18;20;21;22;23</item>
+        <item>A142P:26:25;25;24;0;2;4;6;8;9;10;12;14;15;16;18;20;21;22;23</item>
+        <item>A059:36:20-30;20-30;31-35;0;2;3;5;6;7;8;9;10;11;12;14;16;17;18;19</item>
+    </string-array>
+
+    <!-- Stock compositions use 5 zones: camera, diagonal, ring, USB line and USB dot. -->
+    <integer-array name="config_glyphCompositionZoneCounts">
+        <item>5</item>
+        <item>33</item>
+    </integer-array>
+
+    <!-- Camera, diagonal, C1 arc, C2-C6, USB dot and USB line. -->
+    <string-array name="config_glyphAudioSegments" translatable="false">
+        <item>8,4,1000,0.75,0.56,0.65,0</item>
+        <item>9,4,500,0.7,0.56,0.65,1</item>
+        <item>15,8,300,0.7,0.66,0.63,2</item>
+        <item>0,1,200,0.95,0.55,0.95,3-18</item>
+        <item>2,1,100,0.95,0.55,0.95,19</item>
+        <item>0,1,500,0.95,0.55,0.95,20</item>
+        <item>2,1,500,0.95,0.55,0.95,21</item>
+        <item>0,1,500,0.95,0.55,0.95,22</item>
+        <item>2,1,300,0.95,0.55,0.95,23</item>
+        <item>30,10,300,0.7,0.66,0.63,24</item>
+        <item>42,10,200,0.7,0.66,0.63,25-32</item>
+    </string-array>
+    <integer name="config_glyphAudioBrightnessMin">1280</integer>
+</resources>
