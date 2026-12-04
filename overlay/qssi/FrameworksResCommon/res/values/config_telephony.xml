@@ -10,7 +10,7 @@
          The network-type must be a valid DataConfigNetworkType value. If no value is found for the
          network-type in use, config_tcp_buffers will be used instead.
     -->
-    <string-array translatable="false" name="config_network_type_tcp_buffers">
+    <string-array name="config_network_type_tcp_buffers">
         <item>NR_SA_MMWAVE:2097152,6291456,16777216,512000,2097152,8388608</item>
         <item>NR_SA:2097152,6291456,16777216,512000,2097152,8388608</item>
         <item>NR_NSA_MMWAVE:2097152,6291456,16777216,512000,2097152,8388608</item>
@@ -30,20 +30,20 @@
     </string-array>
 
     <!-- Whether to adopt the predefined handover policies for IWLAN.
-         {@see CarrierConfigManager#KEY_IWLAN_HANDOVER_POLICY_STRING_ARRAY}
+         @see CarrierConfigManager#KEY_IWLAN_HANDOVER_POLICY_STRING_ARRAY
     -->
     <bool name="config_enable_iwlan_handover_policy">false</bool>
 
     <!-- IWLAN data service package name to bind to by default. If none is specified in an overlay,
          an empty string is passed in -->
-    <string translatable="false" name="config_wlan_data_service_package">vendor.qti.iwlan</string>
+    <string name="config_wlan_data_service_package" translatable="false">vendor.qti.iwlan</string>
 
     <!-- IWLAN network service package name to bind to by default. If none is specified in an
          overlay, an empty string is passed in -->
-    <string translatable="false" name="config_wlan_network_service_package">vendor.qti.iwlan</string>
+    <string name="config_wlan_network_service_package" translatable="false">vendor.qti.iwlan</string>
 
     <!-- Telephony qualified networks service package name to bind to by default. -->
-    <string translatable="false" name="config_qualified_networks_service_package">vendor.qti.iwlan</string>
+    <string name="config_qualified_networks_service_package" translatable="false">vendor.qti.iwlan</string>
 
     <!-- Whether enhanced IWLAN handover check is enabled. If enabled, telephony frameworks
          will not perform handover if the target transport is out of service, or VoPS not
