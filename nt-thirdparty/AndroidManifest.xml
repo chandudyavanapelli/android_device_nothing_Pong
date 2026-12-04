@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.nothing.thirdparty">
+
+    <permission android:name="com.nothing.ketchum.permission.ENABLE" />
+
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
+    <uses-permission android:name="org.lineageos.glyph.permission.CONTROL_GLYPH" />
+
+    <queries>
+        <package android:name="org.lineageos.glyph" />
+    </queries>
+
+    <application>
+        <service
+            android:name=".GlyphService"
+            android:exported="true"
+            android:permission="com.nothing.ketchum.permission.ENABLE">
+            <intent-filter>
+                <action android:name="com.nothing.thirdparty.bind_glyphservice" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

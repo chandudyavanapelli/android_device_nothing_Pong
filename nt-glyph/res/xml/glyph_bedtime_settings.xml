@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/glyph_bedtime_title">
+
+    <com.android.settingslib.widget.MainSwitchPreference
+        android:key="glyph_bedtime"
+        android:defaultValue="false"
+        android:title="@string/glyph_bedtime_title" />
+
+    <Preference
+        android:key="glyph_bedtime_start"
+        android:dependency="glyph_bedtime"
+        android:persistent="false"
+        android:title="@string/glyph_bedtime_start_title" />
+
+    <Preference
+        android:key="glyph_bedtime_end"
+        android:dependency="glyph_bedtime"
+        android:persistent="false"
+        android:title="@string/glyph_bedtime_end_title" />
+
+    <MultiSelectListPreference
+        android:key="glyph_bedtime_days"
+        android:dependency="glyph_bedtime"
+        android:title="@string/glyph_bedtime_days_title" />
+
+</PreferenceScreen>

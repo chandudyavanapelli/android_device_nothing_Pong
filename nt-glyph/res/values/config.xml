@@ -1,16 +1,75 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    SPDX-FileCopyrightText: The LineageOS Project
-    SPDX-License-Identifier: Apache-2.0
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
 -->
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<resources>
+    <integer name="config_glyphZoneCount">0</integer>
 
-    <!-- Device -->
-    <string name="glyph_settings_device" translatable="false"></string>
+    <integer name="config_glyphLightBattery">100</integer>
+    <integer name="config_glyphLightMusic">101</integer>
+    <integer name="config_glyphLightNotification">102</integer>
+    <integer name="config_glyphLightRingtone">103</integer>
+    <integer name="config_glyphLightAssistant">104</integer>
+    <integer name="config_glyphLightFlip">108</integer>
+    <integer name="config_glyphLightBrightness">109</integer>
+    <integer name="config_glyphLightTimer">111</integer>
+    <integer name="config_glyphLightVolume">112</integer>
+    <integer name="config_glyphLightEssential">113</integer>
+    <integer name="config_glyphLightTorch">114</integer>
+    <integer name="config_glyphLightThirdParty">115</integer>
+    <integer name="config_glyphLightNfc">116</integer>
+    <integer name="config_glyphLightReverseCharging">101</integer>
 
-    <!-- Brighntess -->
-    <integer name="glyph_settings_brightness_max" translatable="false"></integer>
-    <integer-array name="glyph_settings_brightness_levels" translatable="false">
+    <integer-array name="config_glyphLightPriority">
+        <item>@integer/config_glyphLightTorch</item>
+        <item>@integer/config_glyphLightBrightness</item>
+        <item>@integer/config_glyphLightRingtone</item>
+        <item>@integer/config_glyphLightTimer</item>
+        <item>@integer/config_glyphLightNfc</item>
+        <item>@integer/config_glyphLightReverseCharging</item>
+        <item>@integer/config_glyphLightNotification</item>
+        <item>@integer/config_glyphLightFlip</item>
+        <item>@integer/config_glyphLightBattery</item>
+        <item>@integer/config_glyphLightVolume</item>
+        <item>@integer/config_glyphLightMusic</item>
+        <item>@integer/config_glyphLightAssistant</item>
+        <item>@integer/config_glyphLightThirdParty</item>
+        <item>@integer/config_glyphLightEssential</item>
     </integer-array>
 
+    <integer name="config_glyphBrightnessMin">0</integer>
+    <integer name="config_glyphBrightnessMax">4095</integer>
+    <integer name="config_glyphBrightnessDefault">4095</integer>
+
+    <string name="config_glyphLightSensorType" translatable="false"></string>
+    <integer-array name="config_glyphAutoBrightnessLux" />
+    <integer-array name="config_glyphAutoBrightnessLevels" />
+
+    <string name="config_glyphFlipSensorType" translatable="false"></string>
+    <integer name="config_glyphFlipSensorFaceDownValue">0</integer>
+    <integer name="config_glyphFlipEffectDurationMs">500</integer>
+
+    <integer name="config_glyphChargingSteps">0</integer>
+    <string name="config_glyphChargingSensorType" translatable="false"></string>
+    <integer name="config_glyphChargingDurationMs">2600</integer>
+
+    <integer name="config_glyphVolumeZoneCount">0</integer>
+
+    <integer name="config_glyphNfcDurationMs">0</integer>
+    <integer name="config_glyphNfcTagEffect">0</integer>
+    <integer name="config_glyphNfcPayEffect">0</integer>
+
+    <string name="config_glyphReverseChargingStatusPath" translatable="false"></string>
+
+    <integer-array name="config_glyphEssentialFrame" />
+
+    <!-- Zones are comma separated zones or ranges, e.g. "18-3". -->
+    <string name="config_glyphProgressZones" translatable="false"></string>
+    <string name="config_glyphProgressIndicatorZones" translatable="false"></string>
+
+    <!-- One item per segment: "first band,band count,hold ms,attack,decay,release,zones". -->
+    <string-array name="config_glyphAudioSegments" translatable="false" />
+    <integer name="config_glyphAudioBrightnessMin">0</integer>
+    <integer name="config_glyphAudioBrightnessMax">4095</integer>
 </resources>

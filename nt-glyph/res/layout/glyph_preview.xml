@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="@dimen/settingslib_expressive_space_small1"
+    android:paddingBottom="@dimen/settingslib_expressive_space_small1">
+
+    <FrameLayout
+        android:id="@+id/glyph_preview"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/glyph_preview_background"
+        android:paddingVertical="@dimen/settingslib_expressive_space_small1" />
+
+</FrameLayout>

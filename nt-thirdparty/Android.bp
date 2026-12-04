@@ -1,0 +1,26 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+android_app {
+    name: "NtThirdParty",
+
+    srcs: [
+        "src/**/*.aidl",
+        "src/**/*.kt",
+    ],
+    aidl: {
+        local_include_dirs: ["src"],
+    },
+
+    certificate: "platform",
+    platform_apis: true,
+    privileged: true,
+    system_ext_specific: true,
+    privapp_allowlist: "privapp-permissions_com.nothing.thirdparty.xml",
+
+    static_libs: [
+        "org.lineageos.glyph-aidl",
+    ],
+}

@@ -1,89 +1,122 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    SPDX-FileCopyrightText: The LineageOS Project
-    SPDX-License-Identifier: Apache-2.0
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
 -->
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:title="@string/glyph_settings_title">
 
+    <org.lineageos.glyph.GlyphPreviewPreference
+        android:key="glyph_preview" />
+
     <com.android.settingslib.widget.MainSwitchPreference
-        android:defaultValue="false"
         android:key="glyph_enable"
-        android:title="@string/glyph_settings_enable" />
-
-    <SwitchPreferenceCompat
-        android:key="glyph_settings_flip_toggle"
         android:defaultValue="true"
-        android:title="@string/glyph_settings_flip_toggle_title"
-        android:summary="@string/glyph_settings_flip_toggle_summary" />
-
-    <SeekBarPreference
-        android:key="glyph_settings_brightness"
-        android:title="@string/glyph_settings_brightness" />
+        android:title="@string/glyph_settings_title" />
 
     <PreferenceCategory
-        android:key="glyph_settings_call"
-        android:title="@string/glyph_settings_call_title" />
+        android:key="glyph_category_general"
+        android:dependency="glyph_enable">
+
+        <com.android.settingslib.widget.SliderPreference
+            android:key="glyph_brightness"
+            android:title="@string/glyph_brightness_title"
+            app:updatesContinuously="true" />
+
+        <SwitchPreferenceCompat
+            android:key="glyph_auto_brightness"
+            android:defaultValue="true"
+            android:title="@string/glyph_auto_brightness_title" />
+
+        <Preference
+            android:key="glyph_ringtone"
+            android:title="@string/glyph_ringtones_title" />
+
+        <Preference
+            android:key="glyph_notification_sound"
+            android:title="@string/glyph_notifications_title" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="glyph_category_features"
+        android:dependency="glyph_enable"
+        android:title="@string/glyph_category_features">
 
         <com.android.settingslib.PrimarySwitchPreference
-            android:key="glyph_settings_call_toggle"
-            android:defaultValue="true"
-            android:title="@string/glyph_settings_call_toggle_title"
-            android:summary="@string/glyph_settings_call_toggle_summary" >
-            <intent android:action="android.intent.action.MAIN"
-                 android:targetPackage="org.lineageos.glyph"
-                 android:targetClass="org.lineageos.glyph.Settings.CallSettingsActivity"/>
-        </com.android.settingslib.PrimarySwitchPreference>
+            android:key="glyph_flip"
+            android:fragment="org.lineageos.glyph.FlipSettingsFragment"
+            android:title="@string/glyph_flip_title"
+            android:summary="@string/glyph_flip_summary" />
+
+        <Preference
+            android:key="glyph_timer"
+            android:fragment="org.lineageos.glyph.TimerSettingsFragment"
+            android:title="@string/glyph_timer_title"
+            android:summary="@string/glyph_timer_summary" />
+
+        <Preference
+            android:key="glyph_essential"
+            android:fragment="org.lineageos.glyph.EssentialSettingsFragment"
+            android:title="@string/glyph_essential_title"
+            android:summary="@string/glyph_essential_summary" />
+
+    </PreferenceCategory>
 
     <PreferenceCategory
-        android:key="glyph_settings_notifs"
-        android:title="@string/glyph_settings_notifs_title" />
+        android:key="glyph_category_feedback"
+        android:dependency="glyph_enable"
+        android:title="@string/glyph_category_feedback">
+
+        <SwitchPreferenceCompat
+            android:key="glyph_volume_indicator"
+            android:defaultValue="true"
+            android:title="@string/glyph_volume_indicator_title"
+            android:summary="@string/glyph_volume_indicator_summary" />
+
+        <SwitchPreferenceCompat
+            android:key="glyph_assistant"
+            android:defaultValue="true"
+            android:title="@string/glyph_assistant_title"
+            android:summary="@string/glyph_assistant_summary" />
+
+        <SwitchPreferenceCompat
+            android:key="glyph_charging_meter"
+            android:defaultValue="true"
+            android:title="@string/glyph_charging_meter_title"
+            android:summary="@string/glyph_charging_meter_summary" />
 
         <com.android.settingslib.PrimarySwitchPreference
-            android:key="glyph_settings_notifs_toggle"
-            android:defaultValue="true"
-            android:title="@string/glyph_settings_notifs_toggle_title"
-            android:summary="@string/glyph_settings_notifs_toggle_summary" >
-            <intent android:action="android.intent.action.MAIN"
-                 android:targetPackage="org.lineageos.glyph"
-                 android:targetClass="org.lineageos.glyph.Settings.NotifsSettingsActivity"/>
-        </com.android.settingslib.PrimarySwitchPreference>
-
-    <PreferenceCategory
-        android:key="glyph_settings_charging"
-        android:title="@string/glyph_settings_charging_title" />
+            android:key="glyph_progress"
+            android:fragment="org.lineageos.glyph.ProgressSettingsFragment"
+            android:title="@string/glyph_progress_title"
+            android:summary="@string/glyph_progress_summary" />
 
         <SwitchPreferenceCompat
-            android:key="glyph_settings_charging_level"
-            android:defaultValue="true"
-            android:title="@string/glyph_settings_charging_level_title"
-            android:summary="@string/glyph_settings_charging_level_summary" />
-
-        <SwitchPreferenceCompat
-            android:key="glyph_settings_charging_powershare"
-            android:defaultValue="true"
-            android:title="@string/glyph_settings_charging_powershare_title"
-            android:summary="@string/glyph_settings_charging_powershare_summary" />
-
-    <PreferenceCategory
-        android:key="glyph_settings_volume"
-        android:title="@string/glyph_settings_volume_title" />
-
-        <SwitchPreferenceCompat
-            android:key="glyph_settings_volume_level_toggle"
-            android:defaultValue="true"
-            android:title="@string/glyph_settings_volume_level_toggle_title"
-            android:summary="@string/glyph_settings_volume_level_toggle_summary" />
-
-    <PreferenceCategory
-        android:key="glyph_settings_misc"
-        android:title="@string/glyph_settings_misc_title" />
-
-        <SwitchPreferenceCompat
-            android:key="glyph_settings_music_visualizer_toggle"
+            android:key="glyph_music"
             android:defaultValue="false"
-            android:title="@string/glyph_settings_music_visualizer_toggle_title"
-            android:summary="@string/glyph_settings_music_visualizer_toggle_summary" />
+            android:title="@string/glyph_music_title"
+            android:summary="@string/glyph_music_summary" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="glyph_category_schedule"
+        android:dependency="glyph_enable"
+        android:title="@string/glyph_category_schedule">
+
+        <com.android.settingslib.PrimarySwitchPreference
+            android:key="glyph_bedtime"
+            android:fragment="org.lineageos.glyph.BedtimeSettingsFragment"
+            android:title="@string/glyph_bedtime_title" />
+
+    </PreferenceCategory>
+
+    <com.android.settingslib.widget.FooterPreference
+        android:key="glyph_footer"
+        android:title="@string/glyph_footer"
+        app:allowDividerAbove="false" />
 
 </PreferenceScreen>

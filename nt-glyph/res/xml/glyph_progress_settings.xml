@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/glyph_progress_title">
+
+    <com.android.settingslib.widget.TopIntroPreference
+        android:key="glyph_progress_intro"
+        android:title="@string/glyph_progress_intro" />
+
+    <com.android.settingslib.widget.MainSwitchPreference
+        android:key="glyph_progress"
+        android:defaultValue="false"
+        android:title="@string/glyph_progress_title" />
+
+    <PreferenceCategory
+        android:key="apps"
+        android:dependency="glyph_progress"
+        android:title="@string/glyph_apps_category" />
+
+</PreferenceScreen>
