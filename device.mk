@@ -246,7 +246,11 @@ PRODUCT_BOOT_JARS += \
 
 # Glyph
 PRODUCT_PACKAGES += \
-    NtGlyph
+    NtGlyph \
+    NtThirdParty
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/permissions/com.nothing.feature.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/com.nothing.feature.xml
 
 # Overlays
 PRODUCT_ENFORCE_RRO_TARGETS := *
