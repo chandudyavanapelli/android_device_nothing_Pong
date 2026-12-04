@@ -246,7 +246,8 @@ PRODUCT_BOOT_JARS += \
 
 # Glyph
 PRODUCT_PACKAGES += \
-    NtGlyph
+    NtGlyph \
+    NtThirdParty
 
 # Overlays
 PRODUCT_ENFORCE_RRO_TARGETS := *
@@ -278,6 +279,7 @@ PRODUCT_PACKAGES += \
     NTSettingsProviderResTarget \
     NTSettingsResTarget \
     NTSystemUIResTarget \
+    NTThirdPartyResTarget \
     NTWifiResMainlineTarget \
     NTWifiResTarget
 
