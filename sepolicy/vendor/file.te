@@ -4,5 +4,8 @@ type vendor_proc_charger, fs_type, proc_type;
 # Fingerprint
 type vendor_persist_goodix_file, file_type;
 
+# Glyph
+type vendor_sysfs_glyph, fs_type, sysfs_type;
+
 # Wireless
 type vendor_sysfs_wireless, fs_type, sysfs_type;

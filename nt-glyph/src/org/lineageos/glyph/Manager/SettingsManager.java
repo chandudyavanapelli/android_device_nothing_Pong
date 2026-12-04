@@ -17,7 +17,6 @@ import java.util.HashSet;
 import java.util.Set;
 
 import org.lineageos.glyph.Constants.Constants;
-import org.lineageos.glyph.Utils.FileUtils;
 import org.lineageos.glyph.Utils.ResourceUtils;
 
 public final class SettingsManager {
@@ -49,9 +48,8 @@ public final class SettingsManager {
     }
 
     public static int getGlyphBrightnessSetting() {
-        int d = 3; if (FileUtils.readLine("/mnt/vendor/persist/color") == "white") d = 2;
         return PreferenceManager.getDefaultSharedPreferences(context)
-                .getInt(Constants.GLYPH_BRIGHTNESS, d);
+                .getInt(Constants.GLYPH_BRIGHTNESS, 3);
     }
 
     public static boolean isGlyphChargingEnabled() {

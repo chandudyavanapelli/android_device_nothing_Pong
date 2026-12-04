@@ -32,13 +32,3 @@ allow glyph_app system_app_data_file:{
   file
   lnk_file
 } create_file_perms;
-
-allow glyph_app {
-  mnt_vendor_file
-  sysfs_leds
-}:dir r_dir_perms;
-
-allow glyph_app {
-  mnt_vendor_file
-  sysfs_leds
-}:file rw_file_perms;
