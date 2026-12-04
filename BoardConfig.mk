@@ -56,6 +56,7 @@ TARGET_NEEDS_DTBOIMAGE := true
 
 # Display
 SOONG_CONFIG_qtidisplay_udfps := true
+SOONG_CONFIG_qtidisplay_udfps_finger_flag := true
 TARGET_SCREEN_DENSITY := 420
 
 # Filesystem

@@ -439,13 +439,6 @@
          non-zero. -->
     <integer name="config_defaultPeakRefreshRate">120</integer>
 
-    <!-- The properties of a UDFPS sensor in pixels, in the order listed below: -->
-    <integer-array name="config_udfps_sensor_props" translatable="false">
-        <item>540</item>  <!-- <item>sensorLocationX</item> -->
-        <item>2186</item> <!-- <item>sensorLocationY</item> -->
-        <item>93</item>  <!-- <item>sensorRadius</item> -->
-    </integer-array>
-
     <!-- When each intermediate UDFPS enroll stage ends, as a fraction of total progress. -->
     <string-array name="config_udfps_enroll_stage_thresholds" translatable="false">
         <item>0.25</item>
