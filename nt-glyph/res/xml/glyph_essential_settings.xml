@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/glyph_essential_title">
+
+    <com.android.settingslib.widget.TopIntroPreference
+        android:key="glyph_essential_intro"
+        android:title="@string/glyph_essential_intro" />
+
+    <PreferenceCategory
+        android:key="apps"
+        android:title="@string/glyph_apps_category" />
+
+</PreferenceScreen>

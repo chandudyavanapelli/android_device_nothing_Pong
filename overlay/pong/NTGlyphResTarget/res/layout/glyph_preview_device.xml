@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:background="@drawable/glyph_preview_body"
+    android:clipChildren="false"
+    android:layout_width="105.43dp"
+    android:layout_height="225.0dp">
+    <ImageView
+        android:layout_gravity="start"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6.43dp"
+        android:layout_marginTop="5.3dp"
+        android:src="@drawable/glyph_led_a1" />
+    <ImageView
+        android:layout_gravity="start"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="11.61dp"
+        android:layout_marginTop="29.48dp"
+        android:src="@drawable/glyph_led_a2" />
+    <ImageView
+        android:layout_gravity="end"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="11.16dp"
+        android:layout_marginEnd="12.91dp"
+        android:src="@drawable/glyph_led_b1" />
+    <ImageView
+        android:layout_gravity="end"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="53.3dp"
+        android:layout_marginEnd="6.64dp"
+        android:src="@drawable/glyph_led_c1" />
+    <ImageView
+        android:layout_gravity="start"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6.33dp"
+        android:layout_marginTop="58.41dp"
+        android:src="@drawable/glyph_led_c2" />
+    <ImageView
+        android:layout_gravity="start"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="5.3dp"
+        android:layout_marginTop="84.6dp"
+        android:src="@drawable/glyph_led_c3" />
+    <ImageView
+        android:layout_gravity="start"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="3.72dp"
+        android:layout_marginTop="145.25dp"
+        android:src="@drawable/glyph_led_c4" />
+    <ImageView
+        android:layout_gravity="end"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="145.23dp"
+        android:layout_marginEnd="6.64dp"
+        android:src="@drawable/glyph_led_c5" />
+    <ImageView
+        android:layout_gravity="end"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="111.75dp"
+        android:layout_marginEnd="5.61dp"
+        android:src="@drawable/glyph_led_c6" />
+    <ImageView
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="13.33dp"
+        android:src="@drawable/glyph_led_d1" />
+    <ImageView
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="4.97dp"
+        android:src="@drawable/glyph_led_e1" />
+</FrameLayout>

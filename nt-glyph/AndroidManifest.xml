@@ -1,63 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    SPDX-FileCopyrightText: The LineageOS Project
-    SPDX-License-Identifier: Apache-2.0
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="org.lineageos.glyph"
-    android:versionCode="1"
-    android:versionName="1.0"
-    android:sharedUserId="android.uid.system">
+    package="org.lineageos.glyph">
 
-    <uses-permission android:name="android.permission.ACCESS_NOTIFICATIONS" />
-    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
-    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <permission
+        android:name="org.lineageos.glyph.permission.CONTROL_GLYPH"
+        android:protectionLevel="signature" />
+
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_ROUTING" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
 
     <application
-        android:label="@string/glyph_settings_app_name"
+        android:label="@string/glyph_settings_title"
         android:persistent="true"
-        android:defaultToDeviceProtectedStorage="true"
-        android:enableOnBackInvokedCallback="true"
-        android:directBootAware="true">
+        android:theme="@style/Theme.SubSettingsBase.Expressive">
 
         <receiver
             android:name=".BootCompletedReceiver"
-            android:exported="true"
-            android:permission="android.permission.RECEIVE_BOOT_COMPLETED">
+            android:exported="false">
             <intent-filter>
-                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
-                <category android:name="android.intent.category.DEFAULT" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
 
-        <service
-            android:name=".Services.CallReceiverService"
-            android:permission="android.permission.READ_PHONE_STATE">
-        </service>
+        <receiver
+            android:name=".GlyphTimer$StopReceiver"
+            android:exported="false" />
 
         <service
-            android:name=".Services.ChargingService">
-        </service>
+            android:name=".GlyphService"
+            android:exported="true"
+            android:permission="org.lineageos.glyph.permission.CONTROL_GLYPH" />
 
         <service
-            android:name=".Services.PowershareService">
-        </service>
-
-        <service
-            android:name=".Services.FlipToGlyphService">
-        </service>
-
-        <service
-            android:name=".Services.MusicVisualizerService">
-        </service>
-
-        <service
-            android:name=".Services.VolumeLevelService">
-        </service>
-
-        <service
-            android:name=".Services.NotificationService"
-            android:exported="false"
+            android:name=".GlyphNotificationListener"
+            android:exported="true"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
             <intent-filter>
                 <action android:name="android.service.notification.NotificationListenerService" />
@@ -65,75 +59,63 @@
         </service>
 
         <service
-            android:name=".Tiles.GlyphTileService"
+            android:name=".GlyphTileService"
             android:exported="true"
-            android:label="@string/glyph_accessibility_quick_settings"
-            android:icon="@drawable/ic_glyphs_logo"
+            android:icon="@drawable/ic_glyph"
+            android:label="@string/glyph_settings_title"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
             </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.TOGGLEABLE_TILE"
+                android:value="true" />
         </service>
+
         <service
-            android:name=".Tiles.TorchTileService"
+            android:name=".TorchTileService"
             android:exported="true"
-            android:label="@string/glyph_accessibility_quick_settings_torch"
-            android:icon="@drawable/ic_glyphs_logo"
+            android:icon="@drawable/ic_glyph_torch"
+            android:label="@string/glyph_torch_title"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.TOGGLEABLE_TILE"
+                android:value="true" />
+        </service>
+
+        <service
+            android:name=".GlyphTimerTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_glyph_timer"
+            android:label="@string/glyph_timer_title"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
             </intent-filter>
         </service>
-        <activity
-            android:name=".Tiles.TileActivity"
-            android:exported="true"
-            android:theme="@style/Theme.SubSettingsBase.Expressive">
-            <intent-filter>
-                <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
-            </intent-filter>
-        </activity>
 
         <activity
-            android:name=".Settings.SettingsActivity"
-            android:configChanges="orientation|screenSize"
+            android:name=".GlyphSettingsActivity"
             android:exported="true"
-            android:label="@string/glyph_settings_title"
-            android:theme="@style/Theme.SubSettingsBase.Expressive">
+            android:label="@string/glyph_settings_title">
             <intent-filter>
                 <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
             </intent-filter>
             <meta-data
                 android:name="com.android.settings.category"
                 android:value="com.android.settings.category.ia.system" />
             <meta-data
                 android:name="com.android.settings.icon"
-                android:resource="@drawable/ic_glyphs_logo" />
+                android:resource="@drawable/ic_glyph" />
             <meta-data
                 android:name="com.android.settings.summary"
-                android:value="@string/glyph_settings_summary" />
-             <meta-data
-                android:name="com.android.settings.order"
-                android:value="-255" />
-        </activity>
-
-        <activity
-            android:name=".Settings.CallSettingsActivity"
-            android:configChanges="orientation|screenSize"
-            android:exported="false"
-            android:theme="@style/Theme.SubSettingsBase.Expressive">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-            </intent-filter>
-        </activity>
-
-        <activity
-            android:name=".Settings.NotifsSettingsActivity"
-            android:configChanges="orientation|screenSize"
-            android:exported="false"
-            android:theme="@style/Theme.SubSettingsBase.Expressive">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-            </intent-filter>
+                android:resource="@string/glyph_settings_summary" />
         </activity>
 
     </application>

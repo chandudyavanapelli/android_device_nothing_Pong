@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:title="@string/glyph_timer_title">
+
+    <com.android.settingslib.widget.TopIntroPreference
+        android:key="glyph_timer_intro"
+        android:title="@string/glyph_timer_intro" />
+
+    <ListPreference
+        android:key="glyph_timer_duration"
+        android:defaultValue="300000"
+        android:entries="@array/glyph_timer_duration_entries"
+        android:entryValues="@array/glyph_timer_duration_values"
+        android:title="@string/glyph_timer_duration_title"
+        app:useSimpleSummaryProvider="true" />
+
+    <SwitchPreferenceCompat
+        android:key="glyph_timer_mute_alarm"
+        android:defaultValue="false"
+        android:title="@string/glyph_timer_mute_alarm_title"
+        android:summary="@string/glyph_timer_mute_alarm_summary" />
+
+</PreferenceScreen>

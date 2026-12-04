@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <color name="glyph_preview_body">#0f1013</color>
+    <color name="glyph_preview_led">#f0f2f2</color>
+</resources>
