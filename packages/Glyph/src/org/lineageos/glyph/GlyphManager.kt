@@ -51,8 +51,7 @@ class GlyphManager private constructor(context: Context) {
         }
     }
 
-    @Synchronized
-    fun isActive(light: Int) = states.containsKey(light)
+    @Synchronized fun isActive(light: Int) = states.containsKey(light)
 
     @Synchronized
     fun setBrightness(value: Int) {

@@ -49,7 +49,10 @@ class GlyphTimer private constructor(private val context: Context) {
                     ring()
                     return
                 }
-                manager.setEffect(config.lightTimer, (remaining * PROGRESS_SCALE / duration).toInt())
+                manager.setEffect(
+                    config.lightTimer,
+                    (remaining * PROGRESS_SCALE / duration).toInt(),
+                )
                 handler.postDelayed(this, TICK_MS)
             }
         }

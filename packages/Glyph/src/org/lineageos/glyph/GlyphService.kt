@@ -147,7 +147,8 @@ class GlyphService : Service(), SharedPreferences.OnSharedPreferenceChangeListen
             } else {
                 now.get(Calendar.DAY_OF_WEEK)
             }
-        val inWindow = if (start <= end) minutes in start until end else minutes >= start || minutes < end
+        val inWindow =
+            if (start <= end) minutes in start until end else minutes >= start || minutes < end
         return inWindow && startDay.toString() in settings.bedtimeDays
     }
 

@@ -34,8 +34,7 @@ class TorchTileService : TileService() {
     private fun updateTile() {
         qsTile?.apply {
             state =
-                if (manager.isActive(config.lightTorch)) Tile.STATE_ACTIVE
-                else Tile.STATE_INACTIVE
+                if (manager.isActive(config.lightTorch)) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
             updateTile()
         }
     }

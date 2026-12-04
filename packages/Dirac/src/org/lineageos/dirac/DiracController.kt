@@ -161,8 +161,7 @@ class DiracController(private val context: Context) :
         val config =
             when (output) {
                 Output.SPEAKER -> mode.speakerConfig
-                Output.HEADSET ->
-                    mode.headsetConfig.takeIf { prefs.getBoolean(KEY_HEADSET, true) }
+                Output.HEADSET -> mode.headsetConfig.takeIf { prefs.getBoolean(KEY_HEADSET, true) }
                 Output.OTHER -> null
             }
         try {
@@ -197,7 +196,8 @@ class DiracController(private val context: Context) :
     // Apps often mislabel their audio, so known apps are matched by package first, as on stock.
     private fun modeOf(config: AudioPlaybackConfiguration): Mode? {
         val packages = packageManager.getPackagesForUid(config.clientUid) ?: emptyArray()
-        packages.firstNotNullOfOrNull { appModes[it] }?.let { return it }
+        val appMode = packages.firstNotNullOfOrNull { appModes[it] }
+        if (appMode != null) return appMode
         val attributes = config.audioAttributes
         when (attributes.usage) {
             AudioAttributes.USAGE_GAME -> return Mode.GAME

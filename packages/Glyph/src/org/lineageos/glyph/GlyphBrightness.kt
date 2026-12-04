@@ -21,7 +21,9 @@ class GlyphBrightness(
     private val sensor =
         config.lightSensorType
             .takeIf { it.isNotEmpty() }
-            ?.let { type -> sensorManager.getSensorList(Sensor.TYPE_ALL).find { it.stringType == type } }
+            ?.let { type ->
+                sensorManager.getSensorList(Sensor.TYPE_ALL).find { it.stringType == type }
+            }
 
     private var listening = false
 
