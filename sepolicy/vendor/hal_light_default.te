@@ -1,5 +1,5 @@
 allow hal_light_default mnt_vendor_file:dir search;
 allow hal_light_default vendor_glyph_device:chr_file { map rw_file_perms };
 allow hal_light_default vendor_persist_glyph_file:file r_file_perms;
-allow hal_light_default vendor_sysfs_glyph:dir r_dir_perms;
-allow hal_light_default vendor_sysfs_glyph:file rw_file_perms;
+
+rw_dir_file(hal_light_default, vendor_sysfs_glyph)
