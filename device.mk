@@ -307,7 +307,8 @@ $(call soong_config_set,lineage_powershare,powershare_path,/sys/class/qcom-batte
 
 # Sensors
 PRODUCT_PACKAGES += \
-    android.hardware.sensors@2.1-service.nt.pong-multihal \
+    android.hardware.sensors-service.multihal \
+    sensors.dynamic_sensor_hal \
     sensors.nt.pong
 
 PRODUCT_COPY_FILES += \
