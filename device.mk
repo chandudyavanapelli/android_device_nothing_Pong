@@ -346,11 +346,10 @@ BOARD_SHIPPING_API_LEVEL := 33
 PRODUCT_SHIPPING_API_LEVEL := $(BOARD_SHIPPING_API_LEVEL)
 
 # Sku properties
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/sku/build_CAPE.prop:$(TARGET_COPY_OUT_ODM)/etc/build_CAPE.prop \
-    $(LOCAL_PATH)/sku/build_EEA.prop:$(TARGET_COPY_OUT_ODM)/etc/build_EEA.prop \
-    $(LOCAL_PATH)/sku/build_IND.prop:$(TARGET_COPY_OUT_ODM)/etc/build_IND.prop \
-    $(LOCAL_PATH)/sku/build_ROW.prop:$(TARGET_COPY_OUT_ODM)/etc/build_ROW.prop
+SKU_PROP_FILES := $(wildcard $(LOCAL_PATH)/properties/sku/*.prop)
+
+PRODUCT_COPY_FILES += $(foreach f,$(SKU_PROP_FILES), \
+    $(f):$(TARGET_COPY_OUT_ODM)/etc/$(notdir $(f)))
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
