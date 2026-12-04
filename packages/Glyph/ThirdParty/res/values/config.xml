@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <integer name="config_glyphZoneCount">0</integer>
+
+    <!-- Frames built for other devices, as "model:zone count:sources", where sources holds one
+         entry per native zone, separated by ";". An entry is a zone of the other device, a range
+         "a-b" taking its first lit zone, or empty to keep the zone off. -->
+    <string-array name="config_glyphFrameMaps" translatable="false" />
+</resources>
