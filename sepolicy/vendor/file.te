@@ -5,6 +5,7 @@ type vendor_proc_charger, fs_type, proc_type;
 type vendor_persist_goodix_file, file_type;
 
 # Glyph
+type vendor_persist_glyph_file, file_type;
 type vendor_sysfs_glyph, fs_type, sysfs_type;
 
 # Wireless
