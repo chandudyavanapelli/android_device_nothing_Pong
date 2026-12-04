@@ -105,7 +105,9 @@ class GlyphService : Service() {
     override fun onDestroy() {
         activityManager.removeOnUidImportanceListener(uidListener)
         synchronized(clients) {
-            for (i in 0 until clients.size()) closeSessionLocked(clients.keyAt(i), clients.valueAt(i))
+            for (i in 0 until clients.size()) {
+                closeSessionLocked(clients.keyAt(i), clients.valueAt(i))
+            }
             clients.clear()
         }
         unbindService(connection)

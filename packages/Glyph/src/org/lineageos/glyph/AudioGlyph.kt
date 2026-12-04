@@ -62,7 +62,9 @@ class AudioGlyph(
         val target =
             configs
                 .filter { it.isActive && it.sessionId != AudioManager.AUDIO_SESSION_ID_GENERATE }
-                .mapNotNull { playback -> lightFor(playback.audioAttributes)?.let { playback to it } }
+                .mapNotNull { playback ->
+                    lightFor(playback.audioAttributes)?.let { playback to it }
+                }
                 .minByOrNull { (_, light) -> config.lightPriority.indexOf(light) }
         val targetSession = target?.first?.sessionId ?: 0
         val targetLight = target?.second ?: 0
