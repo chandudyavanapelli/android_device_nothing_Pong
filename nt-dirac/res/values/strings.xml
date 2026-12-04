@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="dirac_settings_title">Dirac Audio</string>
+    <string name="dirac_settings_summary">Speaker and headphone tuning</string>
+    <string name="dirac_headset_title">Wired headphones</string>
+    <string name="dirac_headset_summary">Apply Dirac tuning to wired headphones</string>
+    <string name="dirac_footer">Dirac tuning is always applied to the built-in speaker and adapts to what is playing.</string>
+</resources>

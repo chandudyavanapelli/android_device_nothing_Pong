@@ -125,8 +125,6 @@ vendor/lib64/libmcs.so
 vendor/lib64/libqtigefar.so
 
 # Audio (Dirac)
-system/etc/sysconfig/preinstalled-packages-audioeffect.xml
-system/priv-app/NothingAudioEffectService/NothingAudioEffectService.apk
 vendor/etc/dirac/dirac_resource.dar
 vendor/lib64/libdirac.so
 vendor/lib64/soundfx/libdiraceffect_NT.so

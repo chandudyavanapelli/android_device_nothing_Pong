@@ -51,6 +51,7 @@ PRODUCT_PACKAGES += \
     libqcomvisualizer \
     libqcomvoiceprocessing \
     libvolumelistener \
+    NtDirac \
     sound_trigger.primary.taro \
     vendor.qti.hardware.AGMIPC@1.0-service
 
