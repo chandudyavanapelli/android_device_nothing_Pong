@@ -1,4 +1,5 @@
 # Bluetooth
+bluetooth.core.le.max_number_of_concurrent_connections=10
 bluetooth.leaudio.dual_bidirection_swb.supported=true
 bluetooth.profile.pbap.sim.enabled=true
 bluetooth.profile.sap.server.enabled=true
