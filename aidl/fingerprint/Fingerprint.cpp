@@ -40,6 +40,8 @@ Fingerprint::Fingerprint(std::shared_ptr<FingerprintConfig> config)
         mSensorType = FingerprintSensorType::HOME_BUTTON;
     } else if (sensorTypeProp == "rear") {
         mSensorType = FingerprintSensorType::REAR;
+    } else if (sensorTypeProp == "udfps") {
+        mSensorType = FingerprintSensorType::UNDER_DISPLAY_OPTICAL;
     } else {
         mSensorType = FingerprintSensorType::UNKNOWN;
         UNIMPLEMENTED(FATAL) << "unrecognized or unimplemented fingerprint behavior: "

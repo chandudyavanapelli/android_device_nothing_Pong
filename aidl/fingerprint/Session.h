@@ -10,11 +10,11 @@
 #include <aidl/android/hardware/biometrics/fingerprint/BnSession.h>
 #include <aidl/android/hardware/biometrics/fingerprint/ISessionCallback.h>
 #include <android/log.h>
-#include <hardware/fingerprint.h>
 #include <hardware/hardware.h>
 #include <log/log.h>
 
 #include "LockoutTracker.h"
+#include "fingerprint.h"
 
 using ::aidl::android::hardware::biometrics::common::ICancellationSignal;
 using ::aidl::android::hardware::biometrics::common::OperationContext;
