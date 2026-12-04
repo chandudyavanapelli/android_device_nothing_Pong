@@ -13,3 +13,9 @@
 
 # NFC
 /dev/pn553    0660    nfc               nfc
+
+# Vibrator
+/dev/aw86927_haptic                        0600    system  system
+/sys/class/leds/aw_vibrator    activate    0660    system  system
+/sys/class/leds/aw_vibrator    duration    0660    system  system
+/sys/class/leds/aw_vibrator    gain        0660    system  system
