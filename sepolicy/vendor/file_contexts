@@ -11,6 +11,8 @@
 /vendor/bin/hw/android\.hardware\.biometrics\.fingerprint@2\.3-service\.nt\.pong    u:object_r:hal_fingerprint_default_exec:s0
 
 # Glyph
+/dev/led_strips                                                            u:object_r:vendor_glyph_device:s0
+/mnt/vendor/persist/color                                                  u:object_r:vendor_persist_glyph_file:s0
 /sys/devices/platform/soc/994000.i2c/i2c-0/0-003a/leds/led_strips(/.*)?    u:object_r:vendor_sysfs_glyph:s0
 
 # LiveDisplay
