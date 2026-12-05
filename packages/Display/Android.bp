@@ -13,6 +13,10 @@ android_app {
     privileged: true,
     system_ext_specific: true,
 
+    static_libs: [
+        "vendor.noth.hardware.sensor.sensor_extension-V1-java",
+    ],
+
     optimize: {
         optimize: true,
         proguard_flags_files: ["proguard.flags"],
