@@ -76,6 +76,8 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/bin/hw/vendor.noth.hardware.charge-service': blob_fixup()
         .add_needed('libbase_shim.so')
         .replace_needed('vendor.noth.hardware.charge-V1-ndk_platform.so', 'vendor.noth.hardware.charge-V1-ndk.so'),
+    'vendor/bin/hw/vendor.noth.hardware.sensor.sensor_extension-service': blob_fixup()
+        .replace_needed('vendor.noth.hardware.sensor.sensor_extension-V1-ndk_platform.so', 'vendor.noth.hardware.sensor.sensor_extension-V1-ndk.so'),
     (
         'vendor/bin/hw/vendor.qti.camera.provider@2.7-service_64',
         'vendor/lib64/camx.device@3.4-ext-impl.so',
