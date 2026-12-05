@@ -1,2 +1,4 @@
-allow system_app vendor_sysfs_graphics:file w_file_perms;
+hal_client_domain(system_app, vendor_hal_nt_sensor_extension)
+
+allow system_app vendor_sysfs_graphics:file rw_file_perms;
 allow system_app vendor_sysfs_touch:file w_file_perms;

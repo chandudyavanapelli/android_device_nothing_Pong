@@ -19,6 +19,7 @@ import kotlin.math.roundToInt
 
 class DisplayService : Service() {
     private lateinit var displayManager: DisplayManager
+    private lateinit var lightSensorFeed: LightSensorFeed
 
     private var skipFrameMode: String? = null
 
@@ -30,6 +31,7 @@ class DisplayService : Service() {
 
             override fun onDisplayChanged(displayId: Int) {
                 if (displayId == Display.DEFAULT_DISPLAY) {
+                    updateLightSensorFeed()
                     updateSkipFrameMode()
                 }
             }
@@ -37,6 +39,8 @@ class DisplayService : Service() {
 
     override fun onCreate() {
         displayManager = getSystemService(DisplayManager::class.java)!!
+        lightSensorFeed = LightSensorFeed(this)
+        lightSensorFeed.start()
         displayManager.registerDisplayListener(
             displayListener,
             Handler(Looper.getMainLooper()),
@@ -44,14 +48,21 @@ class DisplayService : Service() {
                 DisplayManager.EVENT_TYPE_DISPLAY_REFRESH_RATE or
                 DisplayManager.EVENT_TYPE_DISPLAY_STATE,
         )
+        updateLightSensorFeed()
         updateSkipFrameMode()
     }
 
     override fun onDestroy() {
         displayManager.unregisterDisplayListener(displayListener)
+        lightSensorFeed.stop()
     }
 
     override fun onBind(intent: Intent?): IBinder? = null
+
+    private fun updateLightSensorFeed() {
+        val display = displayManager.getDisplay(Display.DEFAULT_DISPLAY) ?: return
+        lightSensorFeed.setScreenOn(display.state == Display.STATE_ON)
+    }
 
     private fun updateSkipFrameMode() {
         val display = displayManager.getDisplay(Display.DEFAULT_DISPLAY) ?: return
