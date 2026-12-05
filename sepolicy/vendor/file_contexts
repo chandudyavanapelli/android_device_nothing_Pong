@@ -28,6 +28,9 @@
 # Partitions
 /dev/block/platform/soc/1d84000\.ufshc/by-name/vbmeta_vendor_[ab]    u:object_r:vendor_custom_ab_block_device:s0
 
+# Sensors
+/vendor/bin/hw/vendor\.noth\.hardware\.sensor\.sensor_extension-service    u:object_r:hal_nt_sensor_extension_aidl_exec:s0
+
 # Touch
 /vendor/bin/hw/vendor\.lineage\.touch-service\.nt\.pong    u:object_r:hal_lineage_touch_default_exec:s0
 

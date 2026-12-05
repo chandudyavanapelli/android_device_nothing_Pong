@@ -54,3 +54,26 @@ aidl_interface {
     ],
     frozen: true,
 }
+
+aidl_interface {
+    name: "vendor.noth.hardware.sensor.sensor_extension",
+    system_ext_specific: true,
+    vendor_available: true,
+    local_include_dir: "aidl",
+    srcs: ["aidl/vendor/noth/hardware/sensor/sensor_extension/*.aidl"],
+    stability: "vintf",
+    owner: "noth",
+
+    backend: {
+        java: {
+            sdk_version: "module_current",
+        },
+    },
+    versions_with_info: [
+        {
+            version: "1",
+            imports: [],
+        },
+    ],
+    frozen: true,
+}
