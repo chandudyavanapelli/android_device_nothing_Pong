@@ -39,6 +39,7 @@ class ChargingMeter(
     private var listening = false
 
     private val clearMeter = Runnable { manager.clear(config.lightBattery) }
+    private val rearmSensor = Runnable { registerSensor() }
 
     private val batteryReceiver =
         object : BroadcastReceiver() {
@@ -53,6 +54,7 @@ class ChargingMeter(
                     registerSensor()
                 } else {
                     unregisterSensor()
+                    handler.removeCallbacks(rearmSensor)
                     handler.removeCallbacks(clearMeter)
                     manager.clear(config.lightBattery)
                 }
@@ -70,13 +72,18 @@ class ChargingMeter(
         started = false
         context.unregisterReceiver(batteryReceiver)
         unregisterSensor()
+        handler.removeCallbacks(rearmSensor)
         handler.removeCallbacks(clearMeter)
         manager.clear(config.lightBattery)
         plugged = false
     }
 
     override fun onSensorChanged(event: SensorEvent) {
-        if (event.values[0] == 1f) show()
+        if (event.values[0] != 1f) return
+        show()
+        // The sensor reports once per activation, so activate it again shortly after.
+        unregisterSensor()
+        handler.postDelayed(rearmSensor, SENSOR_REARM_DELAY_MS)
     }
 
     override fun onAccuracyChanged(sensor: Sensor, accuracy: Int) {}
@@ -95,12 +102,16 @@ class ChargingMeter(
 
     private fun registerSensor() {
         if (listening || sensor == null) return
-        listening = sensorManager.registerListener(this, sensor, SensorManager.SENSOR_DELAY_NORMAL)
+        listening = sensorManager.registerListener(this, sensor, SensorManager.SENSOR_DELAY_UI)
     }
 
     private fun unregisterSensor() {
         if (!listening) return
         sensorManager.unregisterListener(this, sensor)
         listening = false
+    }
+
+    companion object {
+        private const val SENSOR_REARM_DELAY_MS = 3000L
     }
 }
