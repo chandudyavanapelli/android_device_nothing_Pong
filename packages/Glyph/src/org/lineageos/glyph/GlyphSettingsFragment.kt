@@ -8,6 +8,7 @@ package org.lineageos.glyph
 import android.app.Activity
 import android.content.Intent
 import android.content.SharedPreferences
+import android.media.Ringtone
 import android.media.RingtoneManager
 import android.net.Uri
 import android.os.Bundle
@@ -152,7 +153,7 @@ class GlyphSettingsFragment :
     private fun soundTitle(type: Int): CharSequence? {
         val context = requireContext()
         val uri = RingtoneManager.getActualDefaultRingtoneUri(context, type) ?: return null
-        return RingtoneManager.getRingtone(context, uri)?.getTitle(context)
+        return Ringtone.getTitle(context, uri, false, true)
     }
 
     private fun bedtimeSummary(): String {
