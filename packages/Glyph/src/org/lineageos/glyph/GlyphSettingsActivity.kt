@@ -6,6 +6,8 @@
 package org.lineageos.glyph
 
 import android.os.Bundle
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentManager
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity
@@ -15,6 +17,14 @@ class GlyphSettingsActivity :
     CollapsingToolbarBaseActivity(), PreferenceFragmentCompat.OnPreferenceStartFragmentCallback {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        supportFragmentManager.registerFragmentLifecycleCallbacks(
+            object : FragmentManager.FragmentLifecycleCallbacks() {
+                override fun onFragmentResumed(fm: FragmentManager, f: Fragment) {
+                    if (f is PreferenceFragmentCompat) title = f.preferenceScreen?.title
+                }
+            },
+            false,
+        )
         if (savedInstanceState == null) {
             supportFragmentManager
                 .beginTransaction()
@@ -34,7 +44,6 @@ class GlyphSettingsActivity :
             .replace(R.id.content_frame, fragment)
             .addToBackStack(null)
             .commit()
-        title = pref.title
         return true
     }
 }
