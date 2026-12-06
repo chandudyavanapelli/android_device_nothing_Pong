@@ -7,6 +7,7 @@ package org.lineageos.glyph
 
 import android.content.Intent
 import android.content.SharedPreferences
+import android.graphics.drawable.Drawable
 import android.os.Bundle
 import androidx.preference.PreferenceCategory
 import androidx.preference.SwitchPreferenceCompat
@@ -16,39 +17,50 @@ abstract class AppSelectionFragment(private val xml: Int, private val packagesKe
     SettingsBasePreferenceFragment() {
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(xml, rootKey)
+        val context = requireContext().applicationContext
+        // Loading every app's label and icon is slow, so do it off the main thread.
+        Thread {
+                val pm = context.packageManager
+                val apps =
+                    pm.queryIntentActivities(
+                            Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER),
+                            0,
+                        )
+                        .map { it.activityInfo.applicationInfo }
+                        .distinctBy { it.packageName }
+                        .map { App(it.packageName, it.loadLabel(pm).toString(), it.loadIcon(pm)) }
+                        .sortedBy { it.label.lowercase() }
+                activity?.runOnUiThread { if (isAdded) addApps(apps) }
+            }
+            .start()
+    }
+
+    private fun addApps(apps: List<App>) {
         val prefs = preferenceManager.sharedPreferences!!
         val category = findPreference<PreferenceCategory>(KEY_APPS)!!
-        val pm = requireContext().packageManager
-
-        pm.queryIntentActivities(
-                Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER),
-                0,
-            )
-            .map { it.activityInfo.applicationInfo }
-            .distinctBy { it.packageName }
-            .map { it to it.loadLabel(pm).toString() }
-            .sortedBy { (_, label) -> label.lowercase() }
-            .forEach { (app, label) ->
-                category.addPreference(
-                    SwitchPreferenceCompat(requireContext()).apply {
-                        title = label
-                        icon = app.loadIcon(pm)
-                        isPersistent = false
-                        isChecked = app.packageName in selected(prefs)
-                        setOnPreferenceChangeListener { _, newValue ->
-                            val packages = selected(prefs).toMutableSet()
-                            if (newValue as Boolean) packages.add(app.packageName)
-                            else packages.remove(app.packageName)
-                            prefs.edit().putStringSet(packagesKey, packages).apply()
-                            true
-                        }
+        apps.forEach { app ->
+            category.addPreference(
+                SwitchPreferenceCompat(requireContext()).apply {
+                    title = app.label
+                    icon = app.icon
+                    isPersistent = false
+                    isChecked = app.packageName in selected(prefs)
+                    setOnPreferenceChangeListener { _, newValue ->
+                        val packages = selected(prefs).toMutableSet()
+                        if (newValue as Boolean) packages.add(app.packageName)
+                        else packages.remove(app.packageName)
+                        prefs.edit().putStringSet(packagesKey, packages).apply()
+                        true
                     }
-                )
-            }
+                }
+            )
+        }
     }
 
     private fun selected(prefs: SharedPreferences) =
         prefs.getStringSet(packagesKey, null) ?: emptySet()
+
+    private data class App(val packageName: String, val label: String, val icon: Drawable)
 
     companion object {
         private const val KEY_APPS = "apps"
