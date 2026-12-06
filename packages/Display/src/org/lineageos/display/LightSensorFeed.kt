@@ -39,14 +39,16 @@ class LightSensorFeed(private val context: Context) {
     private val pollBacklight =
         object : Runnable {
             override fun run() {
-                try {
-                    val level = File(BACKLIGHT_PATH).readText().trim().toInt()
-                    if (level != backlight) {
-                        backlight = level
-                        send(CMD_BACKLIGHT, level)
+                val level =
+                    try {
+                        File(BACKLIGHT_PATH).readText().trim().toInt()
+                    } catch (e: IOException) {
+                        Log.e(TAG, "Failed to read backlight, stopping", e)
+                        return
                     }
-                } catch (e: IOException) {
-                    Log.e(TAG, "Failed to read backlight", e)
+                if (level != backlight) {
+                    backlight = level
+                    send(CMD_BACKLIGHT, level)
                 }
                 handler.postDelayed(this, BACKLIGHT_POLL_INTERVAL_MS)
             }
