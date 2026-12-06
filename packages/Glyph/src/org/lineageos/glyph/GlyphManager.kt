@@ -65,19 +65,13 @@ class GlyphManager private constructor(context: Context) {
     fun setSuppressed(value: Boolean) {
         if (suppressed == value) return
         suppressed = value
-        if (!value) return
-        val shown = shownLight
-        val shownState = shown?.let { states[it] }
-        states.keys.retainAll { it == config.lightTorch }
-        if (shown != null && shownState != null && !states.containsKey(shown)) {
-            turnOff(shown, shownState)
-            shownLight = null
-            showTop()
-        }
+        if (topLight() == shownLight) return
+        shownLight?.let { shown -> states[shown]?.let { turnOff(shown, it) } }
+        shownLight = null
+        showTop()
     }
 
     private fun request(light: Int, state: State) {
-        if (suppressed && light != config.lightTorch) return
         states[light] = state
         val top = topLight()
         if (top == shownLight) {
@@ -95,7 +89,9 @@ class GlyphManager private constructor(context: Context) {
         states[top]?.let { send(top, it) }
     }
 
-    private fun topLight(): Int? = states.keys.minByOrNull { priorityOf(it) }
+    // Lights requested while suppressed are kept to show once it ends.
+    private fun topLight(): Int? =
+        states.keys.filter { !suppressed || it == config.lightTorch }.minByOrNull { priorityOf(it) }
 
     private fun priorityOf(light: Int): Int {
         val index = config.lightPriority.indexOf(light)
