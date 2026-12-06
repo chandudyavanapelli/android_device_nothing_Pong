@@ -66,8 +66,16 @@ class AudioGlyph(
                     lightFor(playback.audioAttributes)?.let { playback to it }
                 }
                 .minByOrNull { (_, light) -> config.lightPriority.indexOf(light) }
-        val targetSession = target?.first?.sessionId ?: 0
         val targetLight = target?.second ?: 0
+        // Media plays through the output carrying the global effects (e.g. Dirac), which
+        // enabling an effect on its session would suspend, so capture its output mix instead.
+        val targetSession =
+            when (target?.first?.audioAttributes?.usage) {
+                null -> 0
+                AudioAttributes.USAGE_MEDIA,
+                AudioAttributes.USAGE_GAME -> AUDIO_SESSION_OUTPUT_MIX
+                else -> target.first.sessionId
+            }
         if (targetSession == session && targetLight == light) return
 
         release()
@@ -124,5 +132,7 @@ class AudioGlyph(
 
     companion object {
         private const val TAG = "AudioGlyph"
+
+        private const val AUDIO_SESSION_OUTPUT_MIX = 0
     }
 }
