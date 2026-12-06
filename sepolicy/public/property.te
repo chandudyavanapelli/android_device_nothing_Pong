@@ -1,2 +1,2 @@
 # Fingerprint
-vendor_internal_prop(system_fingerprint_prop)
+vendor_restricted_prop(system_fingerprint_prop)
