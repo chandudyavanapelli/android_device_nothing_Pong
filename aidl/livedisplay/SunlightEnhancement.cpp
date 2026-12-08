@@ -14,8 +14,7 @@ namespace vendor {
 namespace lineage {
 namespace livedisplay {
 
-static constexpr const char* kHbmPath =
-    "/sys/panel_feature/hbm_mode";
+static constexpr const char* kHbmPath = "/sys/panel_feature/hbm_mode";
 
 ndk::ScopedAStatus SunlightEnhancement::getEnabled(bool* _aidl_return) {
     std::ifstream file(kHbmPath);
