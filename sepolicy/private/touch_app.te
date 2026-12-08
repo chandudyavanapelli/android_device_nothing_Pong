@@ -1,0 +1,6 @@
+type touch_app, domain, coredomain;
+
+app_domain(touch_app)
+hal_client_domain(touch_app, vendor_hal_nt_touch)
+
+allow touch_app app_api_service:service_manager find;

@@ -1,4 +1,5 @@
 on boot
+    chown system system /sys/devices/platform/goodix_ts.0/edge_mode
     chown system system /sys/devices/platform/goodix_ts.0/game_mode
 
 service vendor.touch-hal /vendor/bin/hw/vendor.lineage.touch-service.nt.pong

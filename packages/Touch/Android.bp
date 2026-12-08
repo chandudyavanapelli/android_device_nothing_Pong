@@ -1,0 +1,19 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+android_app {
+    name: "NtTouch",
+
+    srcs: ["src/**/*.kt"],
+
+    static_libs: [
+        "vendor.nothing.hardware.touch-V1-java",
+    ],
+
+    certificate: "platform",
+    platform_apis: true,
+    privileged: true,
+    system_ext_specific: true,
+}
