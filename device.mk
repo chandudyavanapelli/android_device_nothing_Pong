@@ -393,6 +393,11 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     android.hardware.thermal-service.qti
 
+# Touch
+PRODUCT_PACKAGES += \
+    NtTouch \
+    vendor.lineage.touch-service.nt.pong
+
 # Update engine
 PRODUCT_PACKAGES += \
     update_engine \

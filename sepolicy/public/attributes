@@ -1,1 +1,2 @@
 vendor_hal_attribute(nt_charge)
+vendor_hal_attribute(nt_touch)
