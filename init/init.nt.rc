@@ -7,10 +7,6 @@ on early-boot
     # Glyphs
     chown system system /mnt/vendor/persist/color
 
-on boot
-    # Fingerprint
-    chown system system /dev/goodix_fp
-
 on post-fs-data
     # Camera
     mkdir /data/vendor/camera 0775 camera camera
