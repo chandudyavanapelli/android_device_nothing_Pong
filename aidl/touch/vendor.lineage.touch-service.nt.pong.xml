@@ -4,4 +4,9 @@
         <version>1</version>
         <fqname>IHighTouchPollingRate/default</fqname>
     </hal>
+    <hal format="aidl">
+        <name>vendor.nothing.hardware.touch</name>
+        <version>1</version>
+        <fqname>IEdgeRejection/default</fqname>
+    </hal>
 </manifest>

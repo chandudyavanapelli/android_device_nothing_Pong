@@ -10,6 +10,7 @@ cc_binary {
     init_rc: ["vendor.lineage.touch-service.nt.pong.rc"],
     vintf_fragments: ["vendor.lineage.touch-service.nt.pong.xml"],
     srcs: [
+        "EdgeRejection.cpp",
         "HighTouchPollingRate.cpp",
         "service.cpp",
     ],
@@ -17,5 +18,6 @@ cc_binary {
         "libbase",
         "libbinder_ndk",
         "vendor.lineage.touch-V1-ndk",
+        "vendor.nothing.hardware.touch-V1-ndk",
     ],
 }
