@@ -1,2 +1,5 @@
 # Glyph
 user=_app isPrivApp=true seinfo=platform name=org.lineageos.glyph domain=glyph_app type=app_data_file levelFrom=user
+
+# Touch
+user=_app isPrivApp=true seinfo=platform name=org.lineageos.touch domain=touch_app type=app_data_file levelFrom=user

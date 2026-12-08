@@ -3,3 +3,6 @@ vendor.noth.hardware.camera.INtCamService/default    u:object_r:hal_nt_camera_ai
 
 # Charging
 vendor.noth.hardware.charge.ICharge/default    u:object_r:hal_nt_charge_aidl_service:s0
+
+# Touch
+vendor.nothing.hardware.touch.IEdgeRejection/default    u:object_r:hal_nt_touch_aidl_service:s0
