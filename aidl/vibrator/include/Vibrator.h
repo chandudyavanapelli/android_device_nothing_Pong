@@ -37,9 +37,9 @@ namespace hardware {
 namespace vibrator {
 
 class InputFFDevice {
-public:
+  public:
     InputFFDevice();
-    int playEffect(int effectId, EffectStrength es, long *playLengthMs);
+    int playEffect(int effectId, EffectStrength es, long* playLengthMs);
     int on(int32_t timeoutMs);
     int off();
     int setAmplitude(uint8_t amplitude);
@@ -47,15 +47,16 @@ public:
     bool mSupportEffects;
     bool mSupportExternalControl;
     bool mInExternalControl;
-private:
-    int play(int effectId, uint32_t timeoutMs, long *playLengthMs);
+
+  private:
+    int play(int effectId, uint32_t timeoutMs, long* playLengthMs);
     int mVibraFd;
     int16_t mCurrAppId;
     int16_t mCurrMagnitude;
 };
 
 class LedVibratorDevice {
-public:
+  public:
     LedVibratorDevice();
     int on(int32_t timeoutMs);
     int off();
@@ -63,21 +64,21 @@ public:
     bool mDetected;
     int32_t mTimeoutMs;
     int32_t mLevel;
-    int write_value(const char *file, const char *value);
-    int write_value(const char *file, int value);
+    int write_value(const char* file, const char* value);
+    int write_value(const char* file, int value);
 };
 
 class Vibrator : public BnVibrator {
-public:
+  public:
     class InputFFDevice ff;
     class LedVibratorDevice ledVib;
     ndk::ScopedAStatus getCapabilities(int32_t* _aidl_return) override;
     ndk::ScopedAStatus off() override;
     ndk::ScopedAStatus on(int32_t timeoutMs,
-            const std::shared_ptr<IVibratorCallback>& callback) override;
+                          const std::shared_ptr<IVibratorCallback>& callback) override;
     ndk::ScopedAStatus perform(Effect effect, EffectStrength strength,
-            const std::shared_ptr<IVibratorCallback>& callback,
-            int32_t* _aidl_return) override;
+                               const std::shared_ptr<IVibratorCallback>& callback,
+                               int32_t* _aidl_return) override;
     ndk::ScopedAStatus getSupportedEffects(std::vector<Effect>* _aidl_return) override;
     ndk::ScopedAStatus setAmplitude(float amplitude) override;
     ndk::ScopedAStatus setExternalControl(bool enabled) override;
@@ -91,16 +92,16 @@ public:
     ndk::ScopedAStatus getSupportedAlwaysOnEffects(std::vector<Effect>* _aidl_return) override;
     ndk::ScopedAStatus alwaysOnEnable(int32_t id, Effect effect, EffectStrength strength) override;
     ndk::ScopedAStatus alwaysOnDisable(int32_t id) override;
-    ndk::ScopedAStatus getResonantFrequency(float *resonantFreqHz) override;
-    ndk::ScopedAStatus getQFactor(float *qFactor) override;
-    ndk::ScopedAStatus getFrequencyResolution(float *freqResolutionHz) override;
-    ndk::ScopedAStatus getFrequencyMinimum(float *freqMinimumHz) override;
-    ndk::ScopedAStatus getBandwidthAmplitudeMap(std::vector<float> *_aidl_return) override;
-    ndk::ScopedAStatus getPwlePrimitiveDurationMax(int32_t *durationMs) override;
-    ndk::ScopedAStatus getPwleCompositionSizeMax(int32_t *maxSize) override;
+    ndk::ScopedAStatus getResonantFrequency(float* resonantFreqHz) override;
+    ndk::ScopedAStatus getQFactor(float* qFactor) override;
+    ndk::ScopedAStatus getFrequencyResolution(float* freqResolutionHz) override;
+    ndk::ScopedAStatus getFrequencyMinimum(float* freqMinimumHz) override;
+    ndk::ScopedAStatus getBandwidthAmplitudeMap(std::vector<float>* _aidl_return) override;
+    ndk::ScopedAStatus getPwlePrimitiveDurationMax(int32_t* durationMs) override;
+    ndk::ScopedAStatus getPwleCompositionSizeMax(int32_t* maxSize) override;
     ndk::ScopedAStatus getSupportedBraking(std::vector<Braking>* supported) override;
-    ndk::ScopedAStatus composePwle(const std::vector<PrimitivePwle> &composite,
-                               const std::shared_ptr<IVibratorCallback> &callback) override;
+    ndk::ScopedAStatus composePwle(const std::vector<PrimitivePwle>& composite,
+                                   const std::shared_ptr<IVibratorCallback>& callback) override;
 };
 
 }  // namespace vibrator
