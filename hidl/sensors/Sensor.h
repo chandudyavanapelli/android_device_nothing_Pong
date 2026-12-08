@@ -22,8 +22,10 @@
 #include <unistd.h>
 
 #include <condition_variable>
+#include <fstream>
 #include <memory>
 #include <mutex>
+#include <string>
 #include <thread>
 #include <vector>
 
@@ -91,17 +93,26 @@ class OneShotSensor : public Sensor {
     virtual Result flush() override { return Result::BAD_VALUE; }
 };
 
-class UdfpsSensor : public OneShotSensor {
+class SysfsPollingOneShotSensor : public OneShotSensor {
   public:
-    UdfpsSensor(int32_t sensorHandle, ISensorsEventCallback* callback);
-    virtual ~UdfpsSensor() override;
+    SysfsPollingOneShotSensor(int32_t sensorHandle, ISensorsEventCallback* callback,
+                              const std::string& pollPath, const std::string& enablePath,
+                              const std::string& name, const std::string& typeAsString,
+                              SensorType type);
+    virtual ~SysfsPollingOneShotSensor() override;
 
     virtual void activate(bool enable) override;
+    virtual void activate(bool enable, bool notify, bool lock);
+    virtual void writeEnable(bool enable);
     virtual void setOperationMode(OperationMode mode) override;
+    virtual std::vector<Event> readEvents() override;
+    virtual void fillEventData(Event& event);
+    virtual bool readFd(const int fd);
 
   protected:
     virtual void run() override;
-    virtual std::vector<Event> readEvents();
+
+    std::ofstream mEnableStream;
 
   private:
     void interruptPoll();
@@ -109,29 +120,36 @@ class UdfpsSensor : public OneShotSensor {
     struct pollfd mPolls[2];
     int mWaitPipeFd[2];
     int mPollFd;
-
-    int mScreenX;
-    int mScreenY;
+    std::string mEnablePath;
+    std::once_flag mEnableOpenOnce;
 };
 
-class SingleTapSensor : public OneShotSensor {
+class SingleTapSensor : public SysfsPollingOneShotSensor {
   public:
-    SingleTapSensor(int32_t sensorHandle, ISensorsEventCallback* callback);
-    virtual ~SingleTapSensor() override;
+    SingleTapSensor(int32_t sensorHandle, ISensorsEventCallback* callback)
+        : SysfsPollingOneShotSensor(
+                  sensorHandle, callback, "/sys/devices/platform/goodix_ts.0/single_tap",
+                  "/sys/devices/platform/goodix_ts.0/gesture/single_en", "Single Tap Sensor",
+                  "org.lineageos.sensor.single_touch",
+                  static_cast<SensorType>(static_cast<int32_t>(SensorType::DEVICE_PRIVATE_BASE) +
+                                          2)) {}
+};
 
-    virtual void activate(bool enable) override;
-    virtual void setOperationMode(OperationMode mode) override;
-
-  protected:
-    virtual void run() override;
-    virtual std::vector<Event> readEvents();
+class UdfpsSensor : public SysfsPollingOneShotSensor {
+  public:
+    UdfpsSensor(int32_t sensorHandle, ISensorsEventCallback* callback)
+        : SysfsPollingOneShotSensor(
+                  sensorHandle, callback, "/sys/devices/platform/goodix_ts.0/fp_state",
+                  "/sys/devices/platform/goodix_ts.0/gesture/fod_en", "UDFPS Sensor",
+                  "org.lineageos.sensor.udfps",
+                  static_cast<SensorType>(static_cast<int32_t>(SensorType::DEVICE_PRIVATE_BASE) +
+                                          1)) {}
+    virtual void fillEventData(Event& event) override;
+    virtual bool readFd(const int fd) override;
 
   private:
-    void interruptPoll();
-
-    struct pollfd mPolls[2];
-    int mWaitPipeFd[2];
-    int mPollFd;
+    int mScreenX;
+    int mScreenY;
 };
 
 }  // namespace implementation
