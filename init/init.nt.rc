@@ -8,10 +8,6 @@ on early-boot
     chown system system /mnt/vendor/persist/color
     chown system system /proc/hwid
 
-on boot
-    # Fingerprint
-    chown system system /dev/goodix_fp
-
 on post-fs-data
     # Camera
     mkdir /data/vendor/camera 0775 camera camera
