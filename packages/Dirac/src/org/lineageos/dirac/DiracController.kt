@@ -15,7 +15,6 @@ import android.media.AudioDeviceCallback
 import android.media.AudioDeviceInfo
 import android.media.AudioManager
 import android.media.AudioPlaybackConfiguration
-import android.os.SystemProperties
 import android.util.Log
 import androidx.preference.PreferenceManager
 
@@ -140,9 +139,9 @@ class DiracController(private val context: Context) :
         appliedEnabled = null
     }
 
+    // Players are recreated on seeks and ads, so keep the mode while nothing is playing.
     private fun updateMode(configs: List<AudioPlaybackConfiguration>) {
-        val newMode =
-            configs.filter { it.isActive }.mapNotNull { modeOf(it) }.minOrNull() ?: Mode.MUSIC
+        val newMode = configs.filter { it.isActive }.mapNotNull { modeOf(it) }.minOrNull() ?: return
         if (newMode != mode) {
             mode = newMode
             update()
@@ -206,18 +205,17 @@ class DiracController(private val context: Context) :
         return packages.firstNotNullOfOrNull { classifier.handlerMode(it) }
     }
 
-    // Dirac expects -1..1 with 0 at the default music volume, which AudioService takes from
-    // ro.config.media_vol_default or a third of the range.
+    // Dirac is tuned for stock's 16 media steps with 10 as the default, normalized to -1..1
+    // with 0 at the default, so map the current volume onto that scale.
     private fun normalizedVolume(): Float {
         val stream = AudioManager.STREAM_MUSIC
-        val index = audioManager.getStreamVolume(stream)
-        val min = audioManager.getStreamMinVolume(stream)
         val max = audioManager.getStreamMaxVolume(stream)
-        val default =
-            SystemProperties.getInt(PROP_DEFAULT_VOLUME, -1).takeIf { it in min..max } ?: (max / 3)
-        val range = if (index > default) max - default else default - min
-        if (range <= 0) return 0f
-        return ((index - default).toFloat() / range).coerceIn(-1f, 1f)
+        if (max <= 0) return 0f
+        val index = audioManager.getStreamVolume(stream).toFloat() / max * TUNED_MAX_VOLUME
+        val range =
+            if (index > TUNED_DEFAULT_VOLUME) TUNED_MAX_VOLUME - TUNED_DEFAULT_VOLUME
+            else TUNED_DEFAULT_VOLUME
+        return ((index - TUNED_DEFAULT_VOLUME) / range).coerceIn(-1f, 1f)
     }
 
     companion object {
@@ -225,7 +223,8 @@ class DiracController(private val context: Context) :
 
         private const val KEY_HEADSET = "dirac_headset"
 
-        private const val PROP_DEFAULT_VOLUME = "ro.config.media_vol_default"
+        private const val TUNED_MAX_VOLUME = 16f
+        private const val TUNED_DEFAULT_VOLUME = 10f
 
         private val MEDIA_ATTRIBUTES =
             AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).build()
