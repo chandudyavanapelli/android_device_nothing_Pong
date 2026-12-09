@@ -23,3 +23,6 @@
 
 # NFC
 /dev/pn553    0660    nfc  nfc
+
+# Vibrator
+/dev/aw86927_haptic    0660    system  system

@@ -1,742 +1,371 @@
 /*
- * Copyright (c) 2018-2021, The Linux Foundation. All rights reserved.
- * Copyright (c) 2022, Qualcomm Innovation Center, Inc. All rights reserved.
- *
- * Redistribution and use in source and binary forms, with or without
- * modification, are permitted provided that the following conditions are
- * met:
- *     * Redistributions of source code must retain the above copyright
- *       notice, this list of conditions and the following disclaimer.
- *     * Redistributions in binary form must reproduce the above
- *       copyright notice, this list of conditions and the following
- *       disclaimer in the documentation and/or other materials provided
- *       with the distribution.
- *     * Neither the name of The Linux Foundation nor the names of its
- *       contributors may be used to endorse or promote products derived
- *       from this software without specific prior written permission.
- *
- * THIS SOFTWARE IS PROVIDED "AS IS" AND ANY EXPRESS OR IMPLIED
- * WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
- * MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT
- * ARE DISCLAIMED.  IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS
- * BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
- * CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
- * SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR
- * BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
- * WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
- * OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
- * IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ * SPDX-FileCopyrightText: The LineageOS Project
+ * SPDX-License-Identifier: Apache-2.0
  */
 
-#define LOG_TAG "vendor.qti.vibrator"
+#include "Vibrator.h"
 
-#include <cutils/properties.h>
-#include <dirent.h>
-#include <fcntl.h>
-#include <inttypes.h>
-#include <linux/input.h>
-#include <log/log.h>
-#include <string.h>
-#include <sys/ioctl.h>
+#include <android-base/logging.h>
+
+#include <algorithm>
+#include <array>
+#include <chrono>
+#include <cmath>
+#include <optional>
 #include <thread>
 
-#include "include/Vibrator.h"
-#ifdef USE_EFFECT_STREAM
-#include "effect.h"
-#endif
+#include "aac_vibra.h"
 
 namespace aidl {
 namespace android {
 namespace hardware {
 namespace vibrator {
 
-#define STRONG_MAGNITUDE 0x7fff
-#define MEDIUM_MAGNITUDE 0x5fff
-#define LIGHT_MAGNITUDE 0x3fff
-#define INVALID_VALUE -1
-#define CUSTOM_DATA_LEN 3
-#define NAME_BUF_SIZE 32
+namespace {
 
-#define MSM_CPU_LAHAINA 415
-#define APQ_CPU_LAHAINA 439
-#define MSM_CPU_SHIMA 450
-#define MSM_CPU_SM8325 501
-#define APQ_CPU_SM8325P 502
-#define MSM_CPU_YUPIK 475
-#define MSM_CPU_CAPE 530
-#define APQ_CPU_CAPE 531
-#define MSM_CPU_TARO 457
-#define MSM_CPU_TARO_LTE 552
+// RichTap HE 1.0 pattern: a version word, then 17 words per event.
+constexpr int32_t kHeVersion = 1;
+constexpr int32_t kEventContinuous = 0x1000;
+constexpr int32_t kEventTransient = 0x1001;
+constexpr size_t kEventSize = 17;
+constexpr int32_t kMaxEvents = 16;
 
-#define test_bit(bit, array) ((array)[(bit) / 8] & (1 << ((bit) % 8)))
+constexpr int32_t kMaxAmplitude = 255;
+constexpr int32_t kMaxIntensity = 100;
+constexpr int32_t kTransientMs = 18;
+constexpr int32_t kDoubleClickGapMs = 70;
+constexpr int32_t kShortOnMaxMs = 55;
+constexpr int32_t kRampMs = 5;
+constexpr int32_t kCompositionDelayMaxMs = 1000;
 
-#define LED_DEVICE "/sys/class/leds/aw_vibrator"
+struct Transient {
+    int32_t intensity;
+    int32_t frequency;
+};
 
-InputFFDevice::InputFFDevice() {
-    DIR* dp;
-    FILE* fp = NULL;
-    struct dirent* dir;
-    uint8_t ffBitmask[FF_CNT / 8];
-    char devicename[PATH_MAX];
-    const char* INPUT_DIR = "/dev/input/";
-    char name[NAME_BUF_SIZE];
-    int fd, ret;
-    int soc = property_get_int32("ro.vendor.qti.soc_id", -1);
+struct CurvePoint {
+    int32_t timeMs;
+    int32_t intensity;
+};
 
-    mVibraFd = INVALID_VALUE;
-    mSupportGain = false;
-    mSupportEffects = false;
-    mSupportExternalControl = false;
-    mCurrAppId = INVALID_VALUE;
-    mCurrMagnitude = 0x7fff;
-    mInExternalControl = false;
+struct PrimitiveWaveform {
+    int32_t durationMs;
+    int32_t frequency;
+    std::optional<std::array<CurvePoint, 4>> curve;
+};
 
-    dp = opendir(INPUT_DIR);
-    if (!dp) {
-        ALOGE("open %s failed, errno = %d", INPUT_DIR, errno);
-        return;
-    }
-
-    memset(ffBitmask, 0, sizeof(ffBitmask));
-    while ((dir = readdir(dp)) != NULL) {
-        if (dir->d_name[0] == '.' &&
-            (dir->d_name[1] == '\0' || (dir->d_name[1] == '.' && dir->d_name[2] == '\0')))
-            continue;
-
-        snprintf(devicename, PATH_MAX, "%s%s", INPUT_DIR, dir->d_name);
-        fd = TEMP_FAILURE_RETRY(open(devicename, O_RDWR));
-        if (fd < 0) {
-            ALOGE("open %s failed, errno = %d", devicename, errno);
-            continue;
-        }
-
-        ret = TEMP_FAILURE_RETRY(ioctl(fd, EVIOCGNAME(sizeof(name)), name));
-        if (ret == -1) {
-            ALOGE("get input device name %s failed, errno = %d\n", devicename, errno);
-            close(fd);
-            continue;
-        }
-
-        if (strcmp(name, "qcom-hv-haptics") && strcmp(name, "qti-haptics")) {
-            ALOGD("not a qcom/qti haptics device\n");
-            close(fd);
-            continue;
-        }
-
-        ALOGI("%s is detected at %s\n", name, devicename);
-        ret = TEMP_FAILURE_RETRY(ioctl(fd, EVIOCGBIT(EV_FF, sizeof(ffBitmask)), ffBitmask));
-        if (ret == -1) {
-            ALOGE("ioctl failed, errno = %d", errno);
-            close(fd);
-            continue;
-        }
-
-        if (test_bit(FF_CONSTANT, ffBitmask) || test_bit(FF_PERIODIC, ffBitmask)) {
-            mVibraFd = fd;
-            if (test_bit(FF_CUSTOM, ffBitmask)) mSupportEffects = true;
-            if (test_bit(FF_GAIN, ffBitmask)) mSupportGain = true;
-
-            if (soc <= 0 && (fp = fopen("/sys/devices/soc0/soc_id", "r")) != NULL) {
-                fscanf(fp, "%u", &soc);
-                fclose(fp);
-            }
-            switch (soc) {
-                case MSM_CPU_LAHAINA:
-                case APQ_CPU_LAHAINA:
-                case MSM_CPU_SHIMA:
-                case MSM_CPU_SM8325:
-                case APQ_CPU_SM8325P:
-                case MSM_CPU_TARO:
-                case MSM_CPU_TARO_LTE:
-                case MSM_CPU_YUPIK:
-                case MSM_CPU_CAPE:
-                case APQ_CPU_CAPE:
-                    mSupportExternalControl = true;
-                    break;
-                default:
-                    mSupportExternalControl = false;
-                    break;
-            }
-            break;
-        }
-
-        close(fd);
-    }
-
-    closedir(dp);
+void addTransient(std::vector<int32_t>& pattern, int32_t timeMs, Transient transient) {
+    pattern.insert(pattern.end(),
+                   {kEventTransient, timeMs, transient.intensity, transient.frequency});
+    pattern.resize(pattern.size() + kEventSize - 4);
 }
 
-/** Play vibration
- *
- *  @param effectId:  ID of the predefined effect will be played. If effectId is valid
- *                    (non-negative value), the timeoutMs value will be ignored, and the
- *                    real playing length will be set in param@playLengtMs and returned
- *                    to VibratorService. If effectId is invalid, value in param@timeoutMs
- *                    will be used as the play length for playing a constant effect.
- *  @param timeoutMs: playing length, non-zero means playing, zero means stop playing.
- *  @param playLengthMs: the playing length in ms unit which will be returned to
- *                    VibratorService if the request is playing a predefined effect.
- *                    The custom_data in periodic is reused for returning the playLengthMs
- *                    from kernel space to userspace if the pattern is defined in kernel
- *                    driver. It's been defined with following format:
- *                       <effect-ID, play-time-in-seconds, play-time-in-milliseconds>.
- *                    The effect-ID is used for passing down the predefined effect to
- *                    kernel driver, and the rest two parameters are used for returning
- *                    back the real playing length from kernel driver.
- */
-int InputFFDevice::play(int effectId, uint32_t timeoutMs, long* playLengthMs) {
-    struct ff_effect effect;
-    struct input_event play;
-    int16_t data[CUSTOM_DATA_LEN] = {0, 0, 0};
-    int ret;
-#ifdef USE_EFFECT_STREAM
-    const struct effect_stream* stream;
-#endif
-
-    /* For QMAA compliance, return OK even if vibrator device doesn't exist */
-    if (mVibraFd == INVALID_VALUE) {
-        if (playLengthMs != NULL) *playLengthMs = 0;
-        return 0;
+void addContinuous(std::vector<int32_t>& pattern, int32_t timeMs, int32_t intensity,
+                   const PrimitiveWaveform& waveform) {
+    pattern.insert(pattern.end(), {kEventContinuous, timeMs, intensity, waveform.frequency,
+                                   waveform.durationMs});
+    for (const auto& point : *waveform.curve) {
+        pattern.insert(pattern.end(), {point.timeMs, point.intensity, 0});
     }
-
-    if (timeoutMs != 0) {
-        if (mCurrAppId != INVALID_VALUE) {
-            ret = TEMP_FAILURE_RETRY(ioctl(mVibraFd, EVIOCRMFF, mCurrAppId));
-            if (ret == -1) {
-                ALOGE("ioctl EVIOCRMFF failed, errno = %d", -errno);
-                goto errout;
-            }
-            mCurrAppId = INVALID_VALUE;
-        }
-
-        memset(&effect, 0, sizeof(effect));
-        if (effectId != INVALID_VALUE) {
-            data[0] = effectId;
-            effect.type = FF_PERIODIC;
-            effect.u.periodic.waveform = FF_CUSTOM;
-            effect.u.periodic.magnitude = mCurrMagnitude;
-            effect.u.periodic.custom_data = data;
-            effect.u.periodic.custom_len = sizeof(int16_t) * CUSTOM_DATA_LEN;
-#ifdef USE_EFFECT_STREAM
-            stream = get_effect_stream(effectId);
-            if (stream != NULL) {
-                effect.u.periodic.custom_data = (int16_t*)stream;
-                effect.u.periodic.custom_len = sizeof(*stream);
-            }
-#endif
-        } else {
-            effect.type = FF_CONSTANT;
-            effect.u.constant.level = mCurrMagnitude;
-            effect.replay.length = timeoutMs;
-        }
-
-        effect.id = mCurrAppId;
-        effect.replay.delay = 0;
-
-        ret = TEMP_FAILURE_RETRY(ioctl(mVibraFd, EVIOCSFF, &effect));
-        if (ret == -1) {
-            ALOGE("ioctl EVIOCSFF failed, errno = %d", -errno);
-            goto errout;
-        }
-
-        mCurrAppId = effect.id;
-        if (effectId != INVALID_VALUE && playLengthMs != NULL) {
-            *playLengthMs = data[1] * 1000 + data[2];
-#ifdef USE_EFFECT_STREAM
-            if (stream != NULL && stream->play_rate_hz != 0)
-                *playLengthMs = ((stream->length * 1000) / stream->play_rate_hz) + 1;
-#endif
-        }
-
-        play.value = 1;
-        play.type = EV_FF;
-        play.code = mCurrAppId;
-        play.time.tv_sec = 0;
-        play.time.tv_usec = 0;
-        ret = TEMP_FAILURE_RETRY(write(mVibraFd, (const void*)&play, sizeof(play)));
-        if (ret == -1) {
-            ALOGE("write failed, errno = %d\n", -errno);
-            ret = TEMP_FAILURE_RETRY(ioctl(mVibraFd, EVIOCRMFF, mCurrAppId));
-            if (ret == -1) ALOGE("ioctl EVIOCRMFF failed, errno = %d", -errno);
-            goto errout;
-        }
-    } else if (mCurrAppId != INVALID_VALUE) {
-        ret = TEMP_FAILURE_RETRY(ioctl(mVibraFd, EVIOCRMFF, mCurrAppId));
-        if (ret == -1) {
-            ALOGE("ioctl EVIOCRMFF failed, errno = %d", -errno);
-            goto errout;
-        }
-        mCurrAppId = INVALID_VALUE;
-    }
-    return 0;
-
-errout:
-    mCurrAppId = INVALID_VALUE;
-    return ret;
 }
 
-int InputFFDevice::on(int32_t timeoutMs) {
-    return play(INVALID_VALUE, timeoutMs, NULL);
-}
-
-int InputFFDevice::off() {
-    return play(INVALID_VALUE, 0, NULL);
-}
-
-int InputFFDevice::setAmplitude(uint8_t amplitude) {
-    int tmp, ret;
-    struct input_event ie;
-
-    /* For QMAA compliance, return OK even if vibrator device doesn't exist */
-    if (mVibraFd == INVALID_VALUE) return 0;
-
-    tmp = amplitude * (STRONG_MAGNITUDE - LIGHT_MAGNITUDE) / 255;
-    tmp += LIGHT_MAGNITUDE;
-    ie.type = EV_FF;
-    ie.code = FF_GAIN;
-    ie.value = tmp;
-
-    ret = TEMP_FAILURE_RETRY(write(mVibraFd, &ie, sizeof(ie)));
-    if (ret == -1) {
-        ALOGE("write FF_GAIN failed, errno = %d", -errno);
-        return ret;
-    }
-
-    mCurrMagnitude = tmp;
-    return 0;
-}
-
-int InputFFDevice::playEffect(int effectId, EffectStrength es, long* playLengthMs) {
-    switch (es) {
+// Stock plays effects from /vendor/etc/richtapresources/{weak,default,strong}/<effect>.he.
+std::optional<Transient> effectTransient(Effect effect, EffectStrength strength) {
+    bool texture = effect == Effect::TEXTURE_TICK;
+    switch (strength) {
         case EffectStrength::LIGHT:
-            mCurrMagnitude = LIGHT_MAGNITUDE;
-            break;
+            return Transient{95, 75};
         case EffectStrength::MEDIUM:
-            mCurrMagnitude = MEDIUM_MAGNITUDE;
-            break;
+            return texture ? Transient{100, 75} : Transient{100, 65};
         case EffectStrength::STRONG:
-            mCurrMagnitude = STRONG_MAGNITUDE;
-            break;
+            return texture ? Transient{100, 65} : Transient{95, 55};
         default:
-            return -1;
+            return std::nullopt;
     }
-
-    return play(effectId, INVALID_VALUE, playLengthMs);
 }
 
-LedVibratorDevice::LedVibratorDevice() {
-    char devicename[PATH_MAX];
-    int fd;
-
-    mDetected = false;
-
-    snprintf(devicename, sizeof(devicename), "%s/%s", LED_DEVICE, "activate");
-    fd = TEMP_FAILURE_RETRY(open(devicename, O_RDWR));
-    if (fd < 0) {
-        ALOGE("open %s failed, errno = %d", devicename, errno);
-        return;
-    }
-
-    mDetected = true;
-    mTimeoutMs = 0;
-    mLevel = 3;
+// Stock plays short on() requests as a single pulse, softer as the request gets longer.
+Transient shortOnTransient(int32_t timeoutMs) {
+    if (timeoutMs <= 15) return {100, 95};
+    if (timeoutMs <= 25) return {100, 85};
+    if (timeoutMs <= 35) return {100, 75};
+    if (timeoutMs <= 45) return {85, 65};
+    return {100, 55};
 }
 
-int LedVibratorDevice::write_value(const char* file, const char* value) {
-    int fd;
-    int ret;
-    int val = 80;
-    std::string gainStr;
-
-    if (!strcmp(file, LED_DEVICE "/gain")) {
-        val = mLevel * strtoul(value, NULL, 0) / 3;
-        gainStr = std::to_string(val);
-        value = gainStr.c_str();
+std::optional<PrimitiveWaveform> primitiveWaveform(CompositePrimitive primitive) {
+    switch (primitive) {
+        case CompositePrimitive::NOOP:
+            return PrimitiveWaveform{0, 0, std::nullopt};
+        case CompositePrimitive::CLICK:
+            return PrimitiveWaveform{kTransientMs, 65, std::nullopt};
+        case CompositePrimitive::LIGHT_TICK:
+            return PrimitiveWaveform{kTransientMs, 85, std::nullopt};
+        // Slider drags chain five of these, which should blend into one swell like stock.
+        case CompositePrimitive::LOW_TICK:
+            return PrimitiveWaveform{12, 56, {{{{0, 0}, {3, 100}, {9, 100}, {12, 0}}}}};
+        case CompositePrimitive::THUD:
+            return PrimitiveWaveform{80, 30, {{{{0, 0}, {10, 100}, {40, 50}, {80, 0}}}}};
+        case CompositePrimitive::SPIN:
+            return PrimitiveWaveform{150, 50, {{{{0, 0}, {50, 100}, {100, 100}, {150, 0}}}}};
+        case CompositePrimitive::QUICK_RISE:
+            return PrimitiveWaveform{100, 50, {{{{0, 0}, {60, 40}, {95, 100}, {100, 0}}}}};
+        case CompositePrimitive::SLOW_RISE:
+            return PrimitiveWaveform{300, 40, {{{{0, 0}, {200, 40}, {295, 100}, {300, 0}}}}};
+        case CompositePrimitive::QUICK_FALL:
+            return PrimitiveWaveform{80, 50, {{{{0, 0}, {5, 100}, {40, 40}, {80, 0}}}}};
+        default:
+            return std::nullopt;
     }
-
-    fd = TEMP_FAILURE_RETRY(open(file, O_WRONLY));
-    if (fd < 0) {
-        ALOGE("open %s failed, errno = %d", file, errno);
-        return -errno;
-    }
-
-    ret = TEMP_FAILURE_RETRY(write(fd, value, strlen(value) + 1));
-    if (ret == -1) {
-        ret = -errno;
-    } else if (ret != strlen(value) + 1) {
-        /* even though EAGAIN is an errno value that could be set
-           by write() in some cases, none of them apply here.  So, this return
-           value can be clearly identified when debugging and suggests the
-           caller that it may try to call vibrator_on() again */
-        ret = -EAGAIN;
-    } else {
-        ret = 0;
-    }
-
-    errno = 0;
-    close(fd);
-
-    return ret;
 }
 
-int LedVibratorDevice::write_value(const char* file, int value) {
-    return write_value(file, std::to_string(value).c_str());
+void notifyComplete(const std::shared_ptr<IVibratorCallback>& callback, int32_t delayMs) {
+    if (callback == nullptr) return;
+
+    std::thread([callback, delayMs] {
+        std::this_thread::sleep_for(std::chrono::milliseconds(delayMs));
+        callback->onComplete();
+    }).detach();
 }
 
-int LedVibratorDevice::on(int32_t timeoutMs) {
-    char file[PATH_MAX];
-    char value[32];
-    int ret;
+}  // namespace
 
-    snprintf(file, sizeof(file), "%s/%s", LED_DEVICE, "duration");
-    snprintf(value, sizeof(value), "%u\n", timeoutMs);
-    ret = write_value(file, value);
-    if (ret < 0) goto error;
+bool Vibrator::init() {
+    if (mInitialized) return true;
 
-    mTimeoutMs = timeoutMs;
-
-    return 0;
-
-error:
-    ALOGE("Failed to turn on vibrator ret: %d\n", ret);
-    return ret;
-}
-
-int LedVibratorDevice::setAmplitude(float amplitude) {
-    int ret = 0;
-    int gain = 0;
-
-    mLevel = amplitude * 3;
-
-    if (mTimeoutMs < 10) {
-        gain = 25 + 4 * mTimeoutMs;  // Small but noticeable tap
-    } else if (mTimeoutMs < 30) {
-        gain = 65 + 2.5 * (mTimeoutMs - 10);  // Sharper click feel
-    } else if (mTimeoutMs < 60) {
-        gain = 100 + 1.5 * (mTimeoutMs - 30);  // Heavy but controlled
-    } else {
-        gain = 128;  // Max out for longest presses
+    uint32_t deviceType;
+    int ret = aac_vibra_init(&deviceType);
+    if (ret) {
+        LOG(ERROR) << "Failed to initialize RichTap: " << ret;
+        return false;
     }
 
-    if (gain > 128) gain = 128;
-
-    if (mTimeoutMs < 101) {
-        ret |= write_value(LED_DEVICE "/index", "1");
-        ret |= write_value(LED_DEVICE "/loop", "0 0");
-        ret |= write_value(LED_DEVICE "/vmax", "9000");
-        ret |= write_value(LED_DEVICE "/gain", gain);
-        ret |= write_value(LED_DEVICE "/brightness", "1");
-    } else {
-        ret |= write_value(LED_DEVICE "/index", "4");
-        ret |= write_value(LED_DEVICE "/vmax", "9000");
-        ret |= write_value(LED_DEVICE "/gain", "0x80");
-        ret |= write_value(LED_DEVICE "/activate", "1");
-    }
-
-    return ret;
+    aac_vibra_looper_start();
+    mInitialized = true;
+    return true;
 }
 
-int LedVibratorDevice::off() {
-    char file[PATH_MAX];
-    int ret;
+ndk::ScopedAStatus Vibrator::play(const std::vector<int32_t>& pattern, int32_t durationMs,
+                                  const std::shared_ptr<IVibratorCallback>& callback) {
+    if (pattern.size() > 1) {
+        if (!init()) return ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_STATE);
 
-    snprintf(file, sizeof(file), "%s/%s", LED_DEVICE, "activate");
-    ret = write_value(file, "0");
-    return ret;
+        int32_t ret = aac_vibra_looper_post(pattern.data(), pattern.size(), 0, 1, kMaxAmplitude, 0);
+        if (ret < 0) {
+            LOG(ERROR) << "Failed to play pattern: " << ret;
+            return ndk::ScopedAStatus::fromExceptionCode(EX_SERVICE_SPECIFIC);
+        }
+        durationMs = std::max(durationMs, ret);
+    }
+
+    notifyComplete(callback, durationMs);
+    return ndk::ScopedAStatus::ok();
 }
 
 ndk::ScopedAStatus Vibrator::getCapabilities(int32_t* _aidl_return) {
-    *_aidl_return = IVibrator::CAP_ON_CALLBACK;
-
-    *_aidl_return |= IVibrator::CAP_AMPLITUDE_CONTROL;
-
-    if (ff.mSupportEffects) *_aidl_return |= IVibrator::CAP_PERFORM_CALLBACK;
-    if (ff.mSupportExternalControl) *_aidl_return |= IVibrator::CAP_EXTERNAL_CONTROL;
-
-    ALOGD("QTI Vibrator reporting capabilities: %d", *_aidl_return);
+    *_aidl_return = IVibrator::CAP_ON_CALLBACK | IVibrator::CAP_PERFORM_CALLBACK |
+                    IVibrator::CAP_AMPLITUDE_CONTROL | IVibrator::CAP_COMPOSE_EFFECTS;
     return ndk::ScopedAStatus::ok();
 }
 
 ndk::ScopedAStatus Vibrator::off() {
-    int ret;
+    if (!mInitialized) return ndk::ScopedAStatus::ok();
 
-    ALOGD("QTI Vibrator off");
-    if (ledVib.mDetected)
-        ret = ledVib.off();
-    else
-        ret = ff.off();
-    if (ret != 0) return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_SERVICE_SPECIFIC));
-
+    int ret = aac_vibra_off();
+    if (ret) {
+        LOG(ERROR) << "Failed to turn off: " << ret;
+        return ndk::ScopedAStatus::fromExceptionCode(EX_SERVICE_SPECIFIC);
+    }
     return ndk::ScopedAStatus::ok();
 }
 
 ndk::ScopedAStatus Vibrator::on(int32_t timeoutMs,
                                 const std::shared_ptr<IVibratorCallback>& callback) {
-    int ret;
+    if (timeoutMs <= 0) return ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_ARGUMENT);
 
-    ALOGD("Vibrator on for timeoutMs: %d", timeoutMs);
-    if (ledVib.mDetected)
-        ret = ledVib.on(timeoutMs);
-    else
-        ret = ff.on(timeoutMs);
-
-    if (ret != 0) return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_SERVICE_SPECIFIC));
-
-    if (callback != nullptr) {
-        std::thread([=] {
-            ALOGD("Starting on on another thread");
-            usleep(timeoutMs * 1000);
-            ALOGD("Notifying on complete");
-            if (!callback->onComplete().isOk()) {
-                ALOGE("Failed to call onComplete");
-            }
-        }).detach();
+    if (timeoutMs <= kShortOnMaxMs) {
+        std::vector<int32_t> pattern{kHeVersion};
+        addTransient(pattern, 0, shortOnTransient(timeoutMs));
+        return play(pattern, timeoutMs, callback);
     }
 
+    if (!init()) return ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_STATE);
+
+    // Points of {time, intensity, frequency}.
+    const std::array<int32_t, 12> envelope = {
+            0, 0, 0,
+            kRampMs, kMaxIntensity, 0,
+            timeoutMs - kRampMs, kMaxIntensity, 0,
+            timeoutMs, 0, 0,
+    };
+    aac_vibra_setAmplitude(kMaxAmplitude);
+    int32_t ret = aac_vibra_looper_envelope(envelope.data(), envelope.size(), true);
+    if (ret < 0) {
+        LOG(ERROR) << "Failed to play envelope: " << ret;
+        return ndk::ScopedAStatus::fromExceptionCode(EX_SERVICE_SPECIFIC);
+    }
+
+    notifyComplete(callback, timeoutMs);
     return ndk::ScopedAStatus::ok();
 }
 
-ndk::ScopedAStatus Vibrator::perform(Effect effect, EffectStrength es,
+ndk::ScopedAStatus Vibrator::perform(Effect effect, EffectStrength strength,
                                      const std::shared_ptr<IVibratorCallback>& callback,
                                      int32_t* _aidl_return) {
-    long playLengthMs;
-    int ret;
-
-    ALOGD("Vibrator perform effect %d", effect);
-
-    if (ledVib.mDetected) {
-        switch (es) {
-            case EffectStrength::LIGHT:
-                ledVib.mLevel = 1;
-                break;
-            case EffectStrength::MEDIUM:
-                ledVib.mLevel = 2;
-                break;
-            case EffectStrength::STRONG:
-                ledVib.mLevel = 3;
-                break;
-            default:
-                ledVib.mLevel = 3;
-                break;
-        }
-
-        switch (effect) {
-            case Effect::CLICK:
-                ledVib.write_value(LED_DEVICE "/duration", "10");
-                ledVib.write_value(LED_DEVICE "/index", "1");
-                ledVib.write_value(LED_DEVICE "/loop", "0 0");
-                ledVib.write_value(LED_DEVICE "/vmax", "8500");
-                ledVib.write_value(LED_DEVICE "/gain", "128");
-                ledVib.write_value(LED_DEVICE "/brightness", "1");
-                break;
-            case Effect::DOUBLE_CLICK:
-                ledVib.write_value(LED_DEVICE "/duration", "10");
-                ledVib.write_value(LED_DEVICE "/index", "1");
-                ledVib.write_value(LED_DEVICE "/loop", "0 0");
-                ledVib.write_value(LED_DEVICE "/vmax", "8500");
-                ledVib.write_value(LED_DEVICE "/gain", "128");
-                ledVib.write_value(LED_DEVICE "/brightness", "1");
-                usleep(100 * 1000);
-                ledVib.write_value(LED_DEVICE "/duration", "10");
-                ledVib.write_value(LED_DEVICE "/index", "1");
-                ledVib.write_value(LED_DEVICE "/loop", "0 0");
-                ledVib.write_value(LED_DEVICE "/vmax", "8500");
-                ledVib.write_value(LED_DEVICE "/gain", "128");
-                ledVib.write_value(LED_DEVICE "/brightness", "1");
-                break;
-            case Effect::HEAVY_CLICK:
-                ledVib.write_value(LED_DEVICE "/duration", "16");
-                ledVib.write_value(LED_DEVICE "/index", "1");
-                ledVib.write_value(LED_DEVICE "/loop", "0 0");
-                ledVib.write_value(LED_DEVICE "/vmax", "9000");
-                ledVib.write_value(LED_DEVICE "/gain", "128");
-                ledVib.write_value(LED_DEVICE "/brightness", "1");
-                break;
-            case Effect::TICK:
-                ledVib.write_value(LED_DEVICE "/duration", "6");
-                ledVib.write_value(LED_DEVICE "/index", "1");
-                ledVib.write_value(LED_DEVICE "/loop", "0 0");
-                ledVib.write_value(LED_DEVICE "/vmax", "8000");
-                ledVib.write_value(LED_DEVICE "/gain", "100");  // Softer feel
-                ledVib.write_value(LED_DEVICE "/brightness", "1");
-                break;
-            case Effect::THUD:
-                ledVib.write_value(LED_DEVICE "/duration", "14");
-                ledVib.write_value(LED_DEVICE "/index", "4");
-                ledVib.write_value(LED_DEVICE "/loop", "0 0");
-                ledVib.write_value(LED_DEVICE "/vmax", "9000");
-                ledVib.write_value(LED_DEVICE "/gain", "110");  // Slightly lower than heavy click
-                ledVib.write_value(LED_DEVICE "/brightness", "1");
-                break;
-            case Effect::POP:
-                ledVib.write_value(LED_DEVICE "/duration", "9");
-                ledVib.write_value(LED_DEVICE "/index", "1");
-                ledVib.write_value(LED_DEVICE "/loop", "0 0");
-                ledVib.write_value(LED_DEVICE "/vmax", "8700");
-                ledVib.write_value(LED_DEVICE "/gain", "120");  // Between CLICK and HEAVY_CLICK
-                ledVib.write_value(LED_DEVICE "/brightness", "1");
-                break;
-            case Effect::TEXTURE_TICK:
-                ledVib.write_value(LED_DEVICE "/duration", "5");
-                ledVib.write_value(LED_DEVICE "/index", "1");
-                ledVib.write_value(LED_DEVICE "/loop", "0 0");
-                ledVib.write_value(LED_DEVICE "/vmax", "7800");
-                ledVib.write_value(LED_DEVICE "/gain", "90");  // Softest response
-                ledVib.write_value(LED_DEVICE "/brightness", "1");
-                break;
-            default:
-                return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_UNSUPPORTED_OPERATION));
-        }
-
-        // Return magic value for play length so that we won't end up calling on() / off()
-        playLengthMs = 150;
-    } else {
-        if (effect < Effect::CLICK || effect > Effect::HEAVY_CLICK)
-            return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_UNSUPPORTED_OPERATION));
-
-        if (es != EffectStrength::LIGHT && es != EffectStrength::MEDIUM &&
-            es != EffectStrength::STRONG)
-            return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_UNSUPPORTED_OPERATION));
-
-        ret = ff.playEffect((static_cast<int>(effect)), es, &playLengthMs);
-        if (ret != 0) return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_SERVICE_SPECIFIC));
+    std::vector<Effect> supported;
+    getSupportedEffects(&supported);
+    if (std::find(supported.begin(), supported.end(), effect) == supported.end()) {
+        return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
     }
 
-    if (callback != nullptr) {
-        std::thread([=] {
-            ALOGD("Starting perform on another thread");
-            usleep(playLengthMs * 1000);
-            ALOGD("Notifying perform complete");
-            callback->onComplete();
-        }).detach();
+    auto transient = effectTransient(effect, strength);
+    if (!transient) return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+
+    std::vector<int32_t> pattern{kHeVersion};
+    addTransient(pattern, 0, *transient);
+    int32_t durationMs = kTransientMs;
+    if (effect == Effect::DOUBLE_CLICK) {
+        addTransient(pattern, kDoubleClickGapMs, *transient);
+        durationMs += kDoubleClickGapMs;
     }
 
-    *_aidl_return = playLengthMs;
-    return ndk::ScopedAStatus::ok();
+    *_aidl_return = durationMs;
+    return play(pattern, durationMs, callback);
 }
 
 ndk::ScopedAStatus Vibrator::getSupportedEffects(std::vector<Effect>* _aidl_return) {
-    if (ledVib.mDetected) {
-        *_aidl_return = {Effect::CLICK, Effect::DOUBLE_CLICK, Effect::TICK,        Effect::THUD,
-                         Effect::POP,   Effect::HEAVY_CLICK,  Effect::TEXTURE_TICK};
-    } else {
-        *_aidl_return = {Effect::CLICK, Effect::DOUBLE_CLICK, Effect::TICK,
-                         Effect::THUD,  Effect::POP,          Effect::HEAVY_CLICK};
-    }
-
+    *_aidl_return = {Effect::CLICK,       Effect::DOUBLE_CLICK, Effect::TICK,
+                     Effect::THUD,        Effect::POP,          Effect::HEAVY_CLICK,
+                     Effect::TEXTURE_TICK};
     return ndk::ScopedAStatus::ok();
 }
 
 ndk::ScopedAStatus Vibrator::setAmplitude(float amplitude) {
-    uint8_t tmp;
-    int ret;
+    if (amplitude <= 0.0f || amplitude > 1.0f) {
+        return ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_ARGUMENT);
+    }
+    if (!init()) return ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_STATE);
 
-    ALOGD("Vibrator set amplitude: %f", amplitude);
+    int ret = aac_vibra_setAmplitude(std::lround(amplitude * kMaxAmplitude));
+    if (ret) {
+        LOG(ERROR) << "Failed to set amplitude: " << ret;
+        return ndk::ScopedAStatus::fromExceptionCode(EX_SERVICE_SPECIFIC);
+    }
+    return ndk::ScopedAStatus::ok();
+}
 
-    if (ledVib.mDetected) {
-        ret = ledVib.setAmplitude(amplitude);
-        if (ret != 0) return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_SERVICE_SPECIFIC));
-        return ndk::ScopedAStatus::ok();
+ndk::ScopedAStatus Vibrator::setExternalControl(bool /* enabled */) {
+    return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+}
+
+ndk::ScopedAStatus Vibrator::getCompositionDelayMax(int32_t* maxDelayMs) {
+    *maxDelayMs = kCompositionDelayMaxMs;
+    return ndk::ScopedAStatus::ok();
+}
+
+ndk::ScopedAStatus Vibrator::getCompositionSizeMax(int32_t* maxSize) {
+    *maxSize = kMaxEvents;
+    return ndk::ScopedAStatus::ok();
+}
+
+ndk::ScopedAStatus Vibrator::getSupportedPrimitives(std::vector<CompositePrimitive>* supported) {
+    *supported = {CompositePrimitive::NOOP,       CompositePrimitive::CLICK,
+                  CompositePrimitive::THUD,       CompositePrimitive::SPIN,
+                  CompositePrimitive::QUICK_RISE, CompositePrimitive::SLOW_RISE,
+                  CompositePrimitive::QUICK_FALL, CompositePrimitive::LIGHT_TICK,
+                  CompositePrimitive::LOW_TICK};
+    return ndk::ScopedAStatus::ok();
+}
+
+ndk::ScopedAStatus Vibrator::getPrimitiveDuration(CompositePrimitive primitive,
+                                                  int32_t* durationMs) {
+    auto waveform = primitiveWaveform(primitive);
+    if (!waveform) return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+
+    *durationMs = waveform->durationMs;
+    return ndk::ScopedAStatus::ok();
+}
+
+ndk::ScopedAStatus Vibrator::compose(const std::vector<CompositeEffect>& composite,
+                                     const std::shared_ptr<IVibratorCallback>& callback) {
+    if (composite.empty() || composite.size() > kMaxEvents) {
+        return ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_ARGUMENT);
     }
 
-    if (amplitude <= 0.0f || amplitude > 1.0f)
-        return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_ILLEGAL_ARGUMENT));
+    std::vector<int32_t> pattern{kHeVersion};
+    int32_t timeMs = 0;
+    for (const auto& effect : composite) {
+        if (effect.delayMs < 0 || effect.delayMs > kCompositionDelayMaxMs ||
+            effect.scale < 0.0f || effect.scale > 1.0f) {
+            return ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_ARGUMENT);
+        }
 
-    if (ff.mInExternalControl)
-        return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_UNSUPPORTED_OPERATION));
+        auto waveform = primitiveWaveform(effect.primitive);
+        if (!waveform) return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
 
-    tmp = (uint8_t)(amplitude * 0xff);
-    ret = ff.setAmplitude(tmp);
-    if (ret != 0) return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_SERVICE_SPECIFIC));
+        timeMs += effect.delayMs;
+        int32_t intensity = std::lround(effect.scale * kMaxIntensity);
+        if (intensity > 0 && waveform->durationMs > 0) {
+            if (waveform->curve) {
+                addContinuous(pattern, timeMs, intensity, *waveform);
+            } else {
+                addTransient(pattern, timeMs, {intensity, waveform->frequency});
+            }
+        }
+        timeMs += waveform->durationMs;
+    }
 
-    return ndk::ScopedAStatus::ok();
+    return play(pattern, timeMs, callback);
 }
 
-ndk::ScopedAStatus Vibrator::setExternalControl(bool enabled) {
-    if (ledVib.mDetected)
-        return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_UNSUPPORTED_OPERATION));
-
-    ALOGD("Vibrator set external control: %d", enabled);
-    if (!ff.mSupportExternalControl)
-        return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_UNSUPPORTED_OPERATION));
-
-    ff.mInExternalControl = enabled;
-    return ndk::ScopedAStatus::ok();
+ndk::ScopedAStatus Vibrator::getSupportedAlwaysOnEffects(std::vector<Effect>* /* _aidl_return */) {
+    return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
 }
 
-ndk::ScopedAStatus Vibrator::getCompositionDelayMax(int32_t* maxDelayMs __unused) {
-    return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_UNSUPPORTED_OPERATION));
+ndk::ScopedAStatus Vibrator::alwaysOnEnable(int32_t /* id */, Effect /* effect */,
+                                            EffectStrength /* strength */) {
+    return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
 }
 
-ndk::ScopedAStatus Vibrator::getCompositionSizeMax(int32_t* maxSize __unused) {
-    return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_UNSUPPORTED_OPERATION));
+ndk::ScopedAStatus Vibrator::alwaysOnDisable(int32_t /* id */) {
+    return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
 }
 
-ndk::ScopedAStatus Vibrator::getSupportedPrimitives(
-        std::vector<CompositePrimitive>* supported __unused) {
-    return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_UNSUPPORTED_OPERATION));
+ndk::ScopedAStatus Vibrator::getResonantFrequency(float* /* resonantFreqHz */) {
+    return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
 }
 
-ndk::ScopedAStatus Vibrator::getPrimitiveDuration(CompositePrimitive primitive __unused,
-                                                  int32_t* durationMs __unused) {
-    return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_UNSUPPORTED_OPERATION));
+ndk::ScopedAStatus Vibrator::getQFactor(float* /* qFactor */) {
+    return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
 }
 
-ndk::ScopedAStatus Vibrator::compose(const std::vector<CompositeEffect>& composite __unused,
-                                     const std::shared_ptr<IVibratorCallback>& callback __unused) {
-    return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_UNSUPPORTED_OPERATION));
+ndk::ScopedAStatus Vibrator::getFrequencyResolution(float* /* freqResolutionHz */) {
+    return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
 }
 
-ndk::ScopedAStatus Vibrator::getSupportedAlwaysOnEffects(
-        std::vector<Effect>* _aidl_return __unused) {
-    return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_UNSUPPORTED_OPERATION));
+ndk::ScopedAStatus Vibrator::getFrequencyMinimum(float* /* freqMinimumHz */) {
+    return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
 }
 
-ndk::ScopedAStatus Vibrator::alwaysOnEnable(int32_t id __unused, Effect effect __unused,
-                                            EffectStrength strength __unused) {
-    return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_UNSUPPORTED_OPERATION));
+ndk::ScopedAStatus Vibrator::getBandwidthAmplitudeMap(std::vector<float>* /* _aidl_return */) {
+    return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
 }
 
-ndk::ScopedAStatus Vibrator::alwaysOnDisable(int32_t id __unused) {
-    return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_UNSUPPORTED_OPERATION));
+ndk::ScopedAStatus Vibrator::getPwlePrimitiveDurationMax(int32_t* /* durationMs */) {
+    return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
 }
 
-ndk::ScopedAStatus Vibrator::getResonantFrequency(float* resonantFreqHz __unused) {
-    return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_UNSUPPORTED_OPERATION));
+ndk::ScopedAStatus Vibrator::getPwleCompositionSizeMax(int32_t* /* maxSize */) {
+    return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
 }
 
-ndk::ScopedAStatus Vibrator::getQFactor(float* qFactor __unused) {
-    return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_UNSUPPORTED_OPERATION));
+ndk::ScopedAStatus Vibrator::getSupportedBraking(std::vector<Braking>* /* supported */) {
+    return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
 }
 
-ndk::ScopedAStatus Vibrator::getFrequencyResolution(float* freqResolutionHz __unused) {
-    return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_UNSUPPORTED_OPERATION));
-}
-
-ndk::ScopedAStatus Vibrator::getFrequencyMinimum(float* freqMinimumHz __unused) {
-    return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_UNSUPPORTED_OPERATION));
-}
-
-ndk::ScopedAStatus Vibrator::getBandwidthAmplitudeMap(std::vector<float>* _aidl_return __unused) {
-    return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_UNSUPPORTED_OPERATION));
-}
-
-ndk::ScopedAStatus Vibrator::getPwlePrimitiveDurationMax(int32_t* durationMs __unused) {
-    return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_UNSUPPORTED_OPERATION));
-}
-
-ndk::ScopedAStatus Vibrator::getPwleCompositionSizeMax(int32_t* maxSize __unused) {
-    return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_UNSUPPORTED_OPERATION));
-}
-
-ndk::ScopedAStatus Vibrator::getSupportedBraking(std::vector<Braking>* supported __unused) {
-    return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_UNSUPPORTED_OPERATION));
-}
-
-ndk::ScopedAStatus Vibrator::composePwle(const std::vector<PrimitivePwle>& composite __unused,
-                                         const std::shared_ptr<IVibratorCallback>& callback
-                                                 __unused) {
-    return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_UNSUPPORTED_OPERATION));
+ndk::ScopedAStatus Vibrator::composePwle(const std::vector<PrimitivePwle>& /* composite */,
+                                         const std::shared_ptr<IVibratorCallback>& /* callback */) {
+    return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
 }
 
 }  // namespace vibrator
