@@ -22,10 +22,18 @@
 #include "BiometricsFingerprint.h"
 
 #include <android-base/file.h>
+#include <android-base/unique_fd.h>
+#include <fcntl.h>
 #include <inttypes.h>
+#include <poll.h>
 #include <unistd.h>
 
+#include <chrono>
+
 #define FOD_HBM_PATH "/sys/devices/platform/soc/soc:qcom,dsi-display-primary/force_fod_ui"
+#define FOD_UI_PATH "/sys/devices/platform/soc/soc:qcom,dsi-display-primary/fod_ui"
+
+using namespace std::chrono_literals;
 
 namespace android {
 namespace hardware {
@@ -36,6 +44,27 @@ namespace implementation {
 
 void setFodHbm(bool status) {
     android::base::WriteStringToFile(status ? "1" : "0", FOD_HBM_PATH);
+}
+
+// From screen off, the panel lights the sensor only after it has powered on.
+void waitForFodUi() {
+    android::base::unique_fd fd(open(FOD_UI_PATH, O_RDONLY));
+    if (fd < 0) {
+        ALOGE("Failed to open %s", FOD_UI_PATH);
+        return;
+    }
+
+    auto deadline = std::chrono::steady_clock::now() + 500ms;
+    struct pollfd fodUiPoll = {.fd = fd.get(), .events = POLLERR | POLLPRI};
+    char status;
+    while (pread(fd.get(), &status, sizeof(status), 0) == sizeof(status) && status == '0') {
+        auto timeout = std::chrono::duration_cast<std::chrono::milliseconds>(
+                deadline - std::chrono::steady_clock::now());
+        if (timeout <= 0ms || poll(&fodUiPoll, 1, timeout.count()) <= 0) {
+            ALOGW("Timed out waiting for FOD UI");
+            return;
+        }
+    }
 }
 
 // Supported fingerprint HAL version
@@ -372,6 +401,7 @@ Return<bool> BiometricsFingerprint::isUdfps(uint32_t /* sensorId */) {
 
 Return<void> BiometricsFingerprint::onFingerDown(uint32_t /* x */, uint32_t /* y */,
                                                  float /* minor */, float /* major */) {
+    waitForFodUi();
     mDevice->goodixExtCmd(mDevice, 1, 0);
     return Void();
 }
