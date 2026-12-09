@@ -1,42 +1,22 @@
-Common_CFlags = ["-Wall"]
-Common_CFlags += ["-Werror"]
-
-cc_library_shared {
-    name: "vendor.qti.hardware.vibrator.impl.nt.pong",
-    vendor: true,
-    cflags: Common_CFlags,
-    srcs: [
-        "Vibrator.cpp",
-    ],
-    shared_libs: [
-        "libcutils",
-        "libutils",
-        "liblog",
-        "libqtivibratoreffect",
-        "libbinder_ndk",
-        "android.hardware.vibrator-V2-ndk",
-    ],
-    export_include_dirs: ["include"]
-}
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
 
 cc_binary {
-    name: "vendor.qti.hardware.vibrator.service.nt.pong",
+    name: "android.hardware.vibrator-service.nt.pong",
     vendor: true,
     relative_install_path: "hw",
-    init_rc: ["vendor.qti.hardware.vibrator.service.nt.pong.rc"],
-    vintf_fragments: [
-        "vendor.qti.hardware.vibrator.service.nt.pong.xml",
-    ],
-    cflags: Common_CFlags,
+    init_rc: ["android.hardware.vibrator-service.nt.pong.rc"],
+    vintf_fragments: ["android.hardware.vibrator-service.nt.pong.xml"],
     srcs: [
+        "Vibrator.cpp",
         "service.cpp",
     ],
     shared_libs: [
-        "libcutils",
-        "libutils",
+        "android.hardware.vibrator-V2-ndk",
+        "libaacvibrator",
         "libbase",
         "libbinder_ndk",
-        "android.hardware.vibrator-V2-ndk",
-        "vendor.qti.hardware.vibrator.impl.nt.pong",
     ],
 }
