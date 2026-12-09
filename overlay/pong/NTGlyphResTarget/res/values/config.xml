@@ -44,6 +44,8 @@
 
     <string name="config_glyphReverseChargingStatusPath" translatable="false">/sys/class/qcom-battery/wls_reverse_status</string>
 
+    <integer name="config_glyphRecordingBrightness">2570</integer>
+
     <integer-array name="config_glyphEssentialFrame">
         <item>0</item>
         <item>1365</item>

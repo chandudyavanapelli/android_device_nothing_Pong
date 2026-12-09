@@ -27,6 +27,7 @@ class GlyphConfig(context: Context) {
     val lightThirdParty = res.getInteger(R.integer.config_glyphLightThirdParty)
     val lightNfc = res.getInteger(R.integer.config_glyphLightNfc)
     val lightReverseCharging = res.getInteger(R.integer.config_glyphLightReverseCharging)
+    val lightRecording = res.getInteger(R.integer.config_glyphLightRecording)
 
     val lightPriority = res.getIntArray(R.array.config_glyphLightPriority)
 
@@ -62,6 +63,9 @@ class GlyphConfig(context: Context) {
 
     val reverseChargingStatusPath = res.getString(R.string.config_glyphReverseChargingStatusPath)
     val hasReverseCharging = reverseChargingStatusPath.isNotEmpty()
+
+    val recordingBrightness = res.getInteger(R.integer.config_glyphRecordingBrightness)
+    val hasRecording = recordingBrightness > 0
 
     val essentialFrame = res.getIntArray(R.array.config_glyphEssentialFrame)
     val hasEssential = essentialFrame.isNotEmpty()

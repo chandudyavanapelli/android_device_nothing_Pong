@@ -23,6 +23,7 @@ class GlyphManager private constructor(context: Context) {
     private class Frame(val colors: IntArray) : State
 
     private val states = mutableMapOf<Int, State>()
+    private val standaloneStates = mutableMapOf<Int, Int>()
     private var shownLight: Int? = null
     private var brightness = config.brightnessDefault
     private var suppressed = false
@@ -52,6 +53,19 @@ class GlyphManager private constructor(context: Context) {
     }
 
     @Synchronized fun isActive(light: Int) = states.containsKey(light)
+
+    // Lights with their own LED are shown alongside the prioritized ones.
+    @Synchronized
+    fun setStandalone(light: Int, brightness: Int) {
+        if (standaloneStates.put(light, brightness) == brightness) return
+        sendStandalone(light, 1, brightness)
+    }
+
+    @Synchronized
+    fun clearStandalone(light: Int) {
+        if (standaloneStates.remove(light) == null) return
+        sendStandalone(light, 0, 0)
+    }
 
     @Synchronized
     fun setBrightness(value: Int) {
@@ -126,6 +140,17 @@ class GlyphManager private constructor(context: Context) {
         }
     }
 
+    private fun sendStandalone(light: Int, state: Long, brightness: Int) {
+        val hal = getExtension() ?: return
+        try {
+            hal.setLightExtensionState(light, state, brightness)
+        } catch (e: RemoteException) {
+            Log.e(TAG, "Failed to set light $light", e)
+        } catch (e: ServiceSpecificException) {
+            Log.e(TAG, "Failed to set light $light", e)
+        }
+    }
+
     private fun getExtension(): ILightsExtension? {
         extension?.let {
             return it
@@ -156,6 +181,7 @@ class GlyphManager private constructor(context: Context) {
         extension = null
         shownLight = null
         showTop()
+        standaloneStates.forEach { (light, brightness) -> sendStandalone(light, 1, brightness) }
     }
 
     companion object {

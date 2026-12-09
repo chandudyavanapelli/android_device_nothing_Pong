@@ -20,6 +20,7 @@
     <integer name="config_glyphLightThirdParty">115</integer>
     <integer name="config_glyphLightNfc">116</integer>
     <integer name="config_glyphLightReverseCharging">101</integer>
+    <integer name="config_glyphLightRecording">105</integer>
 
     <integer-array name="config_glyphLightPriority">
         <item>@integer/config_glyphLightTorch</item>
@@ -61,6 +62,8 @@
     <integer name="config_glyphNfcPayEffect">0</integer>
 
     <string name="config_glyphReverseChargingStatusPath" translatable="false"></string>
+
+    <integer name="config_glyphRecordingBrightness">0</integer>
 
     <integer-array name="config_glyphEssentialFrame" />
 

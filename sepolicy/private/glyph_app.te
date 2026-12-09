@@ -5,6 +5,7 @@ hal_client_domain(glyph_app, hal_light)
 
 allow glyph_app app_api_service:service_manager find;
 allow glyph_app audioserver_service:service_manager find;
+allow glyph_app cameraserver_service:service_manager find;
 allow glyph_app mediaserver_service:service_manager find;
 allow glyph_app nfc_service:service_manager find;
 allow glyph_app radio_service:service_manager find;
