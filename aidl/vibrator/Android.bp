@@ -10,13 +10,15 @@ cc_binary {
     init_rc: ["android.hardware.vibrator-service.nt.pong.rc"],
     vintf_fragments: ["android.hardware.vibrator-service.nt.pong.xml"],
     srcs: [
+        "HeEffect.cpp",
         "Vibrator.cpp",
         "service.cpp",
     ],
     shared_libs: [
-        "android.hardware.vibrator-V2-ndk",
+        "android.hardware.vibrator-V3-ndk",
         "libaacvibrator",
         "libbase",
         "libbinder_ndk",
+        "libjsoncpp",
     ],
 }

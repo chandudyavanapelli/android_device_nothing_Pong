@@ -7,6 +7,11 @@
 
 #include <aidl/android/hardware/vibrator/BnVibrator.h>
 
+#include <condition_variable>
+#include <mutex>
+
+#include "HeEffect.h"
+
 namespace aidl {
 namespace android {
 namespace hardware {
@@ -44,13 +49,31 @@ class Vibrator : public BnVibrator {
     ndk::ScopedAStatus getSupportedBraking(std::vector<Braking>* supported) override;
     ndk::ScopedAStatus composePwle(const std::vector<PrimitivePwle>& composite,
                                    const std::shared_ptr<IVibratorCallback>& callback) override;
+    ndk::ScopedAStatus performVendorEffect(
+            const VendorEffect& vendorEffect,
+            const std::shared_ptr<IVibratorCallback>& callback) override;
+    ndk::ScopedAStatus getFrequencyToOutputAccelerationMap(
+            std::vector<FrequencyAccelerationMapEntry>* _aidl_return) override;
+    ndk::ScopedAStatus getPwleV2PrimitiveDurationMaxMillis(int32_t* maxDurationMs) override;
+    ndk::ScopedAStatus getPwleV2CompositionSizeMax(int32_t* maxSize) override;
+    ndk::ScopedAStatus getPwleV2PrimitiveDurationMinMillis(int32_t* minDurationMs) override;
+    ndk::ScopedAStatus composePwleV2(const CompositePwleV2& composite,
+                                     const std::shared_ptr<IVibratorCallback>& callback) override;
 
   private:
     bool init();
     ndk::ScopedAStatus play(const std::vector<int32_t>& pattern, int32_t durationMs,
                             const std::shared_ptr<IVibratorCallback>& callback);
+    void playHe(const HeEffect& effect, int32_t amplitude,
+                const std::shared_ptr<IVibratorCallback>& callback);
+    void stopHe();
 
     bool mInitialized = false;
+
+    std::mutex mHeLock;
+    std::condition_variable mHeCv;
+    uint64_t mHeGeneration = 0;
+    int32_t mHeSequence = 0;
 };
 
 }  // namespace vibrator

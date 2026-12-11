@@ -14,6 +14,8 @@
 #include <optional>
 #include <thread>
 
+#include <unistd.h>
+
 #include "aac_vibra.h"
 
 namespace aidl {
@@ -37,6 +39,9 @@ constexpr int32_t kDoubleClickGapMs = 70;
 constexpr int32_t kShortOnMaxMs = 55;
 constexpr int32_t kRampMs = 5;
 constexpr int32_t kCompositionDelayMaxMs = 1000;
+
+// Vendor effects carry a RichTap resource name, e.g. "notification/oi!".
+constexpr char kVendorEffectHe[] = "he";
 
 struct Transient {
     int32_t intensity;
@@ -128,6 +133,11 @@ void notifyComplete(const std::shared_ptr<IVibratorCallback>& callback, int32_t 
     }).detach();
 }
 
+int32_t vendorAmplitude(const VendorEffect& effect) {
+    return std::clamp<int32_t>(std::lround(kMaxAmplitude * effect.scale * effect.vendorScale), 1,
+                               kMaxAmplitude);
+}
+
 }  // namespace
 
 bool Vibrator::init() {
@@ -147,6 +157,7 @@ bool Vibrator::init() {
 
 ndk::ScopedAStatus Vibrator::play(const std::vector<int32_t>& pattern, int32_t durationMs,
                                   const std::shared_ptr<IVibratorCallback>& callback) {
+    stopHe();
     if (pattern.size() > 1) {
         if (!init()) return ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_STATE);
 
@@ -162,13 +173,53 @@ ndk::ScopedAStatus Vibrator::play(const std::vector<int32_t>& pattern, int32_t d
     return ndk::ScopedAStatus::ok();
 }
 
+void Vibrator::playHe(const HeEffect& effect, int32_t amplitude,
+                      const std::shared_ptr<IVibratorCallback>& callback) {
+    uint64_t generation;
+    {
+        std::lock_guard lock(mHeLock);
+        generation = ++mHeGeneration;
+    }
+    mHeCv.notify_all();
+
+    std::thread([this, effect, amplitude, callback, generation] {
+        auto start = std::chrono::steady_clock::now();
+        auto stopped = [this, generation] { return mHeGeneration != generation; };
+        std::unique_lock lock(mHeLock);
+        for (const auto& pattern : effect.patterns) {
+            if (mHeCv.wait_until(lock, start + std::chrono::milliseconds(pattern.absoluteTimeMs),
+                                 stopped)) {
+                return;
+            }
+            auto package = hePackage(pattern, getpid(), ++mHeSequence);
+            aac_vibra_looper_post(package.data(), package.size(), 0, 1, amplitude, 0);
+        }
+        if (mHeCv.wait_until(lock, start + std::chrono::milliseconds(effect.durationMs),
+                             stopped)) {
+            return;
+        }
+        lock.unlock();
+        if (callback != nullptr) callback->onComplete();
+    }).detach();
+}
+
+void Vibrator::stopHe() {
+    {
+        std::lock_guard lock(mHeLock);
+        ++mHeGeneration;
+    }
+    mHeCv.notify_all();
+}
+
 ndk::ScopedAStatus Vibrator::getCapabilities(int32_t* _aidl_return) {
     *_aidl_return = IVibrator::CAP_ON_CALLBACK | IVibrator::CAP_PERFORM_CALLBACK |
-                    IVibrator::CAP_AMPLITUDE_CONTROL | IVibrator::CAP_COMPOSE_EFFECTS;
+                    IVibrator::CAP_AMPLITUDE_CONTROL | IVibrator::CAP_COMPOSE_EFFECTS |
+                    IVibrator::CAP_PERFORM_VENDOR_EFFECTS;
     return ndk::ScopedAStatus::ok();
 }
 
 ndk::ScopedAStatus Vibrator::off() {
+    stopHe();
     if (!mInitialized) return ndk::ScopedAStatus::ok();
 
     int ret = aac_vibra_off();
@@ -189,6 +240,7 @@ ndk::ScopedAStatus Vibrator::on(int32_t timeoutMs,
         return play(pattern, timeoutMs, callback);
     }
 
+    stopHe();
     if (!init()) return ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_STATE);
 
     // Points of {time, intensity, frequency}.
@@ -365,6 +417,48 @@ ndk::ScopedAStatus Vibrator::getSupportedBraking(std::vector<Braking>* /* suppor
 
 ndk::ScopedAStatus Vibrator::composePwle(const std::vector<PrimitivePwle>& /* composite */,
                                          const std::shared_ptr<IVibratorCallback>& /* callback */) {
+    return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+}
+
+ndk::ScopedAStatus Vibrator::performVendorEffect(
+        const VendorEffect& vendorEffect, const std::shared_ptr<IVibratorCallback>& callback) {
+    if (vendorEffect.scale <= 0.0f || vendorEffect.vendorScale <= 0.0f) {
+        return ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_ARGUMENT);
+    }
+
+    std::string name;
+    if (!vendorEffect.vendorData.getString(kVendorEffectHe, &name)) {
+        return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+    }
+
+    auto effect = loadHeEffect(name);
+    if (!effect) return ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_ARGUMENT);
+    if (!init()) return ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_STATE);
+
+    playHe(*effect, vendorAmplitude(vendorEffect), callback);
+    return ndk::ScopedAStatus::ok();
+}
+
+ndk::ScopedAStatus Vibrator::getFrequencyToOutputAccelerationMap(
+        std::vector<FrequencyAccelerationMapEntry>* /* _aidl_return */) {
+    return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+}
+
+ndk::ScopedAStatus Vibrator::getPwleV2PrimitiveDurationMaxMillis(int32_t* /* maxDurationMs */) {
+    return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+}
+
+ndk::ScopedAStatus Vibrator::getPwleV2CompositionSizeMax(int32_t* /* maxSize */) {
+    return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+}
+
+ndk::ScopedAStatus Vibrator::getPwleV2PrimitiveDurationMinMillis(int32_t* /* minDurationMs */) {
+    return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+}
+
+ndk::ScopedAStatus Vibrator::composePwleV2(
+        const CompositePwleV2& /* composite */,
+        const std::shared_ptr<IVibratorCallback>& /* callback */) {
     return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
 }
 
