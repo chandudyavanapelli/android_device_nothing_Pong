@@ -198,9 +198,7 @@ vendor/lib64/libbluetooth_audio_session_qti_2_1.so
 
 # Camera
 vendor/bin/hw/vendor.qti.camera.provider@2.7-service_64
-vendor/etc/camera/camerainfo.xml
 vendor/etc/camera/camxoverridesettings.txt
-vendor/etc/camera/decision.json
 vendor/etc/camera/default_params.xml
 vendor/etc/camera/morphoVideoEIS.bin
 vendor/etc/init/vendor.qti.camera.provider@2.7-service_64.rc
@@ -368,17 +366,11 @@ vendor/lib64/hw/camera.qcom.so
 vendor/lib64/hw/com.qti.chi.override.so
 vendor/lib64/camx.device@3.2-impl.so
 vendor/lib64/camx.device@3.3-impl.so
-vendor/lib64/camx.device@3.4-ext-impl.so
 vendor/lib64/camx.device@3.4-impl.so
-vendor/lib64/camx.device@3.5-ext-impl.so
 vendor/lib64/camx.device@3.5-impl.so
-vendor/lib64/camx.device@3.6-ext-impl.so
 vendor/lib64/camx.device@3.6-impl.so
 vendor/lib64/camx.device@3.7-impl.so
-vendor/lib64/camx.provider@2.4-external.so
-vendor/lib64/camx.provider@2.4-impl.so
 vendor/lib64/camx.provider@2.4-legacy.so
-vendor/lib64/camx.provider@2.5-external.so
 vendor/lib64/camx.provider@2.5-legacy.so
 vendor/lib64/camx.provider@2.6-legacy.so
 vendor/lib64/camx.provider@2.7-legacy.so
@@ -432,19 +424,15 @@ vendor/lib64/libarcsoft_base_utils.so
 vendor/lib64/libarcsoft_dual_sat.so
 vendor/lib64/libarcsoft_dual_zoomtranslator.so
 vendor/lib64/libarcsoft_dualcam_refocus_image.so
-vendor/lib64/libarcsoft_dualcam_refocus_preview.so
 vendor/lib64/libarcsoft_dualcam_refocus_video.so
 vendor/lib64/libarcsoft_hdr_detection.so
 vendor/lib64/libarcsoft_high_dynamic_range.so
-vendor/lib64/libarcsoft_lensstaindetection.so
 vendor/lib64/libarcsoft_mcxmflpolicy.so
 vendor/lib64/libarcsoft_native_hdrbokeh_engine.so
 vendor/lib64/libarcsoft_night_video.so
-vendor/lib64/libarcsoft_panorama.so
 vendor/lib64/libarcsoft_qnnhtp.so
 vendor/lib64/libbitmlengine.so
 vendor/lib64/libbitmlenginev2.so
-vendor/lib64/libcamera_nn_stub.so
 vendor/lib64/libcamerapostproc.so
 vendor/lib64/libcamxcommonutils.so
 vendor/lib64/libcamxexternalformatutils.so
@@ -482,13 +470,11 @@ vendor/lib64/libmmcamera_cac.so
 vendor/lib64/libmmcamera_lscv35.so
 vendor/lib64/libmmcamera_lut2d.so
 vendor/lib64/libmmcamera_mfnr.so
-vendor/lib64/libmmcamera_mfnr_t4.so
 vendor/lib64/libmmcamera_pdpc.so
 vendor/lib64/libmorpho_MotionSensor.so
 vendor/lib64/libmorpho_video_stabilizer.so
 vendor/lib64/libmouth_mask_detection.arcsoft.so
 vendor/lib64/libmpbase.so
-vendor/lib64/libnoteengine.so
 vendor/lib64/libntf.so
 vendor/lib64/libomp.so
 vendor/lib64/libopencv.so
@@ -502,7 +488,6 @@ vendor/lib64/libqllengine.so
 vendor/lib64/libqshcamera.so
 vendor/lib64/libremosaic_wrapper.so
 vendor/lib64/libremosaiclib.so
-vendor/lib64/librmsclib1.so
 vendor/lib64/libsfeShiftExtrapolation.so
 vendor/lib64/libspectre.so
 vendor/lib64/libswregistrationalgo.so
