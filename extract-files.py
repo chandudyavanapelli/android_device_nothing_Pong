@@ -66,13 +66,7 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('vendor.noth.hardware.charge-V1-ndk_platform.so', 'vendor.noth.hardware.charge-V1-ndk.so'),
     (
         'vendor/bin/hw/vendor.qti.camera.provider@2.7-service_64',
-        'vendor/lib64/camx.device@3.4-ext-impl.so',
-        'vendor/lib64/camx.device@3.5-ext-impl.so',
-        'vendor/lib64/camx.device@3.6-ext-impl.so',
-        'vendor/lib64/camx.provider@2.4-external.so',
-        'vendor/lib64/camx.provider@2.4-impl.so',
         'vendor/lib64/camx.provider@2.4-legacy.so',
-        'vendor/lib64/camx.provider@2.5-external.so',
         'vendor/lib64/camx.provider@2.5-legacy.so',
         'vendor/lib64/camx.provider@2.6-legacy.so',
         'vendor/lib64/camx.provider@2.7-legacy.so',
@@ -93,7 +87,9 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace('.*media_codecs_(google_audio|google_c2|google_telephony|google_video|vendor_audio).*\n', ''),
     'vendor/etc/msm_irqbalance.conf': blob_fixup()
         .regex_replace('IGNORED_IRQ=27,23,38$', 'IGNORED_IRQ=27,23,38,115,332'),
-    ('vendor/lib64/libarcsoft_dark_vision_raw.so', 'vendor/lib64/libarcsoft_high_dynamic_range_v5.so'): blob_fixup()
+    'vendor/etc/public.libraries.txt': blob_fixup()
+        .regex_replace('.*(aiscenedetection|alCFR|arcsoft_qnnhtp|beautyshot|dualcam_refocus|facialrestoration|mouth_mask|portrait_distortion|RawDeepDenoise|singlecam_bokeh|superresolution_raw|t_hdr_raw|turbo_fusion_raw).*\n', ''),
+    'vendor/lib64/libarcsoft_high_dynamic_range_v5.so': blob_fixup()
         .clear_symbol_version('remote_handle_close')
         .clear_symbol_version('remote_handle_invoke')
         .clear_symbol_version('remote_handle_open')
@@ -101,8 +97,6 @@ blob_fixups: blob_fixups_user_type = {
         .clear_symbol_version('remote_register_buf'),
     'vendor/lib64/libcamximageformatutils.so': blob_fixup()
         .replace_needed('vendor.qti.hardware.display.config-V2-ndk_platform.so', 'vendor.qti.hardware.display.config-V2-ndk.so'),
-    ('vendor/lib64/libntcamallocator.so', 'vendor/lib64/vendor.noth.hardware.camera-service-impl.so'): blob_fixup()
-        .add_needed('libui_shim.so'),
     'vendor/lib64/vendor.libdpmframework.so': blob_fixup()
         .add_needed('libhidlbase_shim.so'),
     'vendor/lib64/libmorpho_video_stabilizer.so': blob_fixup()
