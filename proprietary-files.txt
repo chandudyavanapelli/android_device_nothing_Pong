@@ -2,9 +2,6 @@
 ## are from Nothing Phone (2) (B4.1-261014-1615).
 
 # ACDBs
-vendor/etc/acdbdata/nn_ns_models/fai__2.0.0_0.1__3.0.0_0.0__eai_1.36_enpu2.pmd
-vendor/etc/acdbdata/nn_ns_models/fai__2.3.0_0.1__3.0.0_0.0__eai_1.10.pmd
-vendor/etc/acdbdata/nn_ns_models/fai__2.3.0_0.1__3.0.0_0.0__eai_1.36_enpu2_comp.pmd
 vendor/etc/acdbdata/nn_ns_models/fai__2.7.20_0.0__3.0.0_0.0__eai_1.36_enpu2.pmd
 vendor/etc/acdbdata/nn_ns_models/fai__2.7.2_0.0__3.0.0_0.0__eai_1.36_enpu2.pmd
 vendor/etc/acdbdata/nn_vad_models/fai__3.0.0_0.0__eai_1.36_enpu2.pmd
@@ -701,8 +698,6 @@ vendor/etc/display/DPU830.xml
 vendor/etc/display/DPU860.xml
 vendor/etc/display/DPU8__.xml
 vendor/etc/display/DPU9__.xml
-vendor/etc/display/advanced_sf_offsets.xml
-vendor/etc/display/thermallevel_to_fps.xml
 vendor/lib64/libbacklight-calib.so
 vendor/lib64/libdigital-dimming.so
 vendor/lib64/libdisplayqos.so
@@ -1166,7 +1161,6 @@ vendor/etc/media_codecs_c2_audio.xml
 vendor/etc/media_codecs_cape_vendor.xml:vendor/etc/media_codecs_cape.xml;TRYSRCFIRST
 vendor/etc/media_codecs_performance_cape_vendor.xml:vendor/etc/media_codecs_performance_cape.xml;TRYSRCFIRST
 vendor/etc/media_codecs_vendor_audio.xml
-vendor/etc/media_profiles_V1_0.xml
 vendor/etc/media_profiles_cape.xml
 vendor/lib64/libQcelp13SwCodec.so
 vendor/lib64/libdsd2pcm.so
@@ -1525,7 +1519,6 @@ vendor/lib64/sensors.ssc.so
 vendor/lib64/vendor.qti.hardware.sensorscalibrate@1.0.so
 
 # Sensors config
-vendor/etc/sar/sarconfig.json
 vendor/etc/sensors/config/cape_qrd_aw96105_0_sar_register_a.json
 vendor/etc/sensors/config/cape_qrd_aw96105_0_sar_register_b.json
 vendor/etc/sensors/config/cape_qrd_aw96105_0_sar_register_c.json
@@ -1587,7 +1580,6 @@ system_ext/etc/sltntc/sltntc.conf
 system_ext/etc/sltntc/sltntc_SM8475.conf
 
 # SMC Invoke
-vendor/etc/ssg/tz_whitelist.json
 vendor/lib64/libminkdescriptor.so
 vendor/lib64/libminksocket_vendor.so
 vendor/lib64/libqcbor.so
@@ -1604,9 +1596,6 @@ vendor/etc/init/vendor.qti.tftp.rc
 
 # Thermal engine
 vendor/bin/thermal-engine-v2
-vendor/etc/advance_thermal_mitigation/atmc.json
-vendor/etc/advance_thermal_mitigation/atmc_ind.json
-vendor/etc/advance_thermal_mitigation/nt_boost_adjuster.xml
 vendor/etc/init/init_thermal-engine-v2.rc
 vendor/etc/thermal-engine.conf
 vendor/etc/thermal.high.conf
@@ -1718,9 +1707,7 @@ vendor/lib64/libwvhidl.so
 # WiFi
 vendor/bin/cnss-daemon
 vendor/etc/wifi/qca6490/WCNSS_qcom_cfg.ini
-vendor/etc/wifi/icm.conf
 vendor/etc/wifi/p2p_supplicant_overlay.conf
-vendor/etc/wifi/vendor_cmd.xml
 vendor/etc/wifi/wpa_supplicant_overlay.conf
 
 # WiFi Display (system) - from marvel_g A171WEH.20
