@@ -42,6 +42,16 @@ constexpr int32_t kCompositionDelayMaxMs = 1000;
 
 // Vendor effects carry a RichTap resource name, e.g. "notification/oi!".
 constexpr char kVendorEffectHe[] = "he";
+// Or arm the HE that replaces the incoming call vibration, looping at the ringtone length.
+constexpr char kVendorEffectRingtone[] = "ringtone";
+constexpr char kVendorEffectRingtonePeriod[] = "ringtone_period_ms";
+
+// Telecom rings with a 12 ms tick, another one 262 ms later, then 1 s pulses every 2 s.
+constexpr int32_t kPulseTickMs = 12;
+constexpr auto kPulseTickGapMin = std::chrono::milliseconds(200);
+constexpr auto kPulseTickGapMax = std::chrono::milliseconds(350);
+constexpr auto kPulseOffSlack = std::chrono::milliseconds(50);
+constexpr auto kPulseGapMax = std::chrono::milliseconds(1200);
 
 struct Transient {
     int32_t intensity;
@@ -175,24 +185,31 @@ ndk::ScopedAStatus Vibrator::play(const std::vector<int32_t>& pattern, int32_t d
 
 void Vibrator::playHe(const HeEffect& effect, int32_t amplitude,
                       const std::shared_ptr<IVibratorCallback>& callback) {
-    uint64_t generation;
-    {
-        std::lock_guard lock(mHeLock);
-        generation = ++mHeGeneration;
-    }
+    std::lock_guard lock(mHeLock);
+    playHeLocked(effect, amplitude, 0, callback);
+}
+
+void Vibrator::playHeLocked(const HeEffect& effect, int32_t amplitude, int32_t periodMs,
+                            const std::shared_ptr<IVibratorCallback>& callback) {
+    uint64_t generation = ++mHeGeneration;
     mHeCv.notify_all();
 
-    std::thread([this, effect, amplitude, callback, generation] {
+    std::thread([this, effect, amplitude, periodMs, callback, generation] {
         auto start = std::chrono::steady_clock::now();
         auto stopped = [this, generation] { return mHeGeneration != generation; };
         std::unique_lock lock(mHeLock);
-        for (const auto& pattern : effect.patterns) {
-            if (mHeCv.wait_until(lock, start + std::chrono::milliseconds(pattern.absoluteTimeMs),
-                                 stopped)) {
-                return;
+        for (;;) {
+            for (const auto& pattern : effect.patterns) {
+                if (mHeCv.wait_until(lock,
+                                     start + std::chrono::milliseconds(pattern.absoluteTimeMs),
+                                     stopped)) {
+                    return;
+                }
+                auto package = hePackage(pattern, getpid(), ++mHeSequence);
+                aac_vibra_looper_post(package.data(), package.size(), 0, 1, amplitude, 0);
             }
-            auto package = hePackage(pattern, getpid(), ++mHeSequence);
-            aac_vibra_looper_post(package.data(), package.size(), 0, 1, amplitude, 0);
+            if (periodMs <= 0) break;
+            start += std::chrono::milliseconds(periodMs);
         }
         if (mHeCv.wait_until(lock, start + std::chrono::milliseconds(effect.durationMs),
                              stopped)) {
@@ -204,11 +221,70 @@ void Vibrator::playHe(const HeEffect& effect, int32_t amplitude,
 }
 
 void Vibrator::stopHe() {
-    {
-        std::lock_guard lock(mHeLock);
-        ++mHeGeneration;
-    }
+    std::lock_guard lock(mHeLock);
+    stopHeLocked();
+}
+
+void Vibrator::stopHeLocked() {
+    ++mHeGeneration;
+    mRingState = RingState::IDLE;
     mHeCv.notify_all();
+}
+
+void Vibrator::stopRingAfter(std::chrono::milliseconds delay) {
+    uint64_t token = mRingToken;
+    std::thread([this, delay, token] {
+        std::this_thread::sleep_for(delay);
+        std::lock_guard lock(mHeLock);
+        if (mRingToken != token || mRingState == RingState::IDLE) return;
+        stopHeLocked();
+        aac_vibra_off();
+    }).detach();
+}
+
+// Plays the armed ringtone HE in place of Telecom's ring vibration, like stock.
+bool Vibrator::substituteRing(int32_t timeoutMs) {
+    std::lock_guard lock(mHeLock);
+    if (!mRingtone) return false;
+
+    auto now = std::chrono::steady_clock::now();
+    switch (mRingState) {
+        case RingState::IDLE:
+            if (timeoutMs != kPulseTickMs || !init()) return false;
+            playHeLocked(*mRingtone, kMaxAmplitude,
+                         mRingtonePeriodMs > 0 ? mRingtonePeriodMs : mRingtone->durationMs,
+                         nullptr);
+            mRingState = RingState::PENDING;
+            mRingStart = now;
+            ++mRingToken;
+            stopRingAfter(kPulseTickGapMax);
+            break;
+        case RingState::PENDING:
+            if (timeoutMs != kPulseTickMs || now - mRingStart < kPulseTickGapMin) {
+                stopHeLocked();
+                return false;
+            }
+            mRingState = RingState::PLAYING;
+            ++mRingToken;
+            break;
+        case RingState::PLAYING:
+            ++mRingToken;
+            break;
+    }
+    mRingOnEnd = now + std::chrono::milliseconds(timeoutMs);
+    return true;
+}
+
+// Telecom turns the vibrator off after each pulse, so only stop when it isn't coming back.
+bool Vibrator::keepRing() {
+    std::lock_guard lock(mHeLock);
+    if (mRingState == RingState::IDLE) return false;
+
+    auto now = std::chrono::steady_clock::now();
+    if (now < mRingOnEnd - kPulseOffSlack || now > mRingOnEnd + kPulseOffSlack) return false;
+
+    if (mRingState == RingState::PLAYING) stopRingAfter(kPulseGapMax);
+    return true;
 }
 
 ndk::ScopedAStatus Vibrator::getCapabilities(int32_t* _aidl_return) {
@@ -219,6 +295,8 @@ ndk::ScopedAStatus Vibrator::getCapabilities(int32_t* _aidl_return) {
 }
 
 ndk::ScopedAStatus Vibrator::off() {
+    if (keepRing()) return ndk::ScopedAStatus::ok();
+
     stopHe();
     if (!mInitialized) return ndk::ScopedAStatus::ok();
 
@@ -233,6 +311,11 @@ ndk::ScopedAStatus Vibrator::off() {
 ndk::ScopedAStatus Vibrator::on(int32_t timeoutMs,
                                 const std::shared_ptr<IVibratorCallback>& callback) {
     if (timeoutMs <= 0) return ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_ARGUMENT);
+
+    if (substituteRing(timeoutMs)) {
+        notifyComplete(callback, timeoutMs);
+        return ndk::ScopedAStatus::ok();
+    }
 
     if (timeoutMs <= kShortOnMaxMs) {
         std::vector<int32_t> pattern{kHeVersion};
@@ -297,6 +380,11 @@ ndk::ScopedAStatus Vibrator::setAmplitude(float amplitude) {
         return ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_ARGUMENT);
     }
     if (!init()) return ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_STATE);
+
+    {
+        std::lock_guard lock(mHeLock);
+        if (mRingState != RingState::IDLE) return ndk::ScopedAStatus::ok();
+    }
 
     int ret = aac_vibra_setAmplitude(std::lround(amplitude * kMaxAmplitude));
     if (ret) {
@@ -427,6 +515,11 @@ ndk::ScopedAStatus Vibrator::performVendorEffect(
     }
 
     std::string name;
+    if (vendorEffect.vendorData.getString(kVendorEffectRingtone, &name)) {
+        int32_t periodMs = 0;
+        vendorEffect.vendorData.getInt(kVendorEffectRingtonePeriod, &periodMs);
+        return armRingtone(name, periodMs, callback);
+    }
     if (!vendorEffect.vendorData.getString(kVendorEffectHe, &name)) {
         return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
     }
@@ -436,6 +529,24 @@ ndk::ScopedAStatus Vibrator::performVendorEffect(
     if (!init()) return ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_STATE);
 
     playHe(*effect, vendorAmplitude(vendorEffect), callback);
+    return ndk::ScopedAStatus::ok();
+}
+
+ndk::ScopedAStatus Vibrator::armRingtone(const std::string& name, int32_t periodMs,
+                                         const std::shared_ptr<IVibratorCallback>& callback) {
+    std::optional<HeEffect> effect;
+    if (!name.empty()) {
+        effect = loadHeEffect(name);
+        if (!effect) return ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_ARGUMENT);
+    }
+
+    {
+        std::lock_guard lock(mHeLock);
+        mRingtone = std::move(effect);
+        mRingtonePeriodMs = periodMs;
+    }
+
+    notifyComplete(callback, 0);
     return ndk::ScopedAStatus::ok();
 }
 

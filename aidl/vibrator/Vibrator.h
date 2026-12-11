@@ -7,8 +7,11 @@
 
 #include <aidl/android/hardware/vibrator/BnVibrator.h>
 
+#include <chrono>
 #include <condition_variable>
 #include <mutex>
+#include <optional>
+#include <string>
 
 #include "HeEffect.h"
 
@@ -66,7 +69,15 @@ class Vibrator : public BnVibrator {
                             const std::shared_ptr<IVibratorCallback>& callback);
     void playHe(const HeEffect& effect, int32_t amplitude,
                 const std::shared_ptr<IVibratorCallback>& callback);
+    void playHeLocked(const HeEffect& effect, int32_t amplitude, int32_t periodMs,
+                      const std::shared_ptr<IVibratorCallback>& callback);
     void stopHe();
+    void stopHeLocked();
+    void stopRingAfter(std::chrono::milliseconds delay);
+    bool substituteRing(int32_t timeoutMs);
+    bool keepRing();
+    ndk::ScopedAStatus armRingtone(const std::string& name, int32_t periodMs,
+                                   const std::shared_ptr<IVibratorCallback>& callback);
 
     bool mInitialized = false;
 
@@ -74,6 +85,14 @@ class Vibrator : public BnVibrator {
     std::condition_variable mHeCv;
     uint64_t mHeGeneration = 0;
     int32_t mHeSequence = 0;
+
+    enum class RingState { IDLE, PENDING, PLAYING };
+    std::optional<HeEffect> mRingtone;
+    int32_t mRingtonePeriodMs = 0;
+    RingState mRingState = RingState::IDLE;
+    uint64_t mRingToken = 0;
+    std::chrono::steady_clock::time_point mRingStart;
+    std::chrono::steady_clock::time_point mRingOnEnd;
 };
 
 }  // namespace vibrator
