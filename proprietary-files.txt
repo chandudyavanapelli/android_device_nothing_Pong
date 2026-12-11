@@ -1149,6 +1149,10 @@ vendor/etc/media_codecs_cape_vendor.xml:vendor/etc/media_codecs_cape.xml;TRYSRCF
 vendor/etc/media_codecs_performance_cape_vendor.xml:vendor/etc/media_codecs_performance_cape.xml;TRYSRCFIRST
 vendor/etc/media_codecs_vendor_audio.xml
 vendor/etc/media_profiles_cape.xml
+vendor/lib64/libAlacSwDec.so
+vendor/lib64/libApeSwDec.so
+vendor/lib64/libEvrcSwCodec.so
+vendor/lib64/libFlacSwDec.so
 vendor/lib64/libQcelp13SwCodec.so
 vendor/lib64/libdsd2pcm.so
 vendor/lib64/libqc2audio_base.so
@@ -1195,6 +1199,7 @@ vendor/lib64/libQnnHtpV69Stub.so
 # NFC
 vendor/etc/libnfc-nci.conf
 vendor/etc/libnfc-nxp.conf
+vendor/libnfc-nxp_RF.conf
 
 # NFC firmware
 vendor/lib64/libpn560_fw.so
