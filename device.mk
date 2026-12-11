@@ -265,37 +265,27 @@ PRODUCT_ENFORCE_RRO_TARGETS := *
 DEVICE_PACKAGE_OVERLAYS += \
     $(LOCAL_PATH)/overlay-lineage
 
-# Qssi overlays
 PRODUCT_PACKAGES += \
     CarrierConfigResCommon \
     FrameworksResCommon \
+    FrameworksResTarget \
+    NcmTetheringOverlay \
+    NtCarrierConfigResTarget \
+    NtFrameworksResTarget \
+    NtGlyphResTarget \
+    NtNfcResTarget \
+    NtSettingsProviderResTarget \
+    NtSettingsResTarget \
+    NtSystemUIResTarget \
+    NtThirdPartyResTarget \
+    NtWifiResMainlineTarget \
+    NtWifiResTarget \
     SystemUIResCommon \
     TelephonyResCommon \
     UwbResCommon \
+    WifiResCommon \
     WifiResMainlineCommon \
-    WifiResCommon
-
-# Taro overlays
-PRODUCT_PACKAGES += \
-    FrameworksResTarget \
     WifiResTarget
-
-# Pong overlays
-PRODUCT_PACKAGES += \
-    NTCarrierConfigResTarget \
-    NTFrameworksResTarget \
-    NTGlyphResTarget \
-    NTNfcResTarget \
-    NTSettingsProviderResTarget \
-    NTSettingsResTarget \
-    NTSystemUIResTarget \
-    NTThirdPartyResTarget \
-    NTWifiResMainlineTarget \
-    NTWifiResTarget
-
-# NCM overlays
-PRODUCT_PACKAGES += \
-    NcmTetheringOverlay
 
 # Project ID Quota
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)

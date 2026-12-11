@@ -4,8 +4,9 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-          package="com.nothing.thirdparty.overlay.nt">
-    <overlay android:targetPackage="com.nothing.thirdparty"
+          package="com.google.android.wifi.resources.overlay.nt.target">
+    <overlay android:targetPackage="com.android.wifi.resources"
+             android:targetName="WifiCustomization"
              android:isStatic="true"
              android:priority="300" />
 </manifest>

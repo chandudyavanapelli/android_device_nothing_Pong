@@ -4,6 +4,6 @@
 //
 
 runtime_resource_overlay {
-    name: "NTSystemUIResTarget",
-    device_specific: true,
+    name: "NtNfcResTarget",
+    vendor: true,
 }

@@ -4,8 +4,9 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-          package="com.android.settings.overlay.nt">
-    <overlay android:targetPackage="com.android.settings"
+          package="com.android.nfc.overlay.nt.target">
+    <overlay android:targetPackage="com.android.nfc"
+             android:targetName="NfcCustomization"
              android:isStatic="true"
              android:priority="300" />
 </manifest>
