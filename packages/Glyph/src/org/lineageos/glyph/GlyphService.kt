@@ -33,6 +33,7 @@ class GlyphService : Service(), SharedPreferences.OnSharedPreferenceChangeListen
     private lateinit var volumeIndicator: VolumeIndicator
     private lateinit var nfcGlyph: NfcGlyph
     private lateinit var callPulse: PulseAnimation
+    private lateinit var haptics: GlyphHaptics
     private lateinit var recordingLight: RecordingLight
 
     private var active = false
@@ -82,6 +83,7 @@ class GlyphService : Service(), SharedPreferences.OnSharedPreferenceChangeListen
         nfcGlyph = NfcGlyph(this, manager, config)
         callPulse = PulseAnimation(manager, config, config.lightRingtone)
         recordingLight = RecordingLight(this, manager, config)
+        haptics = GlyphHaptics(this)
 
         settings.prefs.registerOnSharedPreferenceChangeListener(this)
         registerReceiver(timeTickReceiver, IntentFilter(Intent.ACTION_TIME_TICK))
@@ -89,10 +91,12 @@ class GlyphService : Service(), SharedPreferences.OnSharedPreferenceChangeListen
             telephonyManager.registerTelephonyCallback(mainExecutor, callStateCallback)
         }
         if (config.hasRecording) recordingLight.start()
+        haptics.start()
         update()
     }
 
     override fun onDestroy() {
+        haptics.stop()
         if (config.hasRecording) recordingLight.stop()
         telephonyManager.unregisterTelephonyCallback(callStateCallback)
         unregisterReceiver(timeTickReceiver)

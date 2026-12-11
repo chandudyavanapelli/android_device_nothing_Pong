@@ -6,6 +6,7 @@
 package org.lineageos.glyph
 
 import android.app.Notification
+import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.SharedPreferences
 import android.media.AudioManager
@@ -20,6 +21,7 @@ class GlyphNotificationListener :
     private lateinit var audioManager: AudioManager
     private lateinit var pulse: PulseAnimation
     private lateinit var reverseCharging: ReverseChargingGlyph
+    private lateinit var haptics: GlyphHaptics
 
     private val essentialKeys = mutableSetOf<String>()
     private var progressKey: String? = null
@@ -31,6 +33,7 @@ class GlyphNotificationListener :
         audioManager = getSystemService(AudioManager::class.java)!!
         pulse = PulseAnimation(manager, config, config.lightNotification)
         reverseCharging = ReverseChargingGlyph(manager, config)
+        haptics = GlyphHaptics(this)
         settings.prefs.registerOnSharedPreferenceChangeListener(this)
         activeNotifications?.forEach { update(it, alert = false) }
     }
@@ -66,6 +69,9 @@ class GlyphNotificationListener :
             rankingMap.getRanking(sbn.key, ranking) &&
                 ranking.matchesInterruptionFilter() &&
                 ranking.importance >= NotificationManager.IMPORTANCE_DEFAULT
+        if (alerting && isNewAlert(sbn) && vibratesByDefault(ranking.channel)) {
+            haptics.playNotification(ranking.channel.sound)
+        }
         update(sbn, alerting)
     }
 
@@ -80,11 +86,8 @@ class GlyphNotificationListener :
     private fun update(sbn: StatusBarNotification, alert: Boolean) {
         if (isPowerShare(sbn) && config.hasReverseCharging) reverseCharging.start()
         if (!settings.isEnabled) return
-        val notification = sbn.notification
-        val isUpdate = notification.flags and Notification.FLAG_ONLY_ALERT_ONCE != 0
-        val isSummary = notification.flags and Notification.FLAG_GROUP_SUMMARY != 0
 
-        if (alert && !sbn.isOngoing && !isUpdate && !isSummary) {
+        if (alert && isNewAlert(sbn)) {
             if (sbn.packageName in settings.essentialPackages && essentialKeys.add(sbn.key)) {
                 manager.setFrame(config.lightEssential, config.essentialFrame)
             }
@@ -118,6 +121,23 @@ class GlyphNotificationListener :
     private fun clearProgress() {
         progressKey = null
         manager.clear(config.lightThirdParty)
+    }
+
+    private fun isNewAlert(sbn: StatusBarNotification): Boolean {
+        val flags = sbn.notification.flags
+        return !sbn.isOngoing &&
+            flags and Notification.FLAG_ONLY_ALERT_ONCE == 0 &&
+            flags and Notification.FLAG_GROUP_SUMMARY == 0
+    }
+
+    // Channels with their own pattern keep it, like stock.
+    private fun vibratesByDefault(channel: NotificationChannel): Boolean {
+        if (channel.vibrationPattern != null) return false
+        return when (audioManager.ringerMode) {
+            AudioManager.RINGER_MODE_NORMAL -> channel.shouldVibrate()
+            AudioManager.RINGER_MODE_VIBRATE -> channel.shouldVibrate() || channel.sound != null
+            else -> false
+        }
     }
 
     // The PowerShare tile keeps this notification posted while sharing is enabled.

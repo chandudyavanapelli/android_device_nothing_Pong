@@ -6,6 +6,7 @@
 <permissions>
     <privapp-permissions package="org.lineageos.glyph">
         <permission name="android.permission.MODIFY_AUDIO_ROUTING" />
+        <permission name="android.permission.VIBRATE_VENDOR_EFFECTS" />
         <permission name="android.permission.WRITE_SECURE_SETTINGS" />
     </privapp-permissions>
 </permissions>
