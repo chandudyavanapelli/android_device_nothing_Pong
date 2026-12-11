@@ -6,10 +6,10 @@
 <resources>
     <!-- Indicates that STA + bridged AP concurrency mode is supported on this device provided
      that the device interface combination allows for it-->
-    <bool translatable="false" name="config_wifiStaWithBridgedSoftApConcurrencySupported">true</bool>
+    <bool name="config_wifiStaWithBridgedSoftApConcurrencySupported">true</bool>
 
     <!-- Do not translate. Default access point SSID used for tethering -->
-    <string translatable="false" name="wifi_tether_configure_ssid_default">Nothing Phone (2)</string>
+    <string name="wifi_tether_configure_ssid_default" translatable="false">Nothing Phone (2)</string>
 
     <!--
     Controls the mapping between RSSI and RSSI levels.
