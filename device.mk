@@ -56,6 +56,7 @@ PRODUCT_PACKAGES += \
 
 AUDIO_HAL_DIR := hardware/qcom-caf/sm8450/audio/primary-hal
 
+$(call soong_config_set_bool,qtiaudio,pal_nothing_device_mode_ckv,true)
 $(call soong_config_set_bool,qtiaudio,pal_tfa98xx_speaker_protection,true)
 
 PRODUCT_COPY_FILES += \
