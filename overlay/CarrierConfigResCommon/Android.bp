@@ -4,7 +4,7 @@
 //
 
 runtime_resource_overlay {
-    name: "NtCarrierConfigResTarget",
+    name: "CarrierConfigResCommon",
     product_specific: true,
     aaptflags: ["--keep-raw-values"],
 }
