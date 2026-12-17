@@ -264,7 +264,6 @@ PRODUCT_PACKAGES += \
     FrameworksResCommon \
     FrameworksResTarget \
     NcmTetheringOverlay \
-    NtCarrierConfigResTarget \
     NtFrameworksResTarget \
     NtGlyphResTarget \
     NtNfcResTarget \
