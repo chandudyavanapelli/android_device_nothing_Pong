@@ -4,6 +4,7 @@
 //
 
 runtime_resource_overlay {
-    name: "NTNfcResTarget",
-    vendor: true,
+    name: "NtCarrierConfigResTarget",
+    aaptflags: ["--keep-raw-values"],
+    product_specific: true,
 }

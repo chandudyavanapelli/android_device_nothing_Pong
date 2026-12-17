@@ -4,6 +4,6 @@
 //
 
 runtime_resource_overlay {
-    name: "NTGlyphResTarget",
+    name: "NtSettingsProviderResTarget",
     device_specific: true,
 }

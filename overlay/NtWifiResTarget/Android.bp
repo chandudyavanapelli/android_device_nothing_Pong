@@ -4,13 +4,13 @@
 //
 
 runtime_resource_overlay {
-    name: "NTWifiResMainlineTarget",
+    name: "NtWifiResMainlineTarget",
     manifest: "MainlineAndroidManifest.xml",
     device_specific: true,
 }
 
 runtime_resource_overlay {
-    name: "NTWifiResTarget",
+    name: "NtWifiResTarget",
     manifest: "AndroidManifest.xml",
     device_specific: true,
 }
