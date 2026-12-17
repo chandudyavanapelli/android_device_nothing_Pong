@@ -4,7 +4,6 @@
 //
 
 runtime_resource_overlay {
-    name: "NTCarrierConfigResTarget",
-    aaptflags: ["--keep-raw-values"],
-    product_specific: true,
+    name: "NtGlyphResTarget",
+    device_specific: true,
 }
