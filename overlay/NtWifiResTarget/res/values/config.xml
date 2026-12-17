@@ -34,6 +34,9 @@
         <item>-65</item>
     </integer-array>
 
+    <!-- Override channel utilization estimation with fixed value -->
+    <bool name="config_wifiChannelUtilizationOverrideEnabled">false</bool>
+
     <!-- Whether to allow Settings or SUW to create insecure Enterprise networks where server
          certificate is not validated, by not specifying a Root CA certificate and/or server domain
          name. It is STRONGLY RECOMMENDED to be set to false -->
