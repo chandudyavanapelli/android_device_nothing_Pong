@@ -4,6 +4,18 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
+    <!-- boolean indicating whether the WiFi chipset has 6GHz band support -->
+    <bool name="config_wifi6ghzSupport">false</bool>
+
+    <!-- Integer indicating maximum hardware supported client number of soft ap -->
+    <integer name="config_wifiHardwareSoftapMaxClientCount">16</integer>
+
+    <!-- Wifi driver supports 6GHz band for softap when chip support 6GHz -->
+    <bool name="config_wifiSoftap6ghzSupported">false</bool>
+
+    <!-- Enable WPA2 to WPA3 auto-upgrade offload to capable Driver/Firmware -->
+    <bool name="config_wifiSaeUpgradeOffloadEnabled">false</bool>
+
     <!-- Indicates that STA + bridged AP concurrency mode is supported on this device provided
      that the device interface combination allows for it-->
     <bool name="config_wifiStaWithBridgedSoftApConcurrencySupported">true</bool>
@@ -33,6 +45,9 @@
         <item>-71</item>
         <item>-65</item>
     </integer-array>
+
+    <!-- Override channel utilization estimation with fixed value -->
+    <bool name="config_wifiChannelUtilizationOverrideEnabled">false</bool>
 
     <!-- Whether to allow Settings or SUW to create insecure Enterprise networks where server
          certificate is not validated, by not specifying a Root CA certificate and/or server domain
