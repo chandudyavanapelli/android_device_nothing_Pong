@@ -36,17 +36,7 @@
     <!-- List of allowed channels in 2GHz band for softap. If the device doesn't want to restrict
          channels this should be empty. Values is a comma separated channel string and/or channel
          range string like '1-6,11'. -->
-    <string translatable="false" name="config_wifiSoftap2gChannelList"/>
-
-    <!-- List of allowed channels in 5GHz band for softap. If the device doesn't want to restrict
-         channels this should be empty. Values is a comma separated channel string and/or channel
-         range string like '36-48,149'. -->
-    <string translatable="false" name="config_wifiSoftap5gChannelList"/>
-
-    <!-- List of allowed channels in 6GHz band for softap. If the device doesn't want to restrict
-         channels this should be empty. Values is a comma separated channel string and/or channel
-         range string like '36-48,149'. -->
-    <string translatable="false" name="config_wifiSoftap6gChannelList"/>
+    <string name="config_wifiSoftap2gChannelList" translatable="false"/>
 
     <!-- Boolean indicating performing a partial initial scan is enabled -->
     <bool name="config_wifiEnablePartialInitialScan">true</bool>
@@ -89,7 +79,7 @@
 
     <!-- Configure wifi tcp buffersizes in the form:
          rmem_min,rmem_def,rmem_max,wmem_min,wmem_def,wmem_max -->
-    <string translatable="false" name="config_wifi_tcp_buffers">524288,1048576,2097152,524288,1048576,4194304</string>
+    <string name="config_wifi_tcp_buffers" translatable="false">524288,1048576,2097152,524288,1048576,4194304</string>
 
     <!-- List of constants to indicate how many failures are needed to temporarily disable a network
     from auto-connect -->
@@ -154,7 +144,7 @@
          form of the locale language and canonical java.nio Charset name, separated by a comma. If
          the locale language is "all", then the character set will apply to all locale languages
          that do not specify their own character set. -->
-    <string-array translatable="false" name="config_wifiCharsetsForSsidTranslation">
+    <string-array name="config_wifiCharsetsForSsidTranslation" translatable="false">
         <item>zh,GBK</item>
     </string-array>
 
