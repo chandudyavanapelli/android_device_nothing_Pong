@@ -272,13 +272,10 @@ PRODUCT_PACKAGES += \
     NtSettingsProviderResTarget \
     NtSettingsResTarget \
     NtSystemUIResTarget \
-    NtWifiResMainlineTarget \
     NtWifiResTarget \
     SystemUIResCommon \
     TelephonyResCommon \
-    UwbResCommon \
     WifiResCommon \
-    WifiResMainlineCommon \
     WifiResTarget
 
 # Project ID Quota
