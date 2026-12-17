@@ -4,6 +4,6 @@
 //
 
 runtime_resource_overlay {
-    name: "NTSettingsResTarget",
+    name: "NtSettingsProviderResTarget",
     device_specific: true,
 }
