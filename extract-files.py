@@ -113,6 +113,9 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace('.*(aiscenedetection|alCFR|arcsoft_qnnhtp|beautyshot|dualcam_refocus|facialrestoration|mouth_mask|portrait_distortion|RawDeepDenoise|singlecam_bokeh|superresolution_raw|t_hdr_raw|turbo_fusion_raw).*\n', ''),
     'vendor/etc/sensors/hals.conf': blob_fixup()
         .add_line_if_missing('sensors.nt.pong.so'),
+    'vendor/etc/seccomp_policy/codec2.vendor.base-arm64.policy': blob_fixup()
+        .add_line_if_missing('getppid: 1')
+        .add_line_if_missing('uname: 1'),
     'vendor/lib64/libcamximageformatutils.so': blob_fixup()
         .replace_needed('vendor.qti.hardware.display.config-V2-ndk_platform.so', 'vendor.qti.hardware.display.config-V2-ndk.so'),
     'vendor/lib64/libmorpho_video_stabilizer.so': blob_fixup()
