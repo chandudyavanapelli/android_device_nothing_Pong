@@ -1,17 +1,10 @@
 # Audio
-aaudio.hw_burst_min_usec=2000
-aaudio.mmap_exclusive_policy=2
-aaudio.mmap_policy=2
-af.fast_track_multiplier=1
-audio.deep_buffer.media=true
-audio.offload.video=true
 persist.vendor.audio.avs.afe_api_version=2
 persist.vendor.audio.fluence.speaker=true
 persist.vendor.audio.fluence.voicecall=true
 persist.vendor.audio.ha_proxy.enabled=true
 persist.vendor.audio.spv3.enable=true
 persist.vendor.audio.voicecall.speaker.stereo=true
-ro.af.client_heap_size_kbyte=7168
 ro.audio.flinger_standbytime_ms=2000
 vendor.audio.adm.buffering.ms=2
 vendor.audio.c2.preferred=true
@@ -217,9 +210,6 @@ ro.telephony.default_network=33,33
 
 # RCS
 persist.vendor.rcs.singlereg.feature=1
-
-# Sensors
-persist.vendor.sensors.enable.mag_filter=true
 
 # USB
 sys.usb.mtp.batchcancel=1
