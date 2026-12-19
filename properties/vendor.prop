@@ -91,22 +91,22 @@ ro.vendor.bluetooth.csip_qti=true
 ro.camera.enableCamera1MaxZsl=1
 vendor.camera.aux.packageexcludelist=org.telegram.messenger,org.thunderdog.challegram,us.zoom.videomeetings
 
-# Crypto
-ro.crypto.metadata_init_delete_all_keys.enabled=true
-
 # Chipset
 ro.soc.manufacturer=QTI
 
-# DPM
-persist.vendor.dpm.vndr.feature=11
-persist.vendor.dpm.vndr.halservice.enable=1
-persist.vendor.dpm.vndr.idletimer.mode=default
+# Crypto
+ro.crypto.metadata_init_delete_all_keys.enabled=true
 
 # Dirac
 persist.vendor.newdirac.cur.config=MUSIC
 persist.vendor.newdirac.dump=0
 persist.vendor.newdirac.enable.value=1.000000
 persist.vendor.newdirac.volume.value=0.000000
+
+# DPM
+persist.vendor.dpm.vndr.feature=11
+persist.vendor.dpm.vndr.halservice.enable=1
+persist.vendor.dpm.vndr.idletimer.mode=default
 
 # Display
 vendor.display.comp_mask=0
@@ -126,11 +126,11 @@ vendor.display.disable_system_load_check=1
 vendor.display.enable_async_powermode=0
 vendor.display.enable_async_vds_creation=1
 vendor.display.enable_display_extensions=1
-vendor.display.enable_dpps_dynamic_fps=1  
+vendor.display.enable_dpps_dynamic_fps=1
 vendor.display.enable_early_wakeup=1
 vendor.display.enable_hdr10_gpu_target=1
 vendor.display.enable_ic_hw_roundedcorner=1
-vendor.display.enable_optimize_refresh=1   
+vendor.display.enable_optimize_refresh=1
 vendor.display.enable_rc_support=1
 vendor.display.enable_rounded_corner=1
 vendor.display.use_layer_ext=1
@@ -141,11 +141,11 @@ vendor.gralloc.disable_ubwc=0
 # DRM
 drm.service.enabled=true
 
-# FUSE passthrough
-persist.sys.fuse.passthrough.enable=true
-
 # FRP
 ro.frp.pst=/dev/block/bootdevice/by-name/frp
+
+# FUSE passthrough
+persist.sys.fuse.passthrough.enable=true
 
 # Gatekeeper
 vendor.gatekeeper.disable_spu=true
