@@ -21,6 +21,7 @@
 #include <poll.h>
 #include <unistd.h>
 
+#include <atomic>
 #include <condition_variable>
 #include <memory>
 #include <mutex>
@@ -87,9 +88,9 @@ class OneShotSensor : public Sensor {
   public:
     OneShotSensor(int32_t sensorHandle, ISensorsEventCallback* callback);
 
-    virtual void batch(int32_t /* samplingPeriodNs */) override {}
+    void batch(int32_t /* samplingPeriodNs */) override {}
 
-    virtual Result flush() override { return Result::BAD_VALUE; }
+    Result flush() override { return Result::BAD_VALUE; }
 };
 
 class SysfsPollingOneShotSensor : public OneShotSensor {
@@ -98,18 +99,18 @@ class SysfsPollingOneShotSensor : public OneShotSensor {
                               const std::string& pollPath, const std::string& enablePath,
                               const std::string& name, const std::string& typeAsString,
                               SensorType type);
-    virtual ~SysfsPollingOneShotSensor() override;
+    ~SysfsPollingOneShotSensor() override;
 
-    virtual void activate(bool enable) override;
+    void activate(bool enable) override;
     virtual void activate(bool enable, bool notify, bool lock);
     virtual void writeEnable(bool enable);
-    virtual void setOperationMode(OperationMode mode) override;
-    virtual std::vector<Event> readEvents() override;
+    void setOperationMode(OperationMode mode) override;
+    std::vector<Event> readEvents() override;
     virtual void fillEventData(Event& event);
     virtual bool readFd(const int fd);
 
   protected:
-    virtual void run() override;
+    void run() override;
 
   private:
     void interruptPoll();
@@ -140,8 +141,8 @@ class UdfpsSensor : public SysfsPollingOneShotSensor {
                   "org.lineageos.sensor.udfps",
                   static_cast<SensorType>(static_cast<int32_t>(SensorType::DEVICE_PRIVATE_BASE) +
                                           1)) {}
-    virtual void fillEventData(Event& event) override;
-    virtual bool readFd(const int fd) override;
+    void fillEventData(Event& event) override;
+    bool readFd(const int fd) override;
 
   private:
     int mScreenX;
