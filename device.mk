@@ -311,7 +311,8 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 
 # Sensors
 PRODUCT_PACKAGES += \
-    android.hardware.sensors@2.1-service.nt.pong-multihal \
+    android.hardware.sensors-service.multihal \
+    sensors.dynamic_sensor_hal \
     sensors.nt.pong
 
 PRODUCT_COPY_FILES += \
