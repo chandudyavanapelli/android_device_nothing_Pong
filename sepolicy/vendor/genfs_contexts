@@ -13,14 +13,15 @@ genfscon sysfs /panel_feature/hbm_mode    u:object_r:vendor_sysfs_graphics:s0
 genfscon sysfs /devices/platform/soc/soc:qcom,dsi-display-primary/fod_ui          u:object_r:vendor_sysfs_fingerprint:s0
 genfscon sysfs /devices/platform/soc/soc:qcom,dsi-display-primary/force_fod_ui    u:object_r:vendor_sysfs_fingerprint:s0
 
-# Gestures
+# Glyph
+genfscon proc /hwid                                                             u:object_r:vendor_proc_hwid:s0
+genfscon sysfs /devices/platform/soc/994000.i2c/i2c-0/0-003a/leds/led_strips    u:object_r:vendor_sysfs_glyph:s0
+
+# Sensors
 genfscon sysfs /devices/platform/goodix_ts.0/fp_state             u:object_r:vendor_sysfs_sensors:s0
 genfscon sysfs /devices/platform/goodix_ts.0/gesture/fod_en       u:object_r:vendor_sysfs_sensors:s0
 genfscon sysfs /devices/platform/goodix_ts.0/gesture/single_en    u:object_r:vendor_sysfs_sensors:s0
 genfscon sysfs /devices/platform/goodix_ts.0/single_tap           u:object_r:vendor_sysfs_sensors:s0
-
-# Glyph
-genfscon proc /hwid    u:object_r:vendor_proc_hwid:s0
 
 # Touch
 genfscon sysfs /devices/platform/goodix_ts.0/edge_mode    u:object_r:vendor_sysfs_touch:s0
