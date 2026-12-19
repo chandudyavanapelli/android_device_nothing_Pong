@@ -21,11 +21,11 @@
 #include <log/log.h>
 #include <utils/SystemClock.h>
 
-#include <cmath>
+#include <algorithm>
 
 namespace {
 
-static bool readBool(int fd) {
+bool readBool(int fd) {
     char c;
     int rc;
 
