@@ -97,6 +97,9 @@ blob_fixups: blob_fixups_user_type = {
         .binary_regex_replace(b'\x00\x21\x80\x52', b'\x00\x24\x80\x52'),
     'vendor/bin/qcc-trd': blob_fixup()
         .replace_needed('libgrpc++_unsecure.so', 'libgrpc++_unsecure_prebuilt.so'),
+    'vendor/etc/gps.conf': blob_fixup()
+        .binary_regex_replace(b'DEBUG_LEVEL = 3', b'DEBUG_LEVEL = 2')
+        .binary_regex_replace(b'com.example.android.locationattribution', b'com.google.android.carrierlocation'),
     'vendor/etc/libnfc-nci.conf': blob_fixup()
         .regex_replace('NFC_DEBUG_ENABLED=1', 'NFC_DEBUG_ENABLED=0'),
     'vendor/etc/libnfc-nxp.conf': blob_fixup()
@@ -108,6 +111,8 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace('IGNORED_IRQ=27,23,38$', 'IGNORED_IRQ=27,23,38,115,332'),
     'vendor/etc/public.libraries.txt': blob_fixup()
         .regex_replace('.*(alCFR|beautyshot|facialrestoration|portrait_distortion|RawDeepDenoise|singlecam_bokeh|superresolution_raw|t_hdr_raw|turbo_fusion_raw).*\n', ''),
+    'vendor/etc/sensors/hals.conf': blob_fixup()
+        .add_line_if_missing('sensors.nt.pong.so'),
     'vendor/lib64/libcamximageformatutils.so': blob_fixup()
         .replace_needed('vendor.qti.hardware.display.config-V2-ndk_platform.so', 'vendor.qti.hardware.display.config-V2-ndk.so'),
     'vendor/lib64/libmorpho_video_stabilizer.so': blob_fixup()
