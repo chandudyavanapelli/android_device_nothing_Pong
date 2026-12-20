@@ -556,7 +556,6 @@ vendor/firmware/CAMERA_ICP_480.elf
 # CDSP
 vendor/lib64/libcdfw.so
 vendor/lib64/libcdfw_remote_api.so
-vendor/lib64/libmdsprpc.so
 vendor/lib64/libsysmon_cdsp_skel.so
 
 # CDSP - from PDX268 74.1.A.2.42
