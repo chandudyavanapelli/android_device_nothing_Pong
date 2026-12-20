@@ -5,3 +5,4 @@ allow hal_light_default vendor_persist_glyph_file:file r_file_perms;
 allow hal_light_default vendor_proc_hwid:file r_file_perms;
 
 rw_dir_file(hal_light_default, vendor_sysfs_glyph)
+r_dir_file(hal_light_default, sysfs_leds)

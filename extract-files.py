@@ -89,7 +89,11 @@ blob_fixups: blob_fixups_user_type = {
     ): blob_fixup()
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
     'vendor/bin/hw/vendor.qti.hardware.lights.service': blob_fixup()
-        .replace_needed('android.hardware.light-V1-ndk_platform.so', 'android.hardware.light-V1-ndk.so'),
+        .replace_needed('android.hardware.light-V1-ndk_platform.so', 'android.hardware.light-V1-ndk.so')
+        .binary_regex_replace(
+            rb'/sys/devices/platform/soc/994000\.i2c/i2c-0/0-003a(/leds/led_strips/\w+\x00)',
+            b'/sys/class\\1' + b'\x00' * 39,
+        ),
     (
         'vendor/bin/hw/vendor.qti.media.c2@1.0-service',
         'vendor/bin/hw/vendor.qti.media.c2audio@1.0-service',
