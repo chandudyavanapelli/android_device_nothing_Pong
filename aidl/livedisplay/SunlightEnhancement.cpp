@@ -20,15 +20,17 @@ ndk::ScopedAStatus SunlightEnhancement::getEnabled(bool* _aidl_return) {
     std::ifstream file(kHbmPath);
     int result = -1;
     file >> result;
-    LOG(DEBUG) << "Got result " << result << " fail " << file.fail();
     *_aidl_return = result > 0;
     return ndk::ScopedAStatus::ok();
 }
 
 ndk::ScopedAStatus SunlightEnhancement::setEnabled(bool enabled) {
     std::ofstream file(kHbmPath);
-    file << (enabled ? "1" : "0");
-    LOG(DEBUG) << "setEnabled fail " << file.fail();
+    file << (enabled ? "1" : "0") << std::flush;
+    if (file.fail()) {
+        LOG(ERROR) << "Failed to set SunlightEnhancement state";
+        return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+    }
     return ndk::ScopedAStatus::ok();
 }
 
