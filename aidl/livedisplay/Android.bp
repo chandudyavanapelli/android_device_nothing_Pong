@@ -36,5 +36,5 @@ cc_binary {
         "vendor.lineage.livedisplay-sdm-headers",
         "vendor.lineage.livedisplay-nt-pong-headers",
     ],
-    proprietary: true,
+    vendor: true,
 }
