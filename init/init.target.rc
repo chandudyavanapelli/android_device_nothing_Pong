@@ -65,6 +65,7 @@
 import /vendor/etc/init/hw/init.qti.kernel.rc
 
 on early-init
+    exec_start gki.modprobe
     write /proc/sys/kernel/printk_devkmsg ratelimited
     export MEMTAG_OPTIONS off
 
@@ -161,6 +162,14 @@ on charger
 #   user system
 #   group system wakelock
 #   capabilities BLOCK_SUSPEND
+
+service gki.modprobe /vendor/bin/modprobe -b -s -p --all=/system_dlkm/lib/modules/modules.load
+    class main
+    user root
+    group root system
+    disabled
+    seclabel u:r:vendor_modprobe:s0
+    oneshot
 
 #pd-mapper
 service vendor.pd_mapper /vendor/bin/pd-mapper
