@@ -10,9 +10,6 @@
 /dev/led_strips              u:object_r:vendor_glyph_device:s0
 /mnt/vendor/persist/color    u:object_r:vendor_persist_glyph_file:s0
 
-# LiveDisplay
-/vendor/bin/hw/vendor\.lineage\.livedisplay-service\.nt\.pong    u:object_r:hal_lineage_livedisplay_qti_exec:s0
-
 # NFC
 /dev/pn553    u:object_r:nfc_device:s0
 
