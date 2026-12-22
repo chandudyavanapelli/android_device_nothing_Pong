@@ -8,6 +8,9 @@ on early-boot
     chown system system /mnt/vendor/persist/color
     chown system system /proc/hwid
 
+    # LiveDisplay
+    chown system system /sys/panel_feature/hbm_mode
+
 on boot
     # Sensors
     chown system system /sys/devices/platform/goodix_ts.0/gesture/fod_en
