@@ -43,7 +43,7 @@ ro.bluetooth.a2dp_offload.supported=true
 
 # Camera
 ro.camera.enableCamera1MaxZsl=1
-vendor.camera.aux.packageexcludelist=org.telegram.messenger,org.thunderdog.challegram,us.zoom.videomeetings
+vendor.camera.aux.packageexcludelist=com.android.systemui,org.telegram.messenger,org.thunderdog.challegram,us.zoom.videomeetings
 
 # Chipset
 ro.soc.manufacturer=QTI
