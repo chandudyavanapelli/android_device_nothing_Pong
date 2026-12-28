@@ -108,7 +108,7 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/etc/media_codecs_cape.xml': blob_fixup()
         .regex_replace('.*media_codecs_(google_audio|google_c2|google_telephony|google_video|vendor_audio).*\n', ''),
     'vendor/etc/msm_irqbalance.conf': blob_fixup()
-        .regex_replace('IGNORED_IRQ=27,23,38$', 'IGNORED_IRQ=27,23,38,115,332'),
+        .regex_replace('IGNORED_IRQ=27,23,38$', 'IGNORED_IRQ=27,23,38,332,115'),
     'vendor/etc/public.libraries.txt': blob_fixup()
         .regex_replace('.*(aiscenedetection|alCFR|arcsoft_qnnhtp|beautyshot|dualcam_refocus|facialrestoration|mouth_mask|portrait_distortion|RawDeepDenoise|singlecam_bokeh|superresolution_raw|t_hdr_raw|turbo_fusion_raw).*\n', ''),
     'vendor/etc/sensors/hals.conf': blob_fixup()
