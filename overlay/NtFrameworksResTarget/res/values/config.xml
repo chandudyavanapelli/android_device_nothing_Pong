@@ -28,21 +28,6 @@
        <item>-0.4376923077</item>
     </string-array>
 
-    <!-- Boolean indicating whether display white balance is supported. -->
-    <bool name="config_displayWhiteBalanceAvailable">true</bool>
-
-    <!-- Minimum color temperature, in Kelvin, supported by display white balance. -->
-    <integer name="config_displayWhiteBalanceColorTemperatureMin">4400</integer>
-
-    <!-- Maximum color temperature, in Kelvin, supported by display white balance. -->
-    <integer name="config_displayWhiteBalanceColorTemperatureMax">7794</integer>
-
-    <!-- Duration, in milliseconds, of the display white balance animated transitions when increasing cct. -->
-    <integer name="config_displayWhiteBalanceTransitionTimeIncrease">3000</integer>
-
-    <!-- Duration, in milliseconds, of the display white balance animated transitions when decreasing cct. -->
-    <integer name="config_displayWhiteBalanceTransitionTimeDecrease">3000</integer>
-
     <!-- Indicate available ColorDisplayManager.COLOR_MODE_xxx. -->
     <integer-array name="config_availableColorModes">
         <item>0</item>
