@@ -119,7 +119,7 @@ class DiracController(private val context: Context) :
     }
 
     override fun onSharedPreferenceChanged(prefs: SharedPreferences, key: String?) {
-        if (key == KEY_HEADSET) update()
+        if (key == KEY_SPEAKER || key == KEY_HEADSET) update()
     }
 
     private fun createEffect() {
@@ -157,7 +157,7 @@ class DiracController(private val context: Context) :
         val output = currentOutput()
         val config =
             when (output) {
-                Output.SPEAKER -> mode.speakerConfig
+                Output.SPEAKER -> mode.speakerConfig.takeIf { prefs.getBoolean(KEY_SPEAKER, true) }
                 Output.HEADSET -> mode.headsetConfig.takeIf { prefs.getBoolean(KEY_HEADSET, true) }
                 Output.OTHER -> null
             }
@@ -225,6 +225,7 @@ class DiracController(private val context: Context) :
     companion object {
         private const val TAG = "DiracController"
 
+        private const val KEY_SPEAKER = "dirac_speaker"
         private const val KEY_HEADSET = "dirac_headset"
 
         private const val PROP_DEFAULT_VOLUME = "ro.config.media_vol_default"

@@ -8,6 +8,12 @@
     android:title="@string/dirac_settings_title">
 
     <SwitchPreferenceCompat
+        android:key="dirac_speaker"
+        android:title="@string/dirac_speaker_title"
+        android:summary="@string/dirac_speaker_summary"
+        android:defaultValue="true" />
+
+    <SwitchPreferenceCompat
         android:key="dirac_headset"
         android:title="@string/dirac_headset_title"
         android:summary="@string/dirac_headset_summary"

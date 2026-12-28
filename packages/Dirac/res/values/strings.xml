@@ -6,7 +6,9 @@
 <resources>
     <string name="dirac_settings_title">Dirac Audio</string>
     <string name="dirac_settings_summary">Speaker and headphone tuning</string>
+    <string name="dirac_speaker_title">Speaker</string>
+    <string name="dirac_speaker_summary">Apply Dirac tuning to the built-in speaker</string>
     <string name="dirac_headset_title">Wired headphones</string>
     <string name="dirac_headset_summary">Apply Dirac tuning to wired headphones</string>
-    <string name="dirac_footer">Dirac tuning is always applied to the built-in speaker and adapts to what is playing.</string>
+    <string name="dirac_footer">Dirac tuning adapts to what is playing.</string>
 </resources>
