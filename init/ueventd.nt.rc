@@ -4,9 +4,14 @@
 #
 
 # Charger
-/sys/class/qcom-battery    charging_en          0660    system  system
-/sys/class/qcom-battery    wireless_boost_en    0660    system  system
-/sys/class/qcom-battery    wls_reverse_status   0664    system  system
+/sys/class/qcom-battery    charge_pump_enable      0660    system  system
+/sys/class/qcom-battery    charging_en             0660    system  system
+/sys/class/qcom-battery    nt_chg_data             0644    system  system
+/sys/class/qcom-battery    scenario_fcc            0660    system  system
+/sys/class/qcom-battery    typec_cc_orientation    0660    system  system
+/sys/class/qcom-battery    usb_charger_en          0660    system  system
+/sys/class/qcom-battery    wireless_boost_en       0660    system  system
+/sys/class/qcom-battery    wls_reverse_status      0664    system  system
 
 # Fingerprint
 /dev/goodix_fp    0660    system  system
