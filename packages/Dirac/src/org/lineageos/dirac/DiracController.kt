@@ -42,7 +42,7 @@ class DiracController(private val context: Context) :
     enum class Mode(val speakerConfig: String, val headsetConfig: String) {
         MUSIC("MUSIC", "EXT_1"),
         MOVIE("MOVIE", "EXT_2"),
-        NAVIGATION("SPEECH", "EXT_4"),
+        SPEECH("SPEECH", "EXT_4"),
         GAME("GAME", "EXT_3"),
     }
 
@@ -119,7 +119,7 @@ class DiracController(private val context: Context) :
     }
 
     override fun onSharedPreferenceChanged(prefs: SharedPreferences, key: String?) {
-        if (key == KEY_SPEAKER || key == KEY_HEADSET) update()
+        if (key == KEY_SPEAKER || key == KEY_HEADSET || key == KEY_TUNING) update()
     }
 
     private fun createEffect() {
@@ -155,10 +155,13 @@ class DiracController(private val context: Context) :
         createEffect()
         val effect = effect ?: return
         val output = currentOutput()
+        val tuning = selectedMode() ?: mode
         val config =
             when (output) {
-                Output.SPEAKER -> mode.speakerConfig.takeIf { prefs.getBoolean(KEY_SPEAKER, true) }
-                Output.HEADSET -> mode.headsetConfig.takeIf { prefs.getBoolean(KEY_HEADSET, true) }
+                Output.SPEAKER ->
+                    tuning.speakerConfig.takeIf { prefs.getBoolean(KEY_SPEAKER, true) }
+                Output.HEADSET ->
+                    tuning.headsetConfig.takeIf { prefs.getBoolean(KEY_HEADSET, true) }
                 Output.OTHER -> null
             }
         try {
@@ -180,6 +183,9 @@ class DiracController(private val context: Context) :
         }
     }
 
+    private fun selectedMode(): Mode? =
+        Mode.entries.find { it.name.lowercase() == prefs.getString(KEY_TUNING, null) }
+
     private fun currentOutput(): Output {
         val types = audioManager.getAudioDevicesForAttributes(MEDIA_ATTRIBUTES).map { it.type }
         return when {
@@ -197,7 +203,7 @@ class DiracController(private val context: Context) :
         val attributes = config.audioAttributes
         when (attributes.usage) {
             AudioAttributes.USAGE_GAME -> return Mode.GAME
-            AudioAttributes.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE -> return Mode.NAVIGATION
+            AudioAttributes.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE -> return Mode.SPEECH
             AudioAttributes.USAGE_MEDIA -> {}
             else -> return null
         }
@@ -227,6 +233,7 @@ class DiracController(private val context: Context) :
 
         private const val KEY_SPEAKER = "dirac_speaker"
         private const val KEY_HEADSET = "dirac_headset"
+        private const val KEY_TUNING = "dirac_tuning"
 
         private const val PROP_DEFAULT_VOLUME = "ro.config.media_vol_default"
 

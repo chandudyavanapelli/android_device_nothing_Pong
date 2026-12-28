@@ -66,7 +66,7 @@ class AppClassifier(private val context: Context) {
         return when (category) {
             ApplicationInfo.CATEGORY_AUDIO -> Mode.MUSIC
             ApplicationInfo.CATEGORY_VIDEO -> Mode.MOVIE
-            ApplicationInfo.CATEGORY_MAPS -> Mode.NAVIGATION
+            ApplicationInfo.CATEGORY_MAPS -> Mode.SPEECH
             ApplicationInfo.CATEGORY_GAME -> Mode.GAME
             else -> null
         }
@@ -79,7 +79,7 @@ class AppClassifier(private val context: Context) {
         linkedMapOf(
             Mode.MOVIE to handlers(view(VIDEO_URI, "video/*")),
             Mode.MUSIC to handlers(app(Intent.CATEGORY_APP_MUSIC), view(AUDIO_URI, "audio/*")),
-            Mode.NAVIGATION to
+            Mode.SPEECH to
                 handlers(app(Intent.CATEGORY_APP_MAPS), Intent(Intent.ACTION_VIEW, GEO_URI)),
         )
 

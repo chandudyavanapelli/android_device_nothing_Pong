@@ -10,5 +10,11 @@
     <string name="dirac_speaker_summary">Apply Dirac tuning to the built-in speaker</string>
     <string name="dirac_headset_title">Wired headphones</string>
     <string name="dirac_headset_summary">Apply Dirac tuning to wired headphones</string>
-    <string name="dirac_footer">Dirac tuning adapts to what is playing.</string>
+    <string name="dirac_tuning_title">Tuning</string>
+    <string name="dirac_tuning_auto">Automatic</string>
+    <string name="dirac_tuning_music">Music</string>
+    <string name="dirac_tuning_movie">Movie</string>
+    <string name="dirac_tuning_game">Game</string>
+    <string name="dirac_tuning_speech">Speech</string>
+    <string name="dirac_footer">Automatic tuning adapts to what is playing.</string>
 </resources>
