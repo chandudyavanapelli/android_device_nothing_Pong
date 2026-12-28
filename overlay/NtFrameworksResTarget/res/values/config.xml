@@ -46,7 +46,6 @@
     <!-- Indicate available ColorDisplayManager.COLOR_MODE_xxx. -->
     <integer-array name="config_availableColorModes">
         <item>0</item>
-        <item>1</item>
         <item>260</item>
     </integer-array>
 
@@ -63,12 +62,10 @@
          currently set composition color space will not be modified.-->
     <integer-array name="config_displayCompositionColorModes">
         <item>0</item>
-        <item>1</item>
         <item>260</item>
     </integer-array>
     <integer-array name="config_displayCompositionColorSpaces">
         <item>0</item>
-        <item>1</item>
         <item>0</item>
     </integer-array>
 
