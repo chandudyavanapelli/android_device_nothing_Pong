@@ -248,6 +248,9 @@ SysfsPollingOneShotSensor::SysfsPollingOneShotSensor(
         return;
     }
 
+    char c;
+    pread(mPollFd, &c, sizeof(c), 0);
+
     mPolls[0] = {
             .fd = mWaitPipeFd[0],
             .events = POLLIN,
