@@ -35,6 +35,9 @@ ro.vendor.use_data_netmgrd=true
 # Nothing feature
 ro.build.nothing.feature.base=0xe24800001004458438124a040106b4247b97ffL
 ro.build.nothing.feature.diff.device.Pong=0x24100003044002001aa4144ac04803d1842000L
+ro.build.nothing.feature.diff.product.Pong=0x0
+ro.build.nothing.feature.diff.product.PongEEA=0x8000000000000000000000L
+ro.build.nothing.feature.diff.product.PongIND=0x10000000000000000000000L
 
 # Radio
 ril.subscription.types=NV,RUIM
