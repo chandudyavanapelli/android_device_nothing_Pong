@@ -9,14 +9,19 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.drawable.Drawable
 import android.os.Bundle
+import androidx.annotation.RawRes
 import androidx.preference.PreferenceCategory
 import androidx.preference.SwitchPreferenceCompat
 import com.android.settingslib.widget.SettingsBasePreferenceFragment
 
-abstract class AppSelectionFragment(private val xml: Int, private val packagesKey: String) :
-    SettingsBasePreferenceFragment() {
+abstract class AppSelectionFragment(
+    private val xml: Int,
+    private val packagesKey: String,
+    @RawRes private val animation: Int,
+) : SettingsBasePreferenceFragment() {
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(xml, rootKey)
+        bindGlyphAnimation(animation)
         val context = requireContext().applicationContext
         Thread {
             val pm = context.packageManager
@@ -67,12 +72,15 @@ abstract class AppSelectionFragment(private val xml: Int, private val packagesKe
 }
 
 class EssentialSettingsFragment :
-    AppSelectionFragment(R.xml.glyph_essential_settings, GlyphSettings.KEY_ESSENTIAL_PACKAGES)
+    AppSelectionFragment(
+        R.xml.glyph_essential_settings,
+        GlyphSettings.KEY_ESSENTIAL_PACKAGES,
+        R.raw.nt_glyph_essential,
+    )
 
 class ProgressSettingsFragment :
-    AppSelectionFragment(R.xml.glyph_progress_settings, GlyphSettings.KEY_PROGRESS_PACKAGES) {
-    override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
-        super.onCreatePreferences(savedInstanceState, rootKey)
-        bindGlyphAnimation(R.raw.nt_glyph_progress)
-    }
-}
+    AppSelectionFragment(
+        R.xml.glyph_progress_settings,
+        GlyphSettings.KEY_PROGRESS_PACKAGES,
+        R.raw.nt_glyph_progress,
+    )

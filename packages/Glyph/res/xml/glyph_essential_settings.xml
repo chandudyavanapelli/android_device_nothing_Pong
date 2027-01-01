@@ -7,6 +7,10 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:title="@string/glyph_essential_title">
 
+    <com.android.settingslib.widget.IllustrationPreference
+        android:key="glyph_animation"
+        android:persistent="false" />
+
     <com.android.settingslib.widget.TopIntroPreference
         android:key="glyph_essential_intro"
         android:title="@string/glyph_essential_intro" />
